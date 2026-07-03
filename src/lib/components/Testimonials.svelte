@@ -35,7 +35,6 @@
 	let momentumFrame: number | undefined;
 	let isJumping = false;
 	let animationFrameId: number | undefined;
-	let keyboardResumeTimer: ReturnType<typeof setTimeout> | undefined;
 	let jumpFallbackTimer: ReturnType<typeof setTimeout> | undefined;
 
 	// ── Derived: displayBlock ──
@@ -315,24 +314,14 @@
 		if (e.key === 'ArrowLeft') {
 			e.preventDefault();
 			stopAutoPlay();
+			autoPlayActive = false;
 			goToReal((realIndex - 1 + total) % total);
-			if (!isHovering) scheduleAutoPlayResume();
 		} else if (e.key === 'ArrowRight') {
 			e.preventDefault();
 			stopAutoPlay();
+			autoPlayActive = false;
 			goToReal((realIndex + 1) % total);
-			if (!isHovering) scheduleAutoPlayResume();
 		}
-	}
-
-	function scheduleAutoPlayResume() {
-		if (keyboardResumeTimer) clearTimeout(keyboardResumeTimer);
-		keyboardResumeTimer = setTimeout(() => {
-			if (!isHovering && isInViewport && !prefersReducedMotion) {
-				autoPlayActive = true;
-				startAutoPlay();
-			}
-		}, 3000);
 	}
 
 	// ── Auto-play (requestAnimationFrame) ──
@@ -391,7 +380,6 @@
 	$effect(() => {
 		return () => {
 			stopAutoPlay();
-			if (keyboardResumeTimer) clearTimeout(keyboardResumeTimer);
 			if (momentumFrame) cancelAnimationFrame(momentumFrame);
 			if (jumpFallbackTimer) clearTimeout(jumpFallbackTimer);
 		};
