@@ -67,6 +67,7 @@ npm run preview  # Build preview locally
 │   ├── ISSUES.md
 │   ├── agents/              # Specialized agents
 │   │   ├── criador-conteudo.agent.md
+│   │   ├── designer-de-layout.agent.md
 │   │   ├── engenheiro-de-harness.agent.md
 │   │   ├── implementador.agent.md
 │   │   ├── orquestrador.agent.md
@@ -145,7 +146,7 @@ npm run preview  # Build preview locally
 
 ## Agent Orchestration
 
-The project uses a system of **5 pipeline agents + 3 support agents + 1 harness engineer** for automated quality-driven development:
+The project uses a system of **5 pipeline agents + 4 support agents + 1 harness engineer** for automated quality-driven development:
 
 | Agent | Role | Archetype | Tools |
 |--------|-------|-----------|-------------|
@@ -160,6 +161,7 @@ The project uses a system of **5 pipeline agents + 3 support agents + 1 harness 
 | Agent | Role | Archetype | Tools |
 |--------|-------|-----------|-------------|
 | `criador-conteudo` | Generates and updates institutional content (texts, descriptions, testimonials) | Specialist | read, search |
+| `designer-de-layout` | Analyzes layout and suggests aesthetic, UI, and UX improvements based on design principles (Gestalt, Nielsen's Heuristics, Laws of UX, MD3) | Auditor | read, search, browser |
 | `performance-auditor` | Audits Core Web Vitals, asset loading, blocking resources | Auditor | read, search, browser |
 | `refactor-css` | Refactors scoped CSS, extracts patterns to `app.css`, audits design tokens | Specialist | read, search, edit |
 
@@ -188,7 +190,7 @@ Every agent in the Zan.IA harness fits exactly one archetype. This classificatio
 | **Coordinator** | Orchestrates multi-agent workflows, manages HITL gates, tracks pipeline state | Full toolkit + `agent` | User-facing + subagent-invocable | `orquestrador` |
 | **Worker** | Executes a specific pipeline phase — structured input → structured output | Domain-specific | Subagent-invocable | `planejador`, `implementador` |
 | **Specialist** | Deep domain expertise, operates independently or on-demand | Domain-specific tools | User-invocable or on-demand | `criador-conteudo`, `refactor-css`, `engenheiro-de-harness` |
-| **Auditor** | Read-only analysis, produces reports — NEVER modifies files | read, search | On-demand or post-cycle | `revisor`, `performance-auditor` |
+| **Auditor** | Read-only analysis, produces reports — NEVER modifies files | read, search | On-demand or post-cycle | `revisor`, `performance-auditor`, `designer-de-layout` |
 | **Gatekeeper** | Enforces quality gates automatically | read, search, hooks | Automatic (hooks) | *(future)* |
 
 ### Agent Body Standards
