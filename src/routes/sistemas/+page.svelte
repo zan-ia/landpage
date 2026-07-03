@@ -11,7 +11,7 @@
 
 <svelte:head>
 	<title>Sites & Landing Pages | ZAN.IA</title>
-	<meta name="description" content="Sites modernos e landing pages que colocam seu negócio no mapa. Presença digital para pequenos e médios empresários. Apareça no Google, Facebook e Instagram." />
+	<meta name="description" content="Sites modernos e landing pages que colocam seu negócio no mapa. Presença digital para pequenos e médios negócios. Apareça no Google, Facebook e Instagram." />
 </svelte:head>
 
 <!-- ═══════════════════════════════════════════ -->

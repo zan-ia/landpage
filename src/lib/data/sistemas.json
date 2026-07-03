@@ -4,7 +4,7 @@
 		"badgeText": "Presença Digital",
 		"title": "Sites & Landing Pages que",
 		"highlight": "Colocam Seu Negócio no Mapa",
-		"subtitle": "Se o seu negócio não está na internet, ele não existe. Criamos sites modernos e landing pages que convertem — para que pequenos e médios empresários sejam encontrados, lembrados e escolhidos.",
+		"subtitle": "Se o seu negócio não está na internet, ele não existe. Criamos sites modernos e landing pages que convertem — para que pequenos e médios negócios sejam encontrados, lembrados e escolhidos.",
 		"primaryCta": {
 			"label": "Quero meu diagnóstico gratuito",
 			"icon": "chat"
@@ -23,7 +23,7 @@
 		"sectionSubtitle": "Cada dia sem presença digital é um dia em que clientes estão indo para o concorrente.",
 		"cards": [
 			{
-				"icon": "search_eye",
+				"icon": "manage_search",
 				"title": "Seu Cliente Está no Google",
 				"description": "97% dos consumidores pesquisam online antes de contratar um serviço. Se sua empresa não aparece, um concorrente aparece no seu lugar. Um site bem estruturado é o mínimo para ser encontrado.",
 				"tags": ["Google Meu Negócio", "SEO Local", "Visibilidade"]
