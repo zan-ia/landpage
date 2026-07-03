@@ -17,8 +17,8 @@
 	</div>
 	<div class="hero__content">
 		<div class="hero__badge">
-			<span class="material-symbols-outlined hero__badge-icon">bolt</span>
-			<span class="hero__badge-text">Revolução Deep Tech</span>
+			<span class="material-symbols-outlined hero__badge-icon" aria-hidden="true">bolt</span>
+			<span class="hero__badge-text">Tecnologia &amp; IA Aplicada</span>
 		</div>
 		<h1 class="hero__title">
 			Tecnologia de Ponta e Conteúdo de Elite. <br class="hide-mobile" />

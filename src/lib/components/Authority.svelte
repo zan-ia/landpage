@@ -44,7 +44,6 @@
 		padding: 96px var(--spacing-margin-mobile);
 		max-width: var(--spacing-container-max);
 		margin: 0 auto;
-		border-top: 1px solid rgba(59, 73, 76, 0.1);
 	}
 
 	.authority__grid {
