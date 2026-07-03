@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import site from '$lib/data/site.json';
+
+	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 </script>
 
 <section class="hero">
@@ -8,7 +11,7 @@
 		<img
 			src="{base}/assets/images/cover.png"
 			fetchpriority="high"
-			alt="Hero background - Deep Tech visual abstract"
+			alt=""
 			class="hero__image"
 		/>
 	</div>
@@ -25,10 +28,10 @@
 			Unimos a experiência de veteranos da indústria à inovação da IA para criar sistemas, automações e mídias integradas com custo-benefício imbatível.
 		</p>
 		<div class="hero__cta-wrapper">
-			<button class="hero__cta">
-				Transformar meu Negócio
-				<span class="material-symbols-outlined hero__cta-icon">trending_up</span>
-			</button>
+			<a class="hero__cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+				Falar com Especialista
+				<span class="material-symbols-outlined hero__cta-icon">chat</span>
+			</a>
 		</div>
 	</div>
 	<div class="hero__discovery">
@@ -108,13 +111,14 @@
 	.hero__title {
 		font-family: var(--font-display);
 		font-size: var(--font-size-headline-lg-mobile);
+		font-weight: var(--font-weight-display-lg);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-headline-lg);
 	}
 
 	@media (min-width: 768px) {
 		.hero__title {
-			font-size: var(--font-size-headline-lg);
+			font-size: var(--font-size-display-lg);
 		}
 	}
 
