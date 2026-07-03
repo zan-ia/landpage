@@ -1,9 +1,27 @@
 <script lang="ts">
 	import site from '$lib/data/site.json';
 	import { base } from '$app/paths';
+	import { page } from '$app/stores';
 
 	let scrolled = $state(false);
 	let menuOpen = $state(false);
+
+	/** Check if a nav item matches the current route */
+	function isActive(itemRef: string): boolean {
+		const current = $page.url.pathname;
+		// Home page: matches '/' or '/index.html'
+		if (itemRef === '/') return current === base + '/' || current === base || current === '/';
+		// Anchor links (/#contato): active only on home page
+		if (itemRef.startsWith('/#')) return current === base + '/' || current === base || current === '/';
+		// Internal routes (/sistemas, /agentes, etc.)
+		return current.startsWith(base + itemRef) || current === base + itemRef;
+	}
+
+	/** CONTATO link behavior: WhatsApp on internal pages, anchor on home */
+	function contactHref(): string {
+		const whatsapp = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+		return isActive('/') ? resolveHref('/#contato') : whatsapp;
+	}
 
 	function handleScroll() {
 		scrolled = window.scrollY > 20;
@@ -70,9 +88,20 @@
 			<span class="material-symbols-outlined header__icon">memory</span>
 			<span class="header__title">ZAN.IA</span>
 		</a>
-		<nav class="header__nav" class:header__nav--open={menuOpen}>
+		<nav class="header__nav" class:header__nav--open={menuOpen} aria-label="Main navigation">
 			{#each site.header.navItems as item}
-				<a href={resolveHref(item.ref)} class="header__link" onclick={closeMenu}>{item.label}</a>
+				{@const href = item.label === 'CONTATO' ? contactHref() : resolveHref(item.ref)}
+				{@const isExternal = href.startsWith('https://')}
+				<a
+					href={href}
+					class="header__link"
+					class:header__link--active={isActive(item.ref)}
+					aria-current={isActive(item.ref) ? 'page' : undefined}
+					onclick={closeMenu}
+					{...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+				>
+					{item.label}
+				</a>
 			{/each}
 		</nav>
 		<button
@@ -89,8 +118,8 @@
 </header>
 
 {#if menuOpen}
-	<!-- svelte-ignore a11y_no_static_element_interactions a11y_click_events_have_key_events -->
-	<div class="header__overlay" onclick={closeMenu} onkeydown={(e) => { if (e.key === 'Escape') closeMenu(); }} tabindex="-1"></div>
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div class="header__overlay" onclick={closeMenu} onkeydown={(e) => { if (e.key === 'Escape') closeMenu(); }}></div>
 {/if}
 
 <style>
@@ -208,6 +237,11 @@
 	.header__link:hover {
 		opacity: 1;
 		background: rgba(0, 224, 255, 0.08);
+	}
+
+	.header__link--active {
+		opacity: 1;
+		color: var(--color-primary);
 	}
 
 	/* ── Mobile ── */
