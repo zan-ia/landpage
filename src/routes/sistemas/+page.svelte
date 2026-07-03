@@ -10,8 +10,8 @@
 </script>
 
 <svelte:head>
-	<title>Sistemas & Sites de IA | ZAN.IA</title>
-	<meta name="description" content="Sistemas e sites de alta performance com IA integrada. Arquitetura escalável, performance extrema e stack next-gen para escala global." />
+	<title>Sites & Landing Pages | ZAN.IA</title>
+	<meta name="description" content="Sites modernos e landing pages que colocam seu negócio no mapa. Presença digital para pequenos e médios empresários. Apareça no Google, Facebook e Instagram." />
 </svelte:head>
 
 <!-- ═══════════════════════════════════════════ -->
