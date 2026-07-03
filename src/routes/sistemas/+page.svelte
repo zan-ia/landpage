@@ -87,109 +87,93 @@
 			<div class="preview__mockup" aria-hidden="true">
 				<div class="preview__phone">
 					<div class="preview__notch"></div>
-					<div class="stitch-site">
-						<!-- Header -->
-						<header class="stitch-site__header">
-							<div class="stitch-site__logo">
-								<span class="material-symbols-outlined">travel_explore</span>
-								<span class="stitch-site__logo-text">Cataratas Tour</span>
-							</div>
-							<a class="stitch-site__whatsapp-btn" href="#">WhatsApp</a>
-						</header>
 
-						<!-- Hero -->
-						<section class="stitch-site__hero">
-							<div class="stitch-site__hero-bg"></div>
-							<div class="stitch-site__hero-content">
-								<p class="stitch-site__hero-headline">
-									Sua agência de turismo não aparece no Google? Você está <span class="stitch-site__hero-highlight">perdendo turistas</span> todos os dias para a concorrência.
-								</p>
-								<p class="stitch-site__hero-sub">
-									Turistas buscam "passeio em Foz" antes mesmo de chegar na cidade. Se você não aparece, outro guia leva o cliente.
-								</p>
-								<div class="stitch-site__hero-btn">Quero Aparecer no Google</div>
+					<!-- RESULT SCREEN: Google Maps + WhatsApp -->
+					<div class="result-screen">
+						<!-- Status bar -->
+						<div class="result-screen__status-bar">
+							<span>9:41</span>
+							<div class="result-screen__status-icons">
+								<div class="result-screen__signal"></div>
+								<div class="result-screen__wifi"></div>
+								<div class="result-screen__battery"></div>
 							</div>
-						</section>
+						</div>
 
-						<!-- Urgency Dark Section -->
-						<section class="stitch-site__urgency">
-							<div class="stitch-site__urgency-title">Por que sua agência PRECISA de um site hoje?</div>
-							<p class="stitch-site__urgency-sub">Enquanto você depende de placa na rua, seus concorrentes estão captando turistas online.</p>
-							<div class="stitch-site__warning-card">
-								<span class="material-symbols-outlined">cancel</span>
-								<span>90% dos turistas pesquisam no Google antes de contratar</span>
+						<!-- Google Maps area -->
+						<div class="result-screen__maps">
+							<div class="result-screen__maps-searchbar">
+								<span class="material-symbols-outlined">search</span>
+								<span>Seu Negócio</span>
+								<span class="material-symbols-outlined">mic</span>
 							</div>
-							<div class="stitch-site__warning-card">
-								<span class="material-symbols-outlined">warning</span>
-								<span>Sem site = sem credibilidade para turistas estrangeiros</span>
+							<div class="result-screen__map">
+								<div class="result-screen__map-marker">
+									<span class="material-symbols-outlined">location_on</span>
+								</div>
 							</div>
-							<div class="stitch-site__warning-card">
-								<span class="material-symbols-outlined">dangerous</span>
-								<span>Depender só de recomendação boca a boca limita seu crescimento</span>
-							</div>
-						</section>
-
-						<!-- Bento Grid Solutions -->
-						<section class="stitch-site__solutions">
-							<h2 class="stitch-site__solutions-title">O Site Perfeito para sua Agência de Turismo</h2>
-							<div class="stitch-site__bento">
-								<div class="stitch-site__bento-card stitch-site__bento-card--wide">
-									<div class="stitch-site__bento-icon stitch-site__bento-icon--mobile"></div>
+							<div class="result-screen__map-card">
+								<div class="result-screen__map-card-header">
 									<div>
-										<h4>100% Mobile — Onde o Turista Está</h4>
-										<p>Turistas usam celular para tudo. Seu site carrega rápido e funciona perfeitamente em qualquer tela.</p>
+										<h3>Seu Negócio</h3>
+										<span class="material-symbols-outlined">star</span>
+										<span>4.9 (142)</span>
+										<span>·</span>
+										<span>Aberto agora</span>
 									</div>
 								</div>
-								<div class="stitch-site__bento-card">
-									<div class="stitch-site__bento-icon stitch-site__bento-icon--whatsapp"></div>
-									<h4>Reserva via WhatsApp</h4>
-									<p>Turista clica e fala com você na hora. Fecha o passeio sem sair do celular.</p>
-								</div>
-								<div class="stitch-site__bento-card">
-									<div class="stitch-site__bento-icon stitch-site__bento-icon--seo"></div>
-									<h4>SEO Local em Foz</h4>
-									<p>Apareça no topo para "passeio Cataratas", "city tour Foz" e buscas da região.</p>
-								</div>
-								<div class="stitch-site__bento-card stitch-site__bento-card--wide stitch-site__bento-card--blue">
-									<div class="stitch-site__bento-icon stitch-site__bento-icon--speed"></div>
-									<div>
-										<h4>Multilíngue — Inglês e Espanhol</h4>
-										<p>Foz recebe turistas do mundo todo. Seu site em 3 idiomas para atender brasileiros, argentinos e americanos.</p>
+								<div class="result-screen__map-card-actions">
+									<div class="result-screen__map-action">
+										<span class="material-symbols-outlined">directions</span>
+										<span>Rota</span>
+									</div>
+									<div class="result-screen__map-action result-screen__map-action--chat">
+										<span class="material-symbols-outlined">chat</span>
+										<span>WhatsApp</span>
+									</div>
+									<div class="result-screen__map-action">
+										<span class="material-symbols-outlined">call</span>
+										<span>Ligar</span>
 									</div>
 								</div>
 							</div>
-						</section>
+						</div>
 
-						<!-- Process Simple -->
-						<section class="stitch-site__process">
-							<div class="stitch-site__process-badge">SEM COMPLICAÇÃO</div>
-							<h3>Seu Site de Turismo no Ar em Dias.</h3>
-							<p>Nós cuidamos de tudo: design, fotos das Cataratas e Itaipu, textos, hospedagem. Você só atende os clientes.</p>
-							<div class="stitch-site__checkmarks">
-								<div><span class="material-symbols-outlined">check_circle</span> Entrega em 7 dias</div>
-								<div><span class="material-symbols-outlined">check_circle</span> Suporte via WhatsApp</div>
-								<div><span class="material-symbols-outlined">check_circle</span> Parcelamento Facilitado</div>
+						<!-- WhatsApp Chat -->
+						<div class="result-screen__whatsapp">
+							<div class="result-screen__whatsapp-header">
+								<span class="material-symbols-outlined">arrow_back</span>
+								<div class="result-screen__whatsapp-avatar">SN</div>
+								<div class="result-screen__whatsapp-header-info">
+									<div class="result-screen__whatsapp-name">Seu Negócio</div>
+									<div class="result-screen__whatsapp-status">online</div>
+								</div>
+								<span class="material-symbols-outlined">more_vert</span>
 							</div>
-						</section>
-
-						<!-- Blue CTA -->
-						<section class="stitch-site__cta">
-							<h2>Enquanto você lê isso, um turista está buscando "passeio em Foz" no Google.</h2>
-							<p>Não deixe ele encontrar o concorrente. Sua agência merece estar no topo.</p>
-							<div class="stitch-site__cta-btn">Solicitar Orçamento Grátis</div>
-						</section>
-
-						<!-- Footer -->
-						<footer class="stitch-site__footer">
-							<div class="stitch-site__footer-brand">Cataratas Tour</div>
-							<p>© 2024 Cataratas Tour Foz do Iguaçu</p>
-							<div class="stitch-site__footer-links">
-								<span>Passeios</span>
-								<span>Cataratas</span>
-								<span>Itaipu</span>
-								<span>Contato</span>
+							<div class="result-screen__whatsapp-chat">
+								<div class="result-screen__msg result-screen__msg--received">
+									<p>Boa tarde! Gostaria de agendar para amanhã.</p>
+									<span class="result-screen__msg-time">14:32</span>
+								</div>
+								<div class="result-screen__msg result-screen__msg--sent">
+									<p>Claro! Temos horário às 10h e 14h. Qual prefere?</p>
+									<span class="result-screen__msg-time">14:33</span>
+								</div>
+								<div class="result-screen__msg result-screen__msg--received">
+									<p>10h! Pode confirmar?</p>
+									<span class="result-screen__msg-time">14:33</span>
+								</div>
+								<div class="result-screen__msg result-screen__msg--sent">
+									<p>Confirmado! Te esperamos amanhã às 10h 😊</p>
+									<span class="result-screen__msg-time">14:34 ✓✓</span>
+								</div>
 							</div>
-						</footer>
+							<div class="result-screen__whatsapp-input">
+								<span class="material-symbols-outlined">add_circle</span>
+								<div class="result-screen__whatsapp-input-field">Mensagem</div>
+								<span class="material-symbols-outlined">sentiment_satisfied</span>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -455,362 +439,332 @@
 	}
 
 	/* ═══════════════════════════════════════════ */
-	/* STITCH SITE (inside phone)                  */
+	/* RESULT SCREEN: Google Maps + WhatsApp      */
 	/* ═══════════════════════════════════════════ */
-	.stitch-site {
+	.result-screen {
 		width: 100%;
 		height: 100%;
-		background: #f8f9ff;
+		background: #fff;
 		border-radius: 24px;
-		overflow-y: auto;
-		overflow-x: hidden;
-		font-family: Inter, sans-serif;
-		color: #0b1c30;
-		scrollbar-width: none;
-	}
-
-	.stitch-site::-webkit-scrollbar { display: none; }
-
-	/* Header */
-	.stitch-site__header {
+		overflow: hidden;
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 8px 12px;
-		background: rgba(248, 249, 255, 0.9);
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		border-bottom: 1px solid #e2e8f0;
+		flex-direction: column;
+		font-family: Inter, -apple-system, sans-serif;
+		color: #202124;
 	}
 
-	.stitch-site__logo {
+	/* Status bar */
+	.result-screen__status-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 6px 16px 4px;
+		font-size: 9px;
+		font-weight: 600;
+		background: #fff;
+	}
+
+	.result-screen__status-icons {
 		display: flex;
 		align-items: center;
 		gap: 4px;
-		color: #0050cb;
 	}
 
-	.stitch-site__logo .material-symbols-outlined { font-size: 16px; }
-
-	.stitch-site__logo-text {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 14px;
-		font-weight: 800;
+	.result-screen__signal {
+		width: 12px;
+		height: 8px;
+		background: linear-gradient(to top, #202124 20%, #202124 40%, #202124 60%, #202124 80%, #202124 100%);
+		border-radius: 1px;
 	}
 
-	.stitch-site__whatsapp-btn {
-		background: #0050cb;
-		color: #fff;
-		padding: 4px 12px;
-		border-radius: 16px;
-		font-size: 10px;
-		font-weight: 600;
-		white-space: nowrap;
+	.result-screen__wifi {
+		width: 10px;
+		height: 8px;
+		border: 1.5px solid #202124;
+		border-top: none;
+		border-radius: 0 0 50% 50%;
 	}
 
-	/* Hero */
-	.stitch-site__hero {
+	.result-screen__battery {
+		width: 16px;
+		height: 8px;
+		border: 1.2px solid #202124;
+		border-radius: 2px;
+		padding: 1.2px;
 		position: relative;
-		min-height: 220px;
+	}
+	.result-screen__battery::before {
+		content: '';
+		position: absolute;
+		right: -3px;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 2px;
+		height: 4px;
+		background: #202124;
+		border-radius: 0 1px 1px 0;
+	}
+	.result-screen__battery::after {
+		content: '';
+		display: block;
+		width: 100%;
+		height: 100%;
+		background: #202124;
+		border-radius: 1px;
+	}
+
+	/* Google Maps section */
+	.result-screen__maps {
+		flex: 1;
 		display: flex;
-		align-items: center;
+		flex-direction: column;
+		position: relative;
 		overflow: hidden;
 	}
 
-	.stitch-site__hero-bg {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(135deg, #f8f9ff 0%, #dce9ff 50%, #cbdbf5 100%);
-	}
-
-	.stitch-site__hero-bg::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: radial-gradient(ellipse at 80% 30%, rgba(0, 102, 255, 0.15), transparent 60%);
-	}
-
-	.stitch-site__hero-content {
-		position: relative;
-		z-index: 2;
-		padding: 24px 16px;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	.stitch-site__hero-headline {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 16px;
-		font-weight: 700;
-		line-height: 1.15;
-		color: #0b1c30;
-	}
-
-	.stitch-site__hero-highlight {
-		color: #0050cb;
-	}
-
-	.stitch-site__hero-sub {
-		font-size: 10px;
-		line-height: 1.4;
-		color: #424656;
-	}
-
-	.stitch-site__hero-btn {
-		align-self: flex-start;
-		background: #F59E0B;
-		color: #0b1c30;
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 11px;
-		font-weight: 700;
-		padding: 8px 16px;
-		border-radius: 6px;
-		margin-top: 4px;
-	}
-
-	/* Urgency Dark */
-	.stitch-site__urgency {
-		background: #213145;
-		color: #eaf1ff;
-		padding: 20px 16px;
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-
-	.stitch-site__urgency-title {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 13px;
-		font-weight: 700;
-		color: #dae1ff;
-	}
-
-	.stitch-site__urgency-sub {
-		font-size: 9px;
-		color: #c2c6d8;
-	}
-
-	.stitch-site__warning-card {
+	.result-screen__maps-searchbar {
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		padding: 10px;
-		background: rgba(255, 255, 255, 0.06);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: 8px;
-		font-family: 'Hanken Grotesk', sans-serif;
+		margin: 8px 12px;
+		padding: 8px 12px;
+		background: #fff;
+		border-radius: 20px;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+		font-size: 10px;
+		color: #5f6368;
+		z-index: 2;
+	}
+
+	.result-screen__maps-searchbar .material-symbols-outlined {
+		font-size: 14px;
+		color: #5f6368;
+	}
+
+	.result-screen__map {
+		flex: 1;
+		background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 30%, #c6dafc 50%, #e8eaed 70%, #f8f9fa 100%);
+		position: relative;
+	}
+
+	.result-screen__map::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			/* Roads horizontal */
+			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 30px / 100% 8px no-repeat,
+			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 55px / 100% 8px no-repeat,
+			/* Roads vertical */
+			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 30px 0 / 8px 100% no-repeat,
+			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 100px 0 / 8px 100% no-repeat,
+			/* Water/park area */
+			radial-gradient(ellipse at 20% 40%, #a8d1a8 0%, transparent 40%),
+			radial-gradient(ellipse at 80% 70%, #a8d1a8 0%, transparent 30%);
+		opacity: 0.7;
+	}
+
+	.result-screen__map-marker {
+		position: absolute;
+		top: 45%;
+		left: 45%;
+		z-index: 3;
+		animation: bounce 1s ease-in-out infinite;
+	}
+
+	.result-screen__map-marker .material-symbols-outlined {
+		font-size: 32px;
+		color: #ea4335;
+		font-variation-settings: 'FILL' 1;
+		filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+	}
+
+	@keyframes bounce {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-6px); }
+	}
+
+	.result-screen__map-card {
+		background: #fff;
+		margin: 0 8px 8px;
+		border-radius: 12px;
+		padding: 10px 12px;
+		box-shadow: 0 -1px 8px rgba(0,0,0,0.1);
+		z-index: 2;
+	}
+
+	.result-screen__map-card-header h3 {
+		font-size: 12px;
+		font-weight: 700;
+		color: #202124;
+	}
+
+	.result-screen__map-card-header > div {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.result-screen__map-card-header .material-symbols-outlined {
+		font-size: 10px;
+		color: #fbbc04;
+		font-variation-settings: 'FILL' 1;
+	}
+
+	.result-screen__map-card-header span {
+		font-size: 9px;
+		color: #5f6368;
+	}
+
+	.result-screen__map-card-actions {
+		display: flex;
+		gap: 8px;
+		margin-top: 8px;
+	}
+
+	.result-screen__map-action {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		background: #f1f3f4;
+		padding: 6px 10px;
+		border-radius: 16px;
+		font-size: 9px;
+		font-weight: 600;
+		color: #202124;
+	}
+
+	.result-screen__map-action--chat {
+		background: #dcf8c6;
+		color: #075e54;
+	}
+
+	.result-screen__map-action .material-symbols-outlined {
+		font-size: 13px !important;
+		color: inherit !important;
+	}
+
+	/* WhatsApp section */
+	.result-screen__whatsapp {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		background: #efeae2;
+		background-image:
+			radial-gradient(circle at 10% 20%, rgba(0,0,0,0.015) 1px, transparent 1px),
+			radial-gradient(circle at 90% 80%, rgba(0,0,0,0.015) 1px, transparent 1px);
+		background-size: 30px 30px;
+	}
+
+	.result-screen__whatsapp-header {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 10px;
+		background: #075e54;
+		color: #fff;
+	}
+
+	.result-screen__whatsapp-header .material-symbols-outlined {
+		font-size: 14px;
+	}
+
+	.result-screen__whatsapp-avatar {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: #128c7e;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 10px;
+		font-weight: 700;
+		color: #fff;
+		flex-shrink: 0;
+	}
+
+	.result-screen__whatsapp-header-info {
+		flex: 1;
+	}
+
+	.result-screen__whatsapp-name {
 		font-size: 11px;
 		font-weight: 600;
 	}
 
-	.stitch-site__warning-card .material-symbols-outlined {
-		font-size: 16px;
-		color: #ba1a1a;
-		flex-shrink: 0;
+	.result-screen__whatsapp-status {
+		font-size: 8px;
+		opacity: 0.8;
 	}
 
-	/* Solutions Bento */
-	.stitch-site__solutions {
-		padding: 20px 16px;
-		background: #f8f9ff;
-	}
-
-	.stitch-site__solutions-title {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 13px;
-		font-weight: 700;
-		text-align: center;
-		margin-bottom: 12px;
-		color: #0b1c30;
-	}
-
-	.stitch-site__bento {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 6px;
-	}
-
-	.stitch-site__bento-card {
-		background: #fff;
-		border: 1px solid #e2e8f0;
-		border-radius: 8px;
-		padding: 10px;
+	.result-screen__whatsapp-chat {
+		flex: 1;
+		overflow: hidden;
+		padding: 8px 10px;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		text-align: center;
-		gap: 6px;
-		transition: transform 0.2s;
+		gap: 5px;
 	}
 
-	.stitch-site__bento-card--wide {
-		grid-column: 1 / -1;
-		flex-direction: row;
-		text-align: left;
-		align-items: center;
-	}
-
-	.stitch-site__bento-card--blue {
-		background: #0066ff;
-		color: #fff;
-		border-color: #0066ff;
-	}
-
-	.stitch-site__bento-card--blue p { color: rgba(255,255,255,0.85); }
-
-	.stitch-site__bento-icon {
-		width: 32px;
-		height: 32px;
+	.result-screen__msg {
+		max-width: 80%;
+		padding: 6px 8px 4px;
 		border-radius: 6px;
-		flex-shrink: 0;
-	}
-
-	.stitch-site__bento-icon--mobile   { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/%3E%3C/svg%3E") center/18px no-repeat; }
-	.stitch-site__bento-icon--whatsapp { background: #e1ffec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2325D366'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center/16px no-repeat; }
-	.stitch-site__bento-icon--seo      { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") center/18px no-repeat; }
-	.stitch-site__bento-icon--speed    { background: rgba(255,255,255,0.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'/%3E%3C/svg%3E") center/18px no-repeat; }
-
-	.stitch-site__bento-card h4 {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 11px;
-		font-weight: 700;
-		color: inherit;
-	}
-
-	.stitch-site__bento-card p {
-		font-size: 8px;
-		line-height: 1.35;
-		color: #424656;
-	}
-
-	/* Process */
-	.stitch-site__process {
-		padding: 20px 16px;
-		background: #eff4ff;
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 8px;
-		border-top: 1px solid #e2e8f0;
-		border-bottom: 1px solid #e2e8f0;
-	}
-
-	.stitch-site__process-badge {
-		display: inline-block;
-		padding: 2px 10px;
-		border-radius: 10px;
-		background: #008259;
-		color: #e1ffec;
-		font-size: 8px;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-	}
-
-	.stitch-site__process h3 {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 13px;
-		font-weight: 700;
-		color: #0b1c30;
-	}
-
-	.stitch-site__process > p {
+		position: relative;
 		font-size: 9px;
-		color: #424656;
-		line-height: 1.35;
-		max-width: 180px;
-	}
-
-	.stitch-site__checkmarks {
-		display: flex;
-		gap: 10px;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-
-	.stitch-site__checkmarks > div {
-		display: flex;
-		align-items: center;
-		gap: 4px;
-		font-size: 9px;
-		font-weight: 500;
-		color: #424656;
-	}
-
-	.stitch-site__checkmarks .material-symbols-outlined {
-		font-size: 14px;
-		color: #006645;
-		font-variation-settings: 'FILL' 1;
-	}
-
-	/* Blue CTA */
-	.stitch-site__cta {
-		background: #0050cb;
-		color: #fff;
-		padding: 20px 16px;
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.stitch-site__cta h2 {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 13px;
-		font-weight: 700;
-		line-height: 1.2;
-	}
-
-	.stitch-site__cta p {
-		font-size: 9px;
-		opacity: 0.9;
 		line-height: 1.3;
 	}
 
-	.stitch-site__cta-btn {
-		background: #F59E0B;
-		color: #0b1c30;
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 12px;
-		font-weight: 700;
-		padding: 8px 20px;
-		border-radius: 6px;
-		margin-top: 4px;
+	.result-screen__msg--received {
+		align-self: flex-start;
+		background: #fff;
+		border-top-left-radius: 2px;
+		box-shadow: 0 1px 1px rgba(0,0,0,0.08);
 	}
 
-	/* Footer */
-	.stitch-site__footer {
-		background: #213145;
-		color: #d3e4fe;
-		padding: 16px;
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
+	.result-screen__msg--sent {
+		align-self: flex-end;
+		background: #dcf8c6;
+		border-top-right-radius: 2px;
+		box-shadow: 0 1px 1px rgba(0,0,0,0.08);
 	}
 
-	.stitch-site__footer-brand {
-		font-family: 'Hanken Grotesk', sans-serif;
-		font-size: 13px;
-		font-weight: 700;
-		color: #f8f9ff;
+	.result-screen__msg p {
+		margin: 0;
+		color: #202124;
 	}
 
-	.stitch-site__footer p {
+	.result-screen__msg-time {
+		display: block;
+		text-align: right;
 		font-size: 7px;
-		color: #c2c6d8;
+		color: #8696a0;
+		margin-top: 2px;
 	}
 
-	.stitch-site__footer-links {
+	.result-screen__whatsapp-input {
 		display: flex;
-		gap: 10px;
-		justify-content: center;
-		font-size: 7px;
-		color: #c2c6d8;
-		margin-top: 4px;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 10px;
+		background: #f0f2f5;
+	}
+
+	.result-screen__whatsapp-input .material-symbols-outlined {
+		font-size: 18px;
+		color: #8696a0;
+	}
+
+	.result-screen__whatsapp-input-field {
+		flex: 1;
+		height: 28px;
+		background: #fff;
+		border-radius: 16px;
+		display: flex;
+		align-items: center;
+		padding: 0 12px;
+		font-size: 10px;
+		color: #8696a0;
 	}
 
 	.preview__features {
