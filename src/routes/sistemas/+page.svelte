@@ -87,39 +87,109 @@
 			<div class="preview__mockup" aria-hidden="true">
 				<div class="preview__phone">
 					<div class="preview__notch"></div>
-					<div class="preview__screen">
-						<div class="preview__browser-bar">
-							<span class="preview__dot preview__dot--red"></span>
-							<span class="preview__dot preview__dot--yellow"></span>
-							<span class="preview__dot preview__dot--green"></span>
-							<div class="preview__url-bar"></div>
-						</div>
-						<div class="preview__hero">
-							<div class="preview__hero-badge">
-								<span class="preview__badge-dot"></span>
-								Aberto
+					<div class="stitch-site">
+						<!-- Header -->
+						<header class="stitch-site__header">
+							<div class="stitch-site__logo">
+								<span class="material-symbols-outlined">language</span>
+								<span class="stitch-site__logo-text">Zan.IA</span>
 							</div>
-							<div class="preview__hero-title">Seu Negócio</div>
-							<div class="preview__hero-sub">Serviços premium para sua cidade</div>
-							<div class="preview__hero-cta">Falar no WhatsApp</div>
-						</div>
-						<div class="preview__cards">
-							<div class="preview__mini-card">
-								<div class="preview__mini-img"></div>
-								<div class="preview__mini-title">Serviço 1</div>
+							<a class="stitch-site__whatsapp-btn" href="#">WhatsApp</a>
+						</header>
+
+						<!-- Hero -->
+						<section class="stitch-site__hero">
+							<div class="stitch-site__hero-bg"></div>
+							<div class="stitch-site__hero-content">
+								<p class="stitch-site__hero-headline">
+									Seu negócio não aparece no Google? Você está <span class="stitch-site__hero-highlight">perdendo clientes</span> todos os dias para a concorrência.
+								</p>
+								<p class="stitch-site__hero-sub">
+									Tenha um site profissional, rápido e otimizado por especialistas. Colocamos sua empresa no mapa digital por um valor que cabe no seu bolso.
+								</p>
+								<div class="stitch-site__hero-btn">Quero um Site Profissional</div>
 							</div>
-							<div class="preview__mini-card">
-								<div class="preview__mini-img"></div>
-								<div class="preview__mini-title">Serviço 2</div>
+						</section>
+
+						<!-- Urgency Dark Section -->
+						<section class="stitch-site__urgency">
+							<div class="stitch-site__urgency-title">Por que sua empresa PRECISA de um site hoje?</div>
+							<p class="stitch-site__urgency-sub">Estar fora da internet é entregar seus clientes de bandeja para quem já tem um site.</p>
+							<div class="stitch-site__warning-card">
+								<span class="material-symbols-outlined">cancel</span>
+								<span>Sem site = Invisível no Google</span>
 							</div>
-							<div class="preview__mini-card">
-								<div class="preview__mini-img"></div>
-								<div class="preview__mini-title">Serviço 3</div>
+							<div class="stitch-site__warning-card">
+								<span class="material-symbols-outlined">warning</span>
+								<span>Perda de credibilidade profissional</span>
 							</div>
-						</div>
-					</div>
-					<div class="preview__floating-whatsapp">
-						<span class="material-symbols-outlined">chat</span>
+							<div class="stitch-site__warning-card">
+								<span class="material-symbols-outlined">dangerous</span>
+								<span>Depender só do Instagram é um risco</span>
+							</div>
+						</section>
+
+						<!-- Bento Grid Solutions -->
+						<section class="stitch-site__solutions">
+							<h2 class="stitch-site__solutions-title">A Solução Completa para o seu Negócio</h2>
+							<div class="stitch-site__bento">
+								<div class="stitch-site__bento-card stitch-site__bento-card--wide">
+									<div class="stitch-site__bento-icon stitch-site__bento-icon--mobile"></div>
+									<div>
+										<h4>Design Moderno &amp; 100% Mobile</h4>
+										<p>Site exclusivo que reflete sua marca e carrega perfeitamente em qualquer celular — onde 90% dos seus clientes estão.</p>
+									</div>
+								</div>
+								<div class="stitch-site__bento-card">
+									<div class="stitch-site__bento-icon stitch-site__bento-icon--whatsapp"></div>
+									<h4>Botão WhatsApp</h4>
+									<p>Facilite o contato direto e feche vendas na hora.</p>
+								</div>
+								<div class="stitch-site__bento-card">
+									<div class="stitch-site__bento-icon stitch-site__bento-icon--seo"></div>
+									<h4>SEO Local</h4>
+									<p>Apareça no topo para quem busca seu serviço na sua região.</p>
+								</div>
+								<div class="stitch-site__bento-card stitch-site__bento-card--wide stitch-site__bento-card--blue">
+									<div class="stitch-site__bento-icon stitch-site__bento-icon--speed"></div>
+									<div>
+										<h4>Velocidade Ultrarrápida</h4>
+										<p>Seu site carrega em menos de 3 segundos. Não perca clientes por lentidão.</p>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- Process Simple -->
+						<section class="stitch-site__process">
+							<div class="stitch-site__process-badge">SEM COMPLICAÇÃO</div>
+							<h3>Processo Simples, Rápido e Econômico.</h3>
+							<p>Nós cuidamos de toda a parte técnica, hospedagem e design. Você foca apenas em atender os novos clientes que vão chegar.</p>
+							<div class="stitch-site__checkmarks">
+								<div><span class="material-symbols-outlined">check_circle</span> Entrega em 7 dias</div>
+								<div><span class="material-symbols-outlined">check_circle</span> Suporte via WhatsApp</div>
+								<div><span class="material-symbols-outlined">check_circle</span> Parcelamento Facilitado</div>
+							</div>
+						</section>
+
+						<!-- Blue CTA -->
+						<section class="stitch-site__cta">
+							<h2>Não deixe sua concorrência dominar o Google.</h2>
+							<p>Sua presença digital começa agora. Solicite seu orçamento gratuito.</p>
+							<div class="stitch-site__cta-btn">Solicitar Orçamento Grátis</div>
+						</section>
+
+						<!-- Footer -->
+						<footer class="stitch-site__footer">
+							<div class="stitch-site__footer-brand">Zan.IA</div>
+							<p>© 2024 Zan.IA Web Design</p>
+							<div class="stitch-site__footer-links">
+								<span>Serviços</span>
+								<span>Portfolio</span>
+								<span>FAQ</span>
+								<span>Contact</span>
+							</div>
+						</footer>
 					</div>
 				</div>
 			</div>
@@ -338,7 +408,7 @@
 		line-height: var(--line-height-body-md);
 	}
 
-	/* ── Preview (phone mockup + features) ── */
+	/* ── Preview (phone mockup + featues) ── */
 	.preview {
 		display: grid;
 		grid-template-columns: 1fr;
@@ -357,7 +427,7 @@
 	.preview__phone {
 		width: 240px;
 		height: 480px;
-		background: linear-gradient(135deg, #0c1324 0%, #191f31 100%);
+		background: #0c1324;
 		border-radius: 36px;
 		padding: 12px;
 		border: 1px solid rgba(186, 242, 255, 0.2);
@@ -365,6 +435,7 @@
 		position: relative;
 		transform: rotate(-2deg);
 		transition: transform 0.5s ease;
+		overflow: hidden;
 	}
 
 	.preview__phone:hover {
@@ -373,175 +444,373 @@
 
 	.preview__notch {
 		position: absolute;
-		top: 16px;
+		top: 12px;
 		left: 50%;
 		transform: translateX(-50%);
 		width: 80px;
 		height: 20px;
 		background: #000;
 		border-radius: 12px;
-		z-index: 5;
+		z-index: 20;
 	}
 
-	.preview__screen {
+	/* ═══════════════════════════════════════════ */
+	/* STITCH SITE (inside phone)                  */
+	/* ═══════════════════════════════════════════ */
+	.stitch-site {
 		width: 100%;
 		height: 100%;
-		background: #0c1324;
+		background: #f8f9ff;
 		border-radius: 24px;
-		overflow: hidden;
-		display: flex;
-		flex-direction: column;
+		overflow-y: auto;
+		overflow-x: hidden;
+		font-family: Inter, sans-serif;
+		color: #0b1c30;
+		scrollbar-width: none;
 	}
 
-	.preview__browser-bar {
+	.stitch-site::-webkit-scrollbar { display: none; }
+
+	/* Header */
+	.stitch-site__header {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		justify-content: space-between;
 		padding: 8px 12px;
-		background: rgba(186, 242, 255, 0.04);
-		border-bottom: 1px solid rgba(186, 242, 255, 0.05);
+		background: rgba(248, 249, 255, 0.9);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		border-bottom: 1px solid #e2e8f0;
 	}
 
-	.preview__dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		flex-shrink: 0;
+	.stitch-site__logo {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		color: #0050cb;
 	}
 
-	.preview__dot--red { background: var(--color-terminal-red); }
-	.preview__dot--yellow { background: var(--color-terminal-yellow); }
-	.preview__dot--green { background: var(--color-terminal-green); }
+	.stitch-site__logo .material-symbols-outlined { font-size: 16px; }
 
-	.preview__url-bar {
-		flex: 1;
-		height: 16px;
-		background: rgba(186, 242, 255, 0.08);
-		border-radius: 8px;
-		margin-left: 4px;
+	.stitch-site__logo-text {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 14px;
+		font-weight: 800;
+	}
+
+	.stitch-site__whatsapp-btn {
+		background: #0050cb;
+		color: #fff;
+		padding: 4px 12px;
+		border-radius: 16px;
+		font-size: 10px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	/* Hero */
+	.stitch-site__hero {
 		position: relative;
+		min-height: 220px;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
 	}
 
-	.preview__url-bar::after {
-		content: 'seunegocio.com.br';
+	.stitch-site__hero-bg {
 		position: absolute;
-		left: 8px;
-		top: 50%;
-		transform: translateY(-50%);
-		font-family: var(--font-code);
-		font-size: 8px;
-		color: var(--color-on-surface-variant);
-		opacity: 0.7;
+		inset: 0;
+		background: linear-gradient(135deg, #f8f9ff 0%, #dce9ff 50%, #cbdbf5 100%);
 	}
 
-	.preview__hero {
-		padding: 20px 14px;
+	.stitch-site__hero-bg::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(ellipse at 80% 30%, rgba(0, 102, 255, 0.15), transparent 60%);
+	}
+
+	.stitch-site__hero-content {
+		position: relative;
+		z-index: 2;
+		padding: 24px 16px;
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 10px;
 	}
 
-	.preview__hero-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		font-family: var(--font-code);
-		font-size: 8px;
-		color: var(--color-primary-container);
-		padding: 3px 10px;
-		border: 1px solid rgba(0, 224, 255, 0.3);
-		border-radius: 12px;
-		align-self: flex-start;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-	}
-
-	.preview__badge-dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--color-terminal-green);
-		flex-shrink: 0;
-		animation: pulse-glow 2s ease-in-out infinite;
-	}
-
-	.preview__hero-title {
-		font-family: var(--font-display);
-		font-size: 18px;
+	.stitch-site__hero-headline {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 16px;
 		font-weight: 700;
-		color: var(--color-on-surface);
+		line-height: 1.15;
+		color: #0b1c30;
+	}
+
+	.stitch-site__hero-highlight {
+		color: #0050cb;
+	}
+
+	.stitch-site__hero-sub {
+		font-size: 10px;
+		line-height: 1.4;
+		color: #424656;
+	}
+
+	.stitch-site__hero-btn {
+		align-self: flex-start;
+		background: #F59E0B;
+		color: #0b1c30;
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 11px;
+		font-weight: 700;
+		padding: 8px 16px;
+		border-radius: 6px;
+		margin-top: 4px;
+	}
+
+	/* Urgency Dark */
+	.stitch-site__urgency {
+		background: #213145;
+		color: #eaf1ff;
+		padding: 20px 16px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.stitch-site__urgency-title {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: #dae1ff;
+	}
+
+	.stitch-site__urgency-sub {
+		font-size: 9px;
+		color: #c2c6d8;
+	}
+
+	.stitch-site__warning-card {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 8px;
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.stitch-site__warning-card .material-symbols-outlined {
+		font-size: 16px;
+		color: #ba1a1a;
+		flex-shrink: 0;
+	}
+
+	/* Solutions Bento */
+	.stitch-site__solutions {
+		padding: 20px 16px;
+		background: #f8f9ff;
+	}
+
+	.stitch-site__solutions-title {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: 12px;
+		color: #0b1c30;
+	}
+
+	.stitch-site__bento {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+
+	.stitch-site__bento-card {
+		background: #fff;
+		border: 1px solid #e2e8f0;
+		border-radius: 8px;
+		padding: 10px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 6px;
+		transition: transform 0.2s;
+	}
+
+	.stitch-site__bento-card--wide {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		text-align: left;
+		align-items: center;
+	}
+
+	.stitch-site__bento-card--blue {
+		background: #0066ff;
+		color: #fff;
+		border-color: #0066ff;
+	}
+
+	.stitch-site__bento-card--blue p { color: rgba(255,255,255,0.85); }
+
+	.stitch-site__bento-icon {
+		width: 32px;
+		height: 32px;
+		border-radius: 6px;
+		flex-shrink: 0;
+	}
+
+	.stitch-site__bento-icon--mobile   { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/%3E%3C/svg%3E") center/18px no-repeat; }
+	.stitch-site__bento-icon--whatsapp { background: #e1ffec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2325D366'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center/16px no-repeat; }
+	.stitch-site__bento-icon--seo      { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") center/18px no-repeat; }
+	.stitch-site__bento-icon--speed    { background: rgba(255,255,255,0.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M13 3h-2v8h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.59-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83zM11 15h2v-2h-2v2z'/%3E%3C/svg%3E") center/18px no-repeat; }
+
+	.stitch-site__bento-card h4 {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 11px;
+		font-weight: 700;
+		color: inherit;
+	}
+
+	.stitch-site__bento-card p {
+		font-size: 8px;
+		line-height: 1.35;
+		color: #424656;
+	}
+
+	/* Process */
+	.stitch-site__process {
+		padding: 20px 16px;
+		background: #eff4ff;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		border-top: 1px solid #e2e8f0;
+		border-bottom: 1px solid #e2e8f0;
+	}
+
+	.stitch-site__process-badge {
+		display: inline-block;
+		padding: 2px 10px;
+		border-radius: 10px;
+		background: #008259;
+		color: #e1ffec;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+	}
+
+	.stitch-site__process h3 {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: #0b1c30;
+	}
+
+	.stitch-site__process > p {
+		font-size: 9px;
+		color: #424656;
+		line-height: 1.35;
+		max-width: 180px;
+	}
+
+	.stitch-site__checkmarks {
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.stitch-site__checkmarks > div {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 9px;
+		font-weight: 500;
+		color: #424656;
+	}
+
+	.stitch-site__checkmarks .material-symbols-outlined {
+		font-size: 14px;
+		color: #006645;
+		font-variation-settings: 'FILL' 1;
+	}
+
+	/* Blue CTA */
+	.stitch-site__cta {
+		background: #0050cb;
+		color: #fff;
+		padding: 20px 16px;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.stitch-site__cta h2 {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
 		line-height: 1.2;
 	}
 
-	.preview__hero-sub {
-		font-size: 10px;
-		color: var(--color-on-surface-variant);
-		line-height: 1.4;
-		opacity: 0.8;
+	.stitch-site__cta p {
+		font-size: 9px;
+		opacity: 0.9;
+		line-height: 1.3;
 	}
 
-	.preview__hero-cta {
-		font-family: var(--font-display);
-		font-size: 10px;
-		font-weight: 600;
-		color: var(--color-on-primary-container);
-		background: var(--color-primary-container);
-		padding: 8px 12px;
+	.stitch-site__cta-btn {
+		background: #F59E0B;
+		color: #0b1c30;
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 12px;
+		font-weight: 700;
+		padding: 8px 20px;
 		border-radius: 6px;
+		margin-top: 4px;
+	}
+
+	/* Footer */
+	.stitch-site__footer {
+		background: #213145;
+		color: #d3e4fe;
+		padding: 16px;
 		text-align: center;
-		margin-top: 6px;
-	}
-
-	.preview__cards {
-		display: flex;
-		gap: 6px;
-		padding: 0 14px 14px;
-		flex: 1;
-	}
-
-	.preview__mini-card {
-		flex: 1;
-		background: rgba(186, 242, 255, 0.04);
-		border: 1px solid rgba(186, 242, 255, 0.08);
-		border-radius: 6px;
-		padding: 8px;
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
 	}
 
-	.preview__mini-img {
-		width: 100%;
-		aspect-ratio: 4/3;
-		background: rgba(186, 242, 255, 0.06);
-		border-radius: 4px;
+	.stitch-site__footer-brand {
+		font-family: 'Hanken Grotesk', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: #f8f9ff;
 	}
 
-	.preview__mini-title {
+	.stitch-site__footer p {
 		font-size: 7px;
-		color: var(--color-on-surface-variant);
-		opacity: 0.7;
-		text-align: center;
+		color: #c2c6d8;
 	}
 
-	.preview__floating-whatsapp {
-		position: absolute;
-		bottom: 28px;
-		right: 12px;
-		width: 44px;
-		height: 44px;
-		background: var(--color-whatsapp);
-		border-radius: 50%;
+	.stitch-site__footer-links {
 		display: flex;
-		align-items: center;
+		gap: 10px;
 		justify-content: center;
-		color: var(--color-on-whatsapp);
-		box-shadow: 0 4px 12px rgba(30, 184, 86, 0.4);
-		z-index: 10;
-	}
-
-	.preview__floating-whatsapp .material-symbols-outlined {
-		font-size: 24px;
+		font-size: 7px;
+		color: #c2c6d8;
+		margin-top: 4px;
 	}
 
 	.preview__features {
