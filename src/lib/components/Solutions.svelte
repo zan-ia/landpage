@@ -89,8 +89,7 @@
 	.solutions__subtitle {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 	}
 
 	.solutions__grid {
@@ -181,7 +180,7 @@
 		align-items: center;
 		color: var(--color-primary);
 		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
+		font-size: var(--font-size-code-md);
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 	}

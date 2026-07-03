@@ -117,7 +117,7 @@
 		gap: 20px;
 		padding: 32px;
 		border-radius: var(--radius-lg);
-		border: 1px solid rgba(0, 224, 255, 0.1);
+		border: 1px solid rgba(186, 242, 255, 0.1);
 		position: relative;
 		overflow: hidden;
 		transition: border-color 0.4s, transform 0.3s;
@@ -126,12 +126,12 @@
 	}
 
 	.feature-card:hover {
-		border-color: rgba(0, 224, 255, 0.4);
+		border-color: rgba(186, 242, 255, 0.4);
 		transform: translateY(-4px);
 	}
 
 	.feature-card--featured {
-		border-color: rgba(0, 224, 255, 0.2);
+		border-color: rgba(186, 242, 255, 0.2);
 	}
 
 	.feature-card__glow {
@@ -140,7 +140,7 @@
 		top: -64px;
 		width: 180px;
 		height: 180px;
-		background: rgba(0, 224, 255, 0.06);
+		background: rgba(186, 242, 255, 0.06);
 		border-radius: var(--radius-full);
 		filter: blur(48px);
 		pointer-events: none;
@@ -150,7 +150,7 @@
 		width: 56px;
 		height: 56px;
 		border-radius: var(--radius-sm);
-		background: rgba(0, 224, 255, 0.1);
+		background: rgba(186, 242, 255, 0.1);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -177,8 +177,7 @@
 	.feature-card__text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 		line-height: var(--line-height-body-md);
 	}
 
@@ -192,7 +191,7 @@
 	.feature-card__tag {
 		padding: 4px 12px;
 		border-radius: var(--radius-full);
-		border: 1px solid rgba(0, 224, 255, 0.2);
+		border: 1px solid rgba(186, 242, 255, 0.2);
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
 		color: var(--color-primary-container);
