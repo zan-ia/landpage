@@ -14,15 +14,15 @@
 		<div class="differential__tags">
 			<span class="differential__tag">
 				<span class="material-symbols-outlined differential__tag-icon">check_circle</span>
-				COST-EFFICIENT
+				CUSTO-BENEFÍCIO
 			</span>
 			<span class="differential__tag">
 				<span class="material-symbols-outlined differential__tag-icon">check_circle</span>
-				SCALABLE ARCHITECTURE
+				ARQUITETURA ESCALÁVEL
 			</span>
 			<span class="differential__tag">
 				<span class="material-symbols-outlined differential__tag-icon">check_circle</span>
-				AI-FIRST APPROACH
+				ABORDAGEM AI-FIRST
 			</span>
 		</div>
 	</div>
@@ -33,6 +33,35 @@
 		position: relative;
 		padding: 96px var(--spacing-margin-mobile);
 		overflow: hidden;
+		background: linear-gradient(
+			135deg,
+			rgba(0, 224, 255, 0.08) 0%,
+			rgba(186, 242, 255, 0.03) 50%,
+			transparent 100%
+		);
+	}
+
+	.differential__header {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		margin-bottom: 48px;
+	}
+
+	.differential__header-line {
+		height: 4px;
+		width: 32px;
+		background: var(--color-primary);
+		border-radius: var(--radius-full);
+	}
+
+	.differential__header-label {
+		font-family: var(--font-code);
+		font-size: var(--font-size-label-sm);
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.3em;
 	}
 
 	.differential__header {
@@ -61,7 +90,7 @@
 	.differential__card {
 		position: relative;
 		z-index: 10;
-		max-width: 56rem;
+		max-width: 64rem;
 		margin: 0 auto;
 		text-align: center;
 		padding: 48px;
@@ -71,6 +100,13 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 24px;
+		animation: fade-in-up 0.8s ease-out both;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.differential__card {
+			animation: none;
+		}
 	}
 
 	.differential__icon-wrapper {
@@ -79,8 +115,9 @@
 
 	.differential__icon {
 		color: var(--color-primary);
-		font-size: 48px;
+		font-size: 64px;
 		font-variation-settings: 'FILL' 1;
+		filter: drop-shadow(0 0 20px rgba(0, 224, 255, 0.5));
 	}
 
 	.differential__title {

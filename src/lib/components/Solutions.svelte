@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import site from '$lib/data/site.json';
+
+	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
 	/** Prefix internal paths with SvelteKit base path. */
 	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
@@ -21,7 +24,7 @@
 					<p class="solutions__card-text">Plataformas robustas e personalizadas projetadas para escala global e performance máxima.</p>
 				</div>
 				<div class="solutions__card-footer">
-					<span>Learn more</span>
+					<span>Saiba mais</span>
 					<span class="material-symbols-outlined">arrow_forward_ios</span>
 				</div>
 			</a>
@@ -36,10 +39,7 @@
 					<p class="solutions__card-text">Chatbots inteligentes trabalhando 24/7 para sua gestão, suporte e vendas automáticas.</p>
 				</div>
 				<div class="solutions__card-footer">
-					<span class="solutions__card-active">
-						<span class="solutions__card-dot"></span>
-						Active
-					</span>
+					<span>Saiba mais</span>
 					<span class="material-symbols-outlined">arrow_forward_ios</span>
 				</div>
 			</a>
@@ -53,9 +53,17 @@
 					<p class="solutions__card-text">E-books, Audiobooks, Podcasts e Vídeos Dark automatizados com qualidade cinematográfica.</p>
 				</div>
 				<div class="solutions__card-footer">
-					<span>Automated Production</span>
+					<span>Saiba mais</span>
 					<span class="material-symbols-outlined">arrow_forward_ios</span>
 				</div>
+			</a>
+		</div>
+
+		<div class="solutions__cta-wrapper">
+			<!-- svelte-ignore a11y_invalid_attribute -->
+			<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="solutions__cta">
+				<span class="material-symbols-outlined">chat</span>
+				Falar com Especialista
 			</a>
 		</div>
 	</div>
@@ -94,10 +102,17 @@
 
 	.solutions__grid {
 		display: grid;
+		grid-template-columns: 1fr;
 		gap: var(--spacing-gutter);
 	}
 
 	@media (min-width: 768px) {
+		.solutions__grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 1024px) {
 		.solutions__grid {
 			grid-template-columns: repeat(3, 1fr);
 		}
@@ -185,17 +200,30 @@
 		letter-spacing: 0.1em;
 	}
 
-	.solutions__card-active {
-		display: flex;
-		align-items: center;
-		gap: 8px;
+	/* ── Solutions CTA ── */
+	.solutions__cta-wrapper {
+		text-align: center;
+		margin-top: var(--spacing-2xl);
 	}
 
-	.solutions__card-dot {
-		width: 8px;
-		height: 8px;
+	.solutions__cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		background: transparent;
+		color: var(--color-primary);
+		font-family: var(--font-display);
+		font-size: var(--font-size-body-md);
+		padding: 16px 32px;
 		border-radius: var(--radius-full);
-		background: var(--color-primary);
-		animation: pulse 2s infinite;
+		border: 1px solid rgba(186, 242, 255, 0.2);
+		text-decoration: none;
+		transition: background 0.3s, border-color 0.3s;
 	}
+
+	.solutions__cta:hover {
+		background: rgba(186, 242, 255, 0.08);
+		border-color: rgba(186, 242, 255, 0.4);
+	}
+
 </style>

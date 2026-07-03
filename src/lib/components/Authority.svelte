@@ -19,7 +19,7 @@
 		<div class="authority__content">
 			<div class="authority__header">
 				<div class="authority__line"></div>
-				<span class="authority__label">Authority</span>
+				<span class="authority__label">Autoridade</span>
 			</div>
 			<h2 class="authority__title">O Encontro do Legado com o Futuro</h2>
 			<p class="authority__text">

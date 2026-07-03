@@ -18,7 +18,7 @@
 	<div class="hero__content">
 		<div class="hero__badge">
 			<span class="material-symbols-outlined hero__badge-icon">bolt</span>
-			<span class="hero__badge-text">Deep Tech Revolution</span>
+			<span class="hero__badge-text">Revolução Deep Tech</span>
 		</div>
 		<h1 class="hero__title">
 			Tecnologia de Ponta e Conteúdo de Elite. <br class="hide-mobile" />
@@ -35,7 +35,7 @@
 		</div>
 	</div>
 	<div class="hero__discovery">
-		<span class="hero__discovery-label">Discovery</span>
+		<span class="hero__discovery-label">Descubra</span>
 		<div class="hero__discovery-line"></div>
 	</div>
 </section>
