@@ -49,7 +49,7 @@
 	--color-inverse-surface: #dce1fb;
 	--color-inverse-on-surface: #2a3043;
 	--color-surface-tint: #00daf8;
-	--color-whatsapp: #25D366;
+	--color-whatsapp: #1EB856;
 	--color-on-whatsapp: #ffffff;
 
 	/* Cores do Terminal */
@@ -129,7 +129,7 @@
 	--shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.5);
 	--shadow-glow-primary: 0 0 15px rgba(0, 224, 255, 0.4);
 	--shadow-glow-primary-hover: 0 0 25px rgba(0, 224, 255, 0.7);
-	--shadow-whatsapp: 0 10px 15px -3px rgba(37, 211, 102, 0.2), 0 4px 6px -4px rgba(37, 211, 102, 0.2);
+	--shadow-whatsapp: 0 10px 15px -3px rgba(30, 184, 86, 0.3), 0 4px 6px -4px rgba(30, 184, 86, 0.2);
 }
 
 /* ── Reset Básico ── */

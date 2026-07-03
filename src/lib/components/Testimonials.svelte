@@ -9,6 +9,7 @@
 		initials: string;
 		name: string;
 		role: string;
+		company?: string;
 	}
 
 	const typed = testimonials as Testimonial[];
@@ -448,6 +449,9 @@
 								<div>
 									<div class="testimonial__name">{t.name}</div>
 									<div class="testimonial__role">{t.role}</div>
+									{#if t.company}
+										<div class="testimonial__company">{t.company}</div>
+									{/if}
 								</div>
 							</div>
 						</div>
@@ -665,6 +669,14 @@
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
 		opacity: 0.6;
+	}
+
+	.testimonial__company {
+		font-family: var(--font-body);
+		font-size: var(--font-size-label-sm);
+		color: var(--color-primary);
+		opacity: 0.8;
+		margin-top: 2px;
 	}
 
 	/* ── Dots ── */
