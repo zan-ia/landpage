@@ -180,7 +180,19 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 8px;
-		opacity: 0.4;
+		opacity: 0.6;
+		animation: discovery-bounce 2s ease-in-out infinite;
+	}
+
+	@keyframes discovery-bounce {
+		0%, 100% { transform: translateX(-50%) translateY(0); }
+		50% { transform: translateX(-50%) translateY(4px); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__discovery {
+			animation: none;
+		}
 	}
 
 	.hero__discovery-label {

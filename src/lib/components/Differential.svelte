@@ -1,4 +1,8 @@
 <section class="differential">
+	<div class="differential__header">
+		<div class="differential__header-line"></div>
+		<span class="differential__header-label">Diferencial</span>
+	</div>
 	<div class="differential__card glass-panel">
 		<div class="differential__icon-wrapper">
 			<span class="material-symbols-outlined differential__icon">verified_user</span>
@@ -31,6 +35,29 @@
 		overflow: hidden;
 	}
 
+	.differential__header {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		margin-bottom: 48px;
+	}
+
+	.differential__header-line {
+		height: 4px;
+		width: 32px;
+		background: var(--color-primary);
+		border-radius: var(--radius-full);
+	}
+
+	.differential__header-label {
+		font-family: var(--font-code);
+		font-size: var(--font-size-label-sm);
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.3em;
+	}
+
 	.differential__card {
 		position: relative;
 		z-index: 10;
@@ -58,9 +85,15 @@
 
 	.differential__title {
 		font-family: var(--font-display);
-		font-size: var(--font-size-headline-lg);
+		font-size: var(--font-size-headline-lg-mobile);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-headline-lg);
+	}
+
+	@media (min-width: 768px) {
+		.differential__title {
+			font-size: var(--font-size-headline-lg);
+		}
 	}
 
 	.differential__text {
