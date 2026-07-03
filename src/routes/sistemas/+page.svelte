@@ -91,8 +91,8 @@
 						<!-- Header -->
 						<header class="stitch-site__header">
 							<div class="stitch-site__logo">
-								<span class="material-symbols-outlined">language</span>
-								<span class="stitch-site__logo-text">Zan.IA</span>
+								<span class="material-symbols-outlined">travel_explore</span>
+								<span class="stitch-site__logo-text">Cataratas Tour</span>
 							</div>
 							<a class="stitch-site__whatsapp-btn" href="#">WhatsApp</a>
 						</header>
@@ -102,59 +102,59 @@
 							<div class="stitch-site__hero-bg"></div>
 							<div class="stitch-site__hero-content">
 								<p class="stitch-site__hero-headline">
-									Seu negócio não aparece no Google? Você está <span class="stitch-site__hero-highlight">perdendo clientes</span> todos os dias para a concorrência.
+									Sua agência de turismo não aparece no Google? Você está <span class="stitch-site__hero-highlight">perdendo turistas</span> todos os dias para a concorrência.
 								</p>
 								<p class="stitch-site__hero-sub">
-									Tenha um site profissional, rápido e otimizado por especialistas. Colocamos sua empresa no mapa digital por um valor que cabe no seu bolso.
+									Turistas buscam "passeio em Foz" antes mesmo de chegar na cidade. Se você não aparece, outro guia leva o cliente.
 								</p>
-								<div class="stitch-site__hero-btn">Quero um Site Profissional</div>
+								<div class="stitch-site__hero-btn">Quero Aparecer no Google</div>
 							</div>
 						</section>
 
 						<!-- Urgency Dark Section -->
 						<section class="stitch-site__urgency">
-							<div class="stitch-site__urgency-title">Por que sua empresa PRECISA de um site hoje?</div>
-							<p class="stitch-site__urgency-sub">Estar fora da internet é entregar seus clientes de bandeja para quem já tem um site.</p>
+							<div class="stitch-site__urgency-title">Por que sua agência PRECISA de um site hoje?</div>
+							<p class="stitch-site__urgency-sub">Enquanto você depende de placa na rua, seus concorrentes estão captando turistas online.</p>
 							<div class="stitch-site__warning-card">
 								<span class="material-symbols-outlined">cancel</span>
-								<span>Sem site = Invisível no Google</span>
+								<span>90% dos turistas pesquisam no Google antes de contratar</span>
 							</div>
 							<div class="stitch-site__warning-card">
 								<span class="material-symbols-outlined">warning</span>
-								<span>Perda de credibilidade profissional</span>
+								<span>Sem site = sem credibilidade para turistas estrangeiros</span>
 							</div>
 							<div class="stitch-site__warning-card">
 								<span class="material-symbols-outlined">dangerous</span>
-								<span>Depender só do Instagram é um risco</span>
+								<span>Depender só de recomendação boca a boca limita seu crescimento</span>
 							</div>
 						</section>
 
 						<!-- Bento Grid Solutions -->
 						<section class="stitch-site__solutions">
-							<h2 class="stitch-site__solutions-title">A Solução Completa para o seu Negócio</h2>
+							<h2 class="stitch-site__solutions-title">O Site Perfeito para sua Agência de Turismo</h2>
 							<div class="stitch-site__bento">
 								<div class="stitch-site__bento-card stitch-site__bento-card--wide">
 									<div class="stitch-site__bento-icon stitch-site__bento-icon--mobile"></div>
 									<div>
-										<h4>Design Moderno &amp; 100% Mobile</h4>
-										<p>Site exclusivo que reflete sua marca e carrega perfeitamente em qualquer celular — onde 90% dos seus clientes estão.</p>
+										<h4>100% Mobile — Onde o Turista Está</h4>
+										<p>Turistas usam celular para tudo. Seu site carrega rápido e funciona perfeitamente em qualquer tela.</p>
 									</div>
 								</div>
 								<div class="stitch-site__bento-card">
 									<div class="stitch-site__bento-icon stitch-site__bento-icon--whatsapp"></div>
-									<h4>Botão WhatsApp</h4>
-									<p>Facilite o contato direto e feche vendas na hora.</p>
+									<h4>Reserva via WhatsApp</h4>
+									<p>Turista clica e fala com você na hora. Fecha o passeio sem sair do celular.</p>
 								</div>
 								<div class="stitch-site__bento-card">
 									<div class="stitch-site__bento-icon stitch-site__bento-icon--seo"></div>
-									<h4>SEO Local</h4>
-									<p>Apareça no topo para quem busca seu serviço na sua região.</p>
+									<h4>SEO Local em Foz</h4>
+									<p>Apareça no topo para "passeio Cataratas", "city tour Foz" e buscas da região.</p>
 								</div>
 								<div class="stitch-site__bento-card stitch-site__bento-card--wide stitch-site__bento-card--blue">
 									<div class="stitch-site__bento-icon stitch-site__bento-icon--speed"></div>
 									<div>
-										<h4>Velocidade Ultrarrápida</h4>
-										<p>Seu site carrega em menos de 3 segundos. Não perca clientes por lentidão.</p>
+										<h4>Multilíngue — Inglês e Espanhol</h4>
+										<p>Foz recebe turistas do mundo todo. Seu site em 3 idiomas para atender brasileiros, argentinos e americanos.</p>
 									</div>
 								</div>
 							</div>
@@ -163,8 +163,8 @@
 						<!-- Process Simple -->
 						<section class="stitch-site__process">
 							<div class="stitch-site__process-badge">SEM COMPLICAÇÃO</div>
-							<h3>Processo Simples, Rápido e Econômico.</h3>
-							<p>Nós cuidamos de toda a parte técnica, hospedagem e design. Você foca apenas em atender os novos clientes que vão chegar.</p>
+							<h3>Seu Site de Turismo no Ar em Dias.</h3>
+							<p>Nós cuidamos de tudo: design, fotos das Cataratas e Itaipu, textos, hospedagem. Você só atende os clientes.</p>
 							<div class="stitch-site__checkmarks">
 								<div><span class="material-symbols-outlined">check_circle</span> Entrega em 7 dias</div>
 								<div><span class="material-symbols-outlined">check_circle</span> Suporte via WhatsApp</div>
@@ -174,20 +174,20 @@
 
 						<!-- Blue CTA -->
 						<section class="stitch-site__cta">
-							<h2>Não deixe sua concorrência dominar o Google.</h2>
-							<p>Sua presença digital começa agora. Solicite seu orçamento gratuito.</p>
+							<h2>Enquanto você lê isso, um turista está buscando "passeio em Foz" no Google.</h2>
+							<p>Não deixe ele encontrar o concorrente. Sua agência merece estar no topo.</p>
 							<div class="stitch-site__cta-btn">Solicitar Orçamento Grátis</div>
 						</section>
 
 						<!-- Footer -->
 						<footer class="stitch-site__footer">
-							<div class="stitch-site__footer-brand">Zan.IA</div>
-							<p>© 2024 Zan.IA Web Design</p>
+							<div class="stitch-site__footer-brand">Cataratas Tour</div>
+							<p>© 2024 Cataratas Tour Foz do Iguaçu</p>
 							<div class="stitch-site__footer-links">
-								<span>Serviços</span>
-								<span>Portfolio</span>
-								<span>FAQ</span>
-								<span>Contact</span>
+								<span>Passeios</span>
+								<span>Cataratas</span>
+								<span>Itaipu</span>
+								<span>Contato</span>
 							</div>
 						</footer>
 					</div>
@@ -670,7 +670,7 @@
 	.stitch-site__bento-icon--mobile   { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/%3E%3C/svg%3E") center/18px no-repeat; }
 	.stitch-site__bento-icon--whatsapp { background: #e1ffec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2325D366'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/%3E%3C/svg%3E") center/16px no-repeat; }
 	.stitch-site__bento-icon--seo      { background: #eff4ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230066ff'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") center/18px no-repeat; }
-	.stitch-site__bento-icon--speed    { background: rgba(255,255,255,0.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M13 3h-2v8h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.59-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83zM11 15h2v-2h-2v2z'/%3E%3C/svg%3E") center/18px no-repeat; }
+	.stitch-site__bento-icon--speed    { background: rgba(255,255,255,0.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z'/%3E%3C/svg%3E") center/18px no-repeat; }
 
 	.stitch-site__bento-card h4 {
 		font-family: 'Hanken Grotesk', sans-serif;
