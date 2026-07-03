@@ -155,20 +155,28 @@
 							</div>
 							<div class="result-screen__whatsapp-chat">
 								<div class="result-screen__msg result-screen__msg--received">
-									<p>Boa tarde! Gostaria de agendar para amanhã.</p>
-									<span class="result-screen__msg-time">14:32</span>
+									<div class="result-screen__msg-body">
+										<p>Boa tarde! Gostaria de agendar para amanhã.</p>
+										<span class="result-screen__msg-time">14:32</span>
+									</div>
 								</div>
 								<div class="result-screen__msg result-screen__msg--sent">
-									<p>Claro! Temos horário às 10h e 14h. Qual prefere?</p>
-									<span class="result-screen__msg-time">14:33</span>
+									<div class="result-screen__msg-body">
+										<p>Claro! Temos horário às 10h e 14h. Qual prefere?</p>
+										<span class="result-screen__msg-time">14:33</span>
+									</div>
 								</div>
 								<div class="result-screen__msg result-screen__msg--received">
-									<p>10h! Pode confirmar?</p>
-									<span class="result-screen__msg-time">14:33</span>
+									<div class="result-screen__msg-body">
+										<p>10h! Pode confirmar?</p>
+										<span class="result-screen__msg-time">14:33</span>
+									</div>
 								</div>
 								<div class="result-screen__msg result-screen__msg--sent">
-									<p>Confirmado! Te esperamos amanhã às 10h 😊</p>
-									<span class="result-screen__msg-time">14:34 ✓✓</span>
+									<div class="result-screen__msg-body">
+										<p>Confirmado! Te esperamos amanhã às 10h 😊</p>
+										<span class="result-screen__msg-time">14:34 ✓✓</span>
+									</div>
 								</div>
 							</div>
 							<div class="result-screen__whatsapp-input">
@@ -555,13 +563,19 @@
 		position: absolute;
 		inset: 0;
 		background:
-			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 30px / 100% 8px no-repeat,
-			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 55px / 100% 8px no-repeat,
-			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 30px 0 / 8px 100% no-repeat,
-			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 100px 0 / 8px 100% no-repeat,
-			radial-gradient(ellipse at 20% 40%, #a8d1a8 0%, transparent 40%),
-			radial-gradient(ellipse at 80% 70%, #a8d1a8 0%, transparent 30%);
-		opacity: 0.7;
+			/* Horizontal roads (light gray) */
+			linear-gradient(#ffffff 0%, #ffffff 100%) 0 28px / 100% 4px no-repeat,
+			linear-gradient(#ffffff 0%, #ffffff 100%) 0 56px / 100% 4px no-repeat,
+			linear-gradient(#ffffff 0%, #ffffff 100%) 0 84px / 100% 3px no-repeat,
+			/* Vertical roads */
+			linear-gradient(to right, #ffffff 0%, #ffffff 100%) 32px 0 / 3px 100% no-repeat,
+			linear-gradient(to right, #ffffff 0%, #ffffff 100%) 96px 0 / 4px 100% no-repeat,
+			linear-gradient(to right, #ffffff 0%, #ffffff 100%) 160px 0 / 3px 100% no-repeat,
+			/* Parks / green areas */
+			radial-gradient(ellipse at 15% 35%, #c8e6a0 0%, transparent 35%),
+			radial-gradient(ellipse at 80% 70%, #b5d99c 0%, transparent 30%),
+			radial-gradient(ellipse at 70% 20%, #d4ecc1 0%, transparent 25%);
+		opacity: 0.6;
 	}
 
 	.result-screen__map-marker {
@@ -732,22 +746,24 @@
 		padding: 8px 10px;
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: 8px;
 	}
 
 	.result-screen__msg {
-		max-width: 80%;
-		padding: 6px 8px 4px;
-		border-radius: 6px;
+		max-width: 88%;
+		padding: 5px 7px 4px 7px;
+		border-radius: 8px;
 		position: relative;
 		font-size: 9px;
-		line-height: 1.3;
+		line-height: 1.35;
 	}
 
 	.result-screen__msg--received {
 		align-self: flex-start;
 		background: #fff;
 		border-top-left-radius: 2px;
+		border-bottom-left-radius: 8px;
+		border-bottom-right-radius: 8px;
 		box-shadow: 0 1px 1px rgba(0,0,0,0.08);
 	}
 
@@ -755,20 +771,30 @@
 		align-self: flex-end;
 		background: #dcf8c6;
 		border-top-right-radius: 2px;
+		border-bottom-left-radius: 8px;
+		border-bottom-right-radius: 8px;
 		box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+	}
+
+	.result-screen__msg-body {
+		display: flex;
+		align-items: flex-end;
+		gap: 5px;
 	}
 
 	.result-screen__msg p {
 		margin: 0;
 		color: #202124;
+		flex: 1;
 	}
 
 	.result-screen__msg-time {
-		display: block;
-		text-align: right;
+		flex-shrink: 0;
 		font-size: 7px;
 		color: #8696a0;
-		margin-top: 2px;
+		white-space: nowrap;
+		padding-bottom: 1px;
+		line-height: 1;
 	}
 
 	.result-screen__whatsapp-input {
