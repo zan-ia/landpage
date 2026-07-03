@@ -114,12 +114,15 @@
 							</div>
 							<div class="result-screen__map-card">
 								<div class="result-screen__map-card-header">
-									<div>
+									<div class="result-screen__map-card-name">
 										<h3>Seu Negócio</h3>
+									</div>
+									<div class="result-screen__map-card-rating">
 										<span class="material-symbols-outlined">star</span>
-										<span>4.9 (142)</span>
-										<span>·</span>
-										<span>Aberto agora</span>
+										<span class="result-screen__rating-num">4.9</span>
+										<span class="result-screen__rating-count">(142)</span>
+										<span class="result-screen__rating-dot">·</span>
+										<span class="result-screen__rating-status">Aberto</span>
 									</div>
 								</div>
 								<div class="result-screen__map-card-actions">
@@ -515,7 +518,7 @@
 
 	/* Google Maps section */
 	.result-screen__maps {
-		flex: 1;
+		flex: 0 0 48%;
 		display: flex;
 		flex-direction: column;
 		position: relative;
@@ -552,13 +555,10 @@
 		position: absolute;
 		inset: 0;
 		background:
-			/* Roads horizontal */
 			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 30px / 100% 8px no-repeat,
 			linear-gradient(#f1f3f4 0.5px, transparent 0.5px) 0 55px / 100% 8px no-repeat,
-			/* Roads vertical */
 			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 30px 0 / 8px 100% no-repeat,
 			linear-gradient(to right, #f1f3f4 0.5px, transparent 0.5px) 100px 0 / 8px 100% no-repeat,
-			/* Water/park area */
 			radial-gradient(ellipse at 20% 40%, #a8d1a8 0%, transparent 40%),
 			radial-gradient(ellipse at 80% 70%, #a8d1a8 0%, transparent 30%);
 		opacity: 0.7;
@@ -566,8 +566,9 @@
 
 	.result-screen__map-marker {
 		position: absolute;
-		top: 45%;
-		left: 45%;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -100%);
 		z-index: 3;
 		animation: bounce 1s ease-in-out infinite;
 	}
@@ -580,58 +581,80 @@
 	}
 
 	@keyframes bounce {
-		0%, 100% { transform: translateY(0); }
-		50% { transform: translateY(-6px); }
+		0%, 100% { transform: translate(-50%, -100%); }
+		50%      { transform: translate(-50%, -106%); }
 	}
 
 	.result-screen__map-card {
 		background: #fff;
 		margin: 0 8px 8px;
 		border-radius: 12px;
-		padding: 10px 12px;
+		padding: 8px 10px;
 		box-shadow: 0 -1px 8px rgba(0,0,0,0.1);
 		z-index: 2;
 	}
 
-	.result-screen__map-card-header h3 {
-		font-size: 12px;
+	.result-screen__map-card-header {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		margin-bottom: 6px;
+	}
+
+	.result-screen__map-card-name h3 {
+		font-size: 11px;
 		font-weight: 700;
 		color: #202124;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
-	.result-screen__map-card-header > div {
+	.result-screen__map-card-rating {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 3px;
+		font-size: 8px;
+		color: #5f6368;
+		flex-wrap: nowrap;
 	}
 
-	.result-screen__map-card-header .material-symbols-outlined {
+	.result-screen__map-card-rating .material-symbols-outlined {
 		font-size: 10px;
 		color: #fbbc04;
 		font-variation-settings: 'FILL' 1;
 	}
 
-	.result-screen__map-card-header span {
-		font-size: 9px;
-		color: #5f6368;
+	.result-screen__rating-num {
+		font-weight: 600;
+		color: #202124;
+	}
+
+	.result-screen__rating-dot {
+		color: #bdc1c6;
+		font-weight: 700;
 	}
 
 	.result-screen__map-card-actions {
 		display: flex;
-		gap: 8px;
-		margin-top: 8px;
+		gap: 4px;
+		margin-top: 6px;
 	}
 
 	.result-screen__map-action {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		justify-content: center;
+		gap: 3px;
 		background: #f1f3f4;
-		padding: 6px 10px;
-		border-radius: 16px;
-		font-size: 9px;
+		padding: 5px 6px;
+		border-radius: 14px;
+		font-size: 8px;
 		font-weight: 600;
 		color: #202124;
+		flex: 1;
+		min-width: 0;
+		white-space: nowrap;
 	}
 
 	.result-screen__map-action--chat {
@@ -640,7 +663,7 @@
 	}
 
 	.result-screen__map-action .material-symbols-outlined {
-		font-size: 13px !important;
+		font-size: 12px !important;
 		color: inherit !important;
 	}
 
@@ -659,25 +682,27 @@
 	.result-screen__whatsapp-header {
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		padding: 8px 10px;
+		gap: 6px;
+		padding: 6px 8px;
 		background: #075e54;
 		color: #fff;
+		flex-shrink: 0;
 	}
 
 	.result-screen__whatsapp-header .material-symbols-outlined {
 		font-size: 14px;
+		flex-shrink: 0;
 	}
 
 	.result-screen__whatsapp-avatar {
-		width: 28px;
-		height: 28px;
+		width: 24px;
+		height: 24px;
 		border-radius: 50%;
 		background: #128c7e;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 10px;
+		font-size: 9px;
 		font-weight: 700;
 		color: #fff;
 		flex-shrink: 0;
@@ -685,15 +710,19 @@
 
 	.result-screen__whatsapp-header-info {
 		flex: 1;
+		min-width: 0;
 	}
 
 	.result-screen__whatsapp-name {
-		font-size: 11px;
+		font-size: 10px;
 		font-weight: 600;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	.result-screen__whatsapp-status {
-		font-size: 8px;
+		font-size: 7px;
 		opacity: 0.8;
 	}
 
@@ -748,22 +777,24 @@
 		gap: 8px;
 		padding: 6px 10px;
 		background: #f0f2f5;
+		flex-shrink: 0;
 	}
 
 	.result-screen__whatsapp-input .material-symbols-outlined {
 		font-size: 18px;
 		color: #8696a0;
+		flex-shrink: 0;
 	}
 
 	.result-screen__whatsapp-input-field {
 		flex: 1;
-		height: 28px;
+		height: 24px;
 		background: #fff;
-		border-radius: 16px;
+		border-radius: 12px;
 		display: flex;
 		align-items: center;
-		padding: 0 12px;
-		font-size: 10px;
+		padding: 0 10px;
+		font-size: 9px;
 		color: #8696a0;
 	}
 
