@@ -66,8 +66,7 @@
 	.differential__text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-lg);
-		color: var(--color-on-surface);
-		opacity: 0.9;
+		color: var(--color-on-surface-variant);
 		max-width: 42rem;
 		margin: 0 auto;
 		line-height: var(--line-height-body-lg);

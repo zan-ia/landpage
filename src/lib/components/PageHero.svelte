@@ -150,8 +150,7 @@
 	.page-hero__subtitle {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-lg);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 		line-height: var(--line-height-body-lg);
 		max-width: 36rem;
 	}

@@ -92,16 +92,14 @@
 	.footer__copyright {
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
-		color: var(--color-on-surface);
-		opacity: 0.5;
+		color: var(--color-on-surface-variant);
 	}
 
 	.footer__version {
-		opacity: 0.5;
+		color: var(--color-on-surface-variant);
 		margin-top: 16px;
 		text-align: center;
 		font-family: var(--font-code);
-		color: var(--color-on-surface);
 		font-size: var(--font-size-label-sm);
 	}
 
@@ -113,8 +111,7 @@
 	.footer__link {
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 		text-decoration: none;
 		transition: color 0.2s;
 	}

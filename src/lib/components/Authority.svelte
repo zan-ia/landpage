@@ -137,7 +137,7 @@
 		font-size: var(--font-size-body-lg);
 		color: var(--color-on-surface);
 		opacity: 0.9;
-		line-height: 1.625;
+		line-height: var(--line-height-body-lg);
 	}
 
 	.authority__stats {

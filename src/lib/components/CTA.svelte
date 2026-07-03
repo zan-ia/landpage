@@ -45,8 +45,7 @@
 	.cta__text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 		margin-bottom: 16px;
 	}
 
