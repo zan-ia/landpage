@@ -111,14 +111,20 @@
 							<span class="missing-card__label missing-card__label--problem">Sinal de Alerta</span>
 							<p>{item.problem}</p>
 						</div>
-						<div class="missing-card__solution">
-							<span class="missing-card__label missing-card__label--solution">Como Resolver</span>
-							<p>{item.solution}</p>
-						</div>
 					</div>
 				</article>
 			{/each}
 		</div>
+		{#if sistemas.missing.closingCta}
+			<div class="missing-closing-cta">
+				<p class="missing-closing-cta__text">{sistemas.missing.closingCta.text}</p>
+				<!-- svelte-ignore a11y_invalid_attribute -->
+				<a class="missing-closing-cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+					<span class="material-symbols-outlined">chat</span>
+					{sistemas.missing.closingCta.buttonLabel}
+				</a>
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -374,25 +380,50 @@
 		color: var(--color-terminal-yellow);
 	}
 
-	.missing-card__label--solution {
-		background: rgba(39, 201, 63, 0.15);
-		color: var(--color-terminal-green);
-	}
-
-	.missing-card__problem p,
-	.missing-card__solution p {
+	.missing-card__problem p {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-body-md);
-	}
-
-	.missing-card__problem p {
 		opacity: 0.85;
 	}
 
-	.missing-card__solution p {
+	/* ── Missing Closing CTA ── */
+	.missing-closing-cta {
+		margin-top: var(--spacing-2xl);
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+	}
+
+	.missing-closing-cta__text {
+		font-family: var(--font-body);
+		font-size: var(--font-size-body-lg);
 		color: var(--color-on-surface);
+		max-width: 36rem;
+		line-height: var(--line-height-body-lg);
+	}
+
+	.missing-closing-cta__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		background: var(--color-whatsapp);
+		color: var(--color-on-whatsapp);
+		font-family: var(--font-display);
+		font-size: var(--font-size-body-md);
+		font-weight: var(--font-weight-semibold);
+		padding: 16px 32px;
+		border-radius: var(--radius-sm);
+		text-decoration: none;
+		box-shadow: var(--shadow-whatsapp);
+		transition: transform 0.2s, box-shadow 0.3s;
+	}
+
+	.missing-closing-cta__button:hover {
+		transform: translateY(-2px);
 	}
 
 	/* ── Stack Card ── */

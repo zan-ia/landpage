@@ -49,40 +49,38 @@
 		]
 	},
 	"missing": {
-		"sectionTitle": "O que Está Faltando na Sua Presença Digital",
-		"sectionSubtitle": "Muitos negócios acham que estão online — mas estão invisíveis. Veja os sinais mais comuns.",
+		"sectionTitle": "Você se Reconhece em Algum Desses?",
+		"sectionSubtitle": "A maioria dos negócios que nos procura começou marcando pelo menos um destes sinais.",
 		"items": [
 			{
 				"icon": "search_off",
-				"problem": "Não aparece quando clientes buscam no Google",
-				"solution": "SEO local + Google Meu Negócio configurado"
+				"problem": "Não aparece quando clientes buscam seu serviço no Google"
 			},
 			{
 				"icon": "smartphone",
-				"problem": "Site não funciona bem no celular",
-				"solution": "Design responsivo que carrega rápido em qualquer tela"
+				"problem": "Site não funciona bem no celular ou demora a carregar"
 			},
 			{
 				"icon": "forum",
-				"problem": "Cliente não consegue falar com você facilmente",
-				"solution": "Botão de WhatsApp e formulário de contato integrados"
+				"problem": "Cliente não consegue falar com você facilmente"
 			},
 			{
 				"icon": "ads_click",
-				"problem": "Anuncia no Facebook mas não tem página para receber o clique",
-				"solution": "Landing page otimizada para campanhas de tráfego pago"
+				"problem": "Anuncia no Facebook mas não tem página para receber o clique"
 			},
 			{
 				"icon": "photo_camera",
-				"problem": "Só tem Instagram, mas sem site para mostrar serviços",
-				"solution": "Site institucional conectado às suas redes"
+				"problem": "Só tem Instagram, mas sem site para mostrar seus serviços"
 			},
 			{
 				"icon": "schedule",
-				"problem": "Não atualiza o que oferece nem os horários",
-				"solution": "Site fácil de editar, sem depender de programador"
+				"problem": "Não atualiza o que oferece nem os horários há meses"
 			}
-		]
+		],
+		"closingCta": {
+			"text": "Identificou algum desses sinais? Vamos conversar sobre o que está faltando na sua presença digital.",
+			"buttonLabel": "Quero meu diagnóstico gratuito"
+		}
 	},
 	"solutions": {
 		"sectionTitle": "Soluções para Sua Presença Digital",
