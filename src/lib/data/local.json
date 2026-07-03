@@ -1,0 +1,79 @@
+{
+	"hero": {
+		"badgeIcon": "warning",
+		"badgeText": "Atenção",
+		"title": "Seu negócio não aparece no Google?",
+		"highlight": "Você está perdendo clientes todos os dias para a concorrência.",
+		"subtitle": "Tenha um site profissional, rápido e otimizado por especialistas. Colocamos sua empresa no mapa digital por um valor que cabe no seu bolso.",
+		"primaryCta": {
+			"label": "Quero um Site Profissional",
+			"icon": "chat"
+		}
+	},
+	"urgency": {
+		"sectionTitle": "Por que sua empresa PRECISA de um site hoje?",
+		"sectionSubtitle": "Estar fora da internet é entregar seus clientes de bandeja para quem já tem um site.",
+		"cards": [
+			{
+				"icon": "cancel",
+				"title": "Sem site = Invisível no Google",
+				"description": "Sua empresa simplesmente não existe para quem pesquisa. Cada busca é um cliente potencial indo direto para o concorrente.",
+				"featured": false
+			},
+			{
+				"icon": "warning",
+				"title": "Perda de credibilidade profissional",
+				"description": "Clientes desconfiam de negócios sem site. Um site profissional constrói confiança instantânea e valida seu negócio.",
+				"featured": true
+			},
+			{
+				"icon": "dangerous",
+				"title": "Depender só do Instagram é um risco",
+				"description": "O algoritmo muda, o alcance cai. Um site é seu — 100% sob seu controle, 24 horas por dia, sem algoritmos.",
+				"featured": false
+			}
+		]
+	},
+	"solution": {
+		"sectionTitle": "A Solução Completa para o seu Negócio",
+		"sectionSubtitle": "Tudo que você precisa em um só lugar: design, tecnologia e suporte.",
+		"cards": [
+			{
+				"icon": "phone_iphone",
+				"title": "Design Moderno & 100% Mobile",
+				"description": "Site exclusivo que reflete sua marca e carrega perfeitamente em qualquer celular — onde 90% dos seus clientes estão."
+			},
+			{
+				"icon": "chat",
+				"title": "Botão WhatsApp Integrado",
+				"description": "Facilite o contato direto e feche vendas na hora. Seu cliente fala com você com um toque."
+			},
+			{
+				"icon": "search",
+				"title": "SEO Local Otimizado",
+				"description": "Apareça no topo para quem busca seu serviço na sua região. Configuramos Google Meu Negócio e palavras-chave locais."
+			},
+			{
+				"icon": "bolt",
+				"title": "Velocidade Ultrarrápida",
+				"description": "Seu site carrega em menos de 3 segundos. Não perca clientes por lentidão. Performance nota máxima no Google."
+			}
+		]
+	},
+	"process": {
+		"sectionTitle": "Processo Simples, Rápido e Econômico",
+		"sectionSubtitle": "Nós cuidamos de toda a parte técnica, hospedagem e design. Você foca apenas em atender os novos clientes que vão chegar.",
+		"highlights": [
+			{ "icon": "check_circle", "text": "Entrega em 7 dias" },
+			{ "icon": "check_circle", "text": "Suporte via WhatsApp" },
+			{ "icon": "check_circle", "text": "Parcelamento Facilitado" }
+		]
+	},
+	"cta": {
+		"title": "Não deixe sua concorrência dominar o Google",
+		"text": "Sua presença digital começa agora. Solicite seu orçamento gratuito.",
+		"buttonLabel": "Solicitar Orçamento Grátis",
+		"buttonIcon": "chat",
+		"responseTime": "Resposta em até 10 minutos • Sem compromisso"
+	}
+}
