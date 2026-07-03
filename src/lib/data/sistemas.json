@@ -13,9 +13,9 @@
 	},
 	"stats": {
 		"items": [
-			{ "value": "97%", "label": "dos clientes pesquisam online antes de comprar" },
-			{ "value": "3x", "label": "mais conversão com landing page otimizada" },
-			{ "value": "A partir de 72h", "label": "para seu site ir ao ar" }
+			{ "icon": "groups", "value": "97%", "label": "dos clientes pesquisam online antes de comprar" },
+			{ "icon": "trending_up", "value": "3x", "label": "mais conversão com landing page otimizada" },
+			{ "icon": "bolt", "value": "A partir de 72h", "label": "para seu site ir ao ar" }
 		]
 	},
 	"urgency": {
@@ -36,16 +36,14 @@
 			}
 		]
 	},
-	"forWho": {
-		"sectionTitle": "Isso é Para Você Se…",
-		"sectionSubtitle": "Marcou pelo menos um? Vamos conversar.",
+	"preview": {
+		"sectionTitle": "O Que Você Vai Receber",
+		"sectionSubtitle": "Mais que um site: uma presença digital pensada para converter visitantes em clientes.",
 		"items": [
-			{ "icon": "storefront", "text": "Você tem um negócio local (loja, clínica, escritório, oficina)" },
-			{ "icon": "search", "text": "Quer aparecer no Google quando clientes buscam seu serviço" },
-			{ "icon": "ads_click", "text": "Quer anunciar no Google ou Facebook Ads" },
-			{ "icon": "share", "text": "Quer integrar Instagram, Facebook e WhatsApp em um lugar só" },
-			{ "icon": "credit_card", "text": "Quer vender online ou receber pedidos pelo site" },
-			{ "icon": "trending_up", "text": "Quer crescer e parar de perder cliente para o concorrente" }
+			{ "icon": "phone_iphone", "title": "Site Responsivo", "description": "Carrega rápido e funciona perfeitamente em qualquer tela — do celular ao desktop." },
+			{ "icon": "chat", "title": "WhatsApp Integrado", "description": "Botão flutuante e formulário de contato prontos para o cliente falar com você." },
+			{ "icon": "campaign", "title": "Pronto para Anúncios", "description": "Estrutura otimizada para Google Ads e Facebook Ads — tag, pixels e copy." },
+			{ "icon": "visibility", "title": "SEO Local Configurado", "description": "Apareça nas buscas da sua cidade e região quando o cliente procura seu serviço." }
 		]
 	},
 	"missing": {
@@ -76,11 +74,7 @@
 				"icon": "schedule",
 				"problem": "Não atualiza o que oferece nem os horários há meses"
 			}
-		],
-		"closingCta": {
-			"text": "Identificou algum desses sinais? Vamos conversar sobre o que está faltando na sua presença digital.",
-			"buttonLabel": "Quero meu diagnóstico gratuito"
-		}
+		]
 	},
 	"solutions": {
 		"sectionTitle": "Soluções para Sua Presença Digital",
