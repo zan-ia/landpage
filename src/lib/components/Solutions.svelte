@@ -1,8 +1,5 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import site from '$lib/data/site.json';
-
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
 	/** Prefix internal paths with SvelteKit base path. */
 	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
@@ -17,7 +14,7 @@
 		<div class="solutions__grid">
 			<a href={resolveHref('/sistemas')} class="solutions__card glass-panel">
 				<div class="solutions__card-icon-wrapper">
-					<span class="material-symbols-outlined solutions__card-icon">web_asset</span>
+					<span class="material-symbols-outlined solutions__card-icon" aria-hidden="true">web_asset</span>
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Sistemas &amp; Sites de IA</h3>
@@ -25,14 +22,13 @@
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
-					<span class="material-symbols-outlined">arrow_forward_ios</span>
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_forward_ios</span>
 				</div>
 			</a>
 
 			<a href={resolveHref('/agentes')} class="solutions__card glass-panel">
-				<div class="solutions__card-glow"></div>
 				<div class="solutions__card-icon-wrapper">
-					<span class="material-symbols-outlined solutions__card-icon">smart_toy</span>
+					<span class="material-symbols-outlined solutions__card-icon" aria-hidden="true">smart_toy</span>
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Agentes &amp; Automação</h3>
@@ -40,13 +36,13 @@
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
-					<span class="material-symbols-outlined">arrow_forward_ios</span>
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_forward_ios</span>
 				</div>
 			</a>
 
 			<a href={resolveHref('/fabrica-midia')} class="solutions__card glass-panel">
 				<div class="solutions__card-icon-wrapper">
-					<span class="material-symbols-outlined solutions__card-icon">video_settings</span>
+					<span class="material-symbols-outlined solutions__card-icon" aria-hidden="true">video_settings</span>
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Fábrica de Mídia IA</h3>
@@ -54,16 +50,8 @@
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
-					<span class="material-symbols-outlined">arrow_forward_ios</span>
+					<span class="material-symbols-outlined" aria-hidden="true">arrow_forward_ios</span>
 				</div>
-			</a>
-		</div>
-
-		<div class="solutions__cta-wrapper">
-			<!-- svelte-ignore a11y_invalid_attribute -->
-			<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="solutions__cta">
-				<span class="material-symbols-outlined">chat</span>
-				Falar com Especialista
 			</a>
 		</div>
 	</div>
@@ -134,17 +122,6 @@
 		border-color: rgba(186, 242, 255, 0.5);
 	}
 
-	.solutions__card-glow {
-		position: absolute;
-		right: -48px;
-		top: -48px;
-		width: 128px;
-		height: 128px;
-		background: rgba(186, 242, 255, 0.05);
-		border-radius: var(--radius-full);
-		filter: blur(32px);
-	}
-
 	.solutions__card-icon-wrapper {
 		width: 64px;
 		height: 64px;
@@ -181,8 +158,7 @@
 	.solutions__card-text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.8;
+		color: var(--color-on-surface-variant);
 		line-height: var(--line-height-body-md);
 	}
 
@@ -199,31 +175,4 @@
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 	}
-
-	/* ── Solutions CTA ── */
-	.solutions__cta-wrapper {
-		text-align: center;
-		margin-top: var(--spacing-2xl);
-	}
-
-	.solutions__cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		background: transparent;
-		color: var(--color-primary);
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-md);
-		padding: 16px 32px;
-		border-radius: var(--radius-full);
-		border: 1px solid rgba(186, 242, 255, 0.2);
-		text-decoration: none;
-		transition: background 0.3s, border-color 0.3s;
-	}
-
-	.solutions__cta:hover {
-		background: rgba(186, 242, 255, 0.08);
-		border-color: rgba(186, 242, 255, 0.4);
-	}
-
 </style>

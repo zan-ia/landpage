@@ -10,7 +10,7 @@
 		<p class="cta__text">Nossa equipe de especialistas está pronta para diagnosticar sua infraestrutura atual.</p>
 		<!-- svelte-ignore a11y_invalid_attribute -->
 		<a class="cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-			<span class="material-symbols-outlined">chat</span>
+			<span class="material-symbols-outlined" aria-hidden="true">chat</span>
 			{site.whatsapp.label}
 		</a>
 	</div>

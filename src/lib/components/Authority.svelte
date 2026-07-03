@@ -7,7 +7,7 @@
 		<div class="authority__image-wrapper">
 			<div class="authority__glow"></div>
 			<div class="authority__card glass-panel">
-				<div class="scanning-line"></div>
+				<div class="scanning-line" aria-hidden="true"></div>
 				<img
 					class="authority__image"
 					alt="A sophisticated macro shot of high-tech integrated circuits and glowing blue neural pathways inside a glass chamber"
@@ -87,6 +87,7 @@
 
 	.authority__image {
 		width: 100%;
+		max-width: 400px;
 		aspect-ratio: 1;
 		object-fit: cover;
 		border-radius: var(--radius-sm);
@@ -135,8 +136,7 @@
 	.authority__text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-lg);
-		color: var(--color-on-surface);
-		opacity: 0.9;
+		color: var(--color-on-surface-variant);
 		line-height: var(--line-height-body-lg);
 	}
 

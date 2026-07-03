@@ -64,29 +64,6 @@
 		letter-spacing: 0.3em;
 	}
 
-	.differential__header {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 12px;
-		margin-bottom: 48px;
-	}
-
-	.differential__header-line {
-		height: 4px;
-		width: 32px;
-		background: var(--color-primary);
-		border-radius: var(--radius-full);
-	}
-
-	.differential__header-label {
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-		color: var(--color-primary);
-		text-transform: uppercase;
-		letter-spacing: 0.3em;
-	}
-
 	.differential__card {
 		position: relative;
 		z-index: 10;
@@ -100,13 +77,6 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 24px;
-		animation: fade-in-up 0.8s ease-out both;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.differential__card {
-			animation: none;
-		}
 	}
 
 	.differential__icon-wrapper {

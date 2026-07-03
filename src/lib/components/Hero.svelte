@@ -30,7 +30,7 @@
 		<div class="hero__cta-wrapper">
 			<a class="hero__cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
 				Falar com Especialista
-				<span class="material-symbols-outlined hero__cta-icon">chat</span>
+				<span class="material-symbols-outlined hero__cta-icon" aria-hidden="true">chat</span>
 			</a>
 		</div>
 	</div>
