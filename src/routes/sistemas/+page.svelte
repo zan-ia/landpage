@@ -89,26 +89,38 @@
 					<div class="preview__notch"></div>
 					<div class="preview__screen">
 						<div class="preview__browser-bar">
-							<span class="preview__dot"></span>
-							<span class="preview__dot"></span>
-							<span class="preview__dot"></span>
-							<div class="preview__url-bar">seunegocio.com.br</div>
+							<span class="preview__dot preview__dot--red"></span>
+							<span class="preview__dot preview__dot--yellow"></span>
+							<span class="preview__dot preview__dot--green"></span>
+							<div class="preview__url-bar"></div>
 						</div>
 						<div class="preview__hero">
-							<div class="preview__hero-badge">Aberto</div>
+							<div class="preview__hero-badge">
+								<span class="preview__badge-dot"></span>
+								Aberto
+							</div>
 							<div class="preview__hero-title">Seu Negócio</div>
 							<div class="preview__hero-sub">Serviços premium para sua cidade</div>
 							<div class="preview__hero-cta">Falar no WhatsApp</div>
 						</div>
 						<div class="preview__cards">
-							<div class="preview__mini-card"></div>
-							<div class="preview__mini-card"></div>
-							<div class="preview__mini-card"></div>
+							<div class="preview__mini-card">
+								<div class="preview__mini-img"></div>
+								<div class="preview__mini-title">Serviço 1</div>
+							</div>
+							<div class="preview__mini-card">
+								<div class="preview__mini-img"></div>
+								<div class="preview__mini-title">Serviço 2</div>
+							</div>
+							<div class="preview__mini-card">
+								<div class="preview__mini-img"></div>
+								<div class="preview__mini-title">Serviço 3</div>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="preview__floating-whatsapp">
-					<span class="material-symbols-outlined">chat</span>
+					<div class="preview__floating-whatsapp">
+						<span class="material-symbols-outlined">chat</span>
+					</div>
 				</div>
 			</div>
 			<ul class="preview__features" role="list">
@@ -391,28 +403,35 @@
 	}
 
 	.preview__dot {
-		width: 6px;
-		height: 6px;
+		width: 8px;
+		height: 8px;
 		border-radius: 50%;
-		background: rgba(186, 242, 255, 0.2);
+		flex-shrink: 0;
 	}
+
+	.preview__dot--red { background: var(--color-terminal-red); }
+	.preview__dot--yellow { background: var(--color-terminal-yellow); }
+	.preview__dot--green { background: var(--color-terminal-green); }
 
 	.preview__url-bar {
 		flex: 1;
 		height: 16px;
 		background: rgba(186, 242, 255, 0.08);
 		border-radius: 8px;
-		font-family: var(--font-code);
-		font-size: 9px;
-		color: var(--color-on-surface-variant);
-		display: flex;
-		align-items: center;
-		padding: 0 8px;
-		opacity: 0.7;
+		margin-left: 4px;
+		position: relative;
 	}
 
-	.preview__url-bar::before {
+	.preview__url-bar::after {
 		content: 'seunegocio.com.br';
+		position: absolute;
+		left: 8px;
+		top: 50%;
+		transform: translateY(-50%);
+		font-family: var(--font-code);
+		font-size: 8px;
+		color: var(--color-on-surface-variant);
+		opacity: 0.7;
 	}
 
 	.preview__hero {
@@ -423,15 +442,27 @@
 	}
 
 	.preview__hero-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
 		font-family: var(--font-code);
 		font-size: 8px;
 		color: var(--color-primary-container);
-		padding: 3px 8px;
+		padding: 3px 10px;
 		border: 1px solid rgba(0, 224, 255, 0.3);
 		border-radius: 12px;
 		align-self: flex-start;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
+	}
+
+	.preview__badge-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--color-terminal-green);
+		flex-shrink: 0;
+		animation: pulse-glow 2s ease-in-out infinite;
 	}
 
 	.preview__hero-title {
@@ -465,34 +496,52 @@
 		display: flex;
 		gap: 6px;
 		padding: 0 14px 14px;
+		flex: 1;
 	}
 
 	.preview__mini-card {
 		flex: 1;
-		height: 40px;
-		background: rgba(186, 242, 255, 0.06);
-		border: 1px solid rgba(186, 242, 255, 0.1);
+		background: rgba(186, 242, 255, 0.04);
+		border: 1px solid rgba(186, 242, 255, 0.08);
 		border-radius: 6px;
+		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.preview__mini-img {
+		width: 100%;
+		aspect-ratio: 4/3;
+		background: rgba(186, 242, 255, 0.06);
+		border-radius: 4px;
+	}
+
+	.preview__mini-title {
+		font-size: 7px;
+		color: var(--color-on-surface-variant);
+		opacity: 0.7;
+		text-align: center;
 	}
 
 	.preview__floating-whatsapp {
 		position: absolute;
-		bottom: 20px;
-		right: 20px;
-		width: 56px;
-		height: 56px;
+		bottom: 28px;
+		right: 12px;
+		width: 44px;
+		height: 44px;
 		background: var(--color-whatsapp);
 		border-radius: 50%;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		color: var(--color-on-whatsapp);
-		box-shadow: var(--shadow-whatsapp);
-		transform: rotate(2deg);
+		box-shadow: 0 4px 12px rgba(30, 184, 86, 0.4);
+		z-index: 10;
 	}
 
 	.preview__floating-whatsapp .material-symbols-outlined {
-		font-size: 28px;
+		font-size: 24px;
 	}
 
 	.preview__features {
