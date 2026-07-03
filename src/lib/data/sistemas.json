@@ -6,18 +6,21 @@
 		"highlight": "Colocam Seu Negócio no Mapa",
 		"subtitle": "Se o seu negócio não está na internet, ele não existe. Criamos sites modernos e landing pages que convertem — para que pequenos e médios empresários sejam encontrados, lembrados e escolhidos.",
 		"primaryCta": {
-			"label": "Quero estar na internet",
+			"label": "Quero meu diagnóstico gratuito",
 			"icon": "chat"
-		},
-		"secondaryCta": {
-			"label": "Ver cases de sucesso",
-			"href": "/#solucoes",
-			"icon": "arrow_forward"
 		},
 		"bgGradient": "right"
 	},
-	"engineering": {
+	"stats": {
+		"items": [
+			{ "value": "97%", "label": "dos clientes pesquisam online antes de comprar" },
+			{ "value": "3x", "label": "mais conversão com landing page otimizada" },
+			{ "value": "72h", "label": "para seu site ir ao ar" }
+		]
+	},
+	"urgency": {
 		"sectionTitle": "Por que estar Online é Urgente",
+		"sectionSubtitle": "Cada dia sem presença digital é um dia em que clientes estão indo para o concorrente.",
 		"cards": [
 			{
 				"icon": "search_eye",
@@ -29,36 +32,70 @@
 				"icon": "ads_click",
 				"title": "Landing Pages que Convertem",
 				"description": "Não basta estar online — precisa converter. Criamos páginas otimizadas para campanhas do Google Ads e Facebook Ads, com design persuasivo e chamadas para ação que transformam visitantes em clientes.",
-				"metrics": [
-					{ "value": "até 3x", "unit": "", "label": "mais conversão" },
-					{ "value": "72h", "unit": "", "label": "para ir ao ar" }
-				],
-				"featured": true
+				"tags": ["Google Ads", "Facebook Ads", "WhatsApp"]
 			}
 		]
 	},
-	"stack": {
+	"forWho": {
+		"sectionTitle": "Isso é Para Você Se…",
+		"sectionSubtitle": "Marcou pelo menos um? Vamos conversar.",
+		"items": [
+			{ "icon": "storefront", "text": "Você tem um negócio local (loja, clínica, escritório, oficina)" },
+			{ "icon": "search", "text": "Quer aparecer no Google quando clientes buscam seu serviço" },
+			{ "icon": "ads_click", "text": "Quer anunciar no Google ou Facebook Ads" },
+			{ "icon": "share", "text": "Quer integrar Instagram, Facebook e WhatsApp em um lugar só" },
+			{ "icon": "credit_card", "text": "Quer vender online ou receber pedidos pelo site" },
+			{ "icon": "trending_up", "text": "Quer crescer e parar de perder cliente para o concorrente" }
+		]
+	},
+	"missing": {
+		"sectionTitle": "O que Está Faltando na Sua Presença Digital",
+		"sectionSubtitle": "Muitos negócios acham que estão online — mas estão invisíveis. Veja os sinais mais comuns.",
+		"items": [
+			{
+				"icon": "search_off",
+				"problem": "Não aparece quando clientes buscam no Google",
+				"solution": "SEO local + Google Meu Negócio configurado"
+			},
+			{
+				"icon": "smartphone",
+				"problem": "Site não funciona bem no celular",
+				"solution": "Design responsivo que carrega rápido em qualquer tela"
+			},
+			{
+				"icon": "forum",
+				"problem": "Cliente não consegue falar com você facilmente",
+				"solution": "Botão de WhatsApp e formulário de contato integrados"
+			},
+			{
+				"icon": "ads_click",
+				"problem": "Anuncia no Facebook mas não tem página para receber o clique",
+				"solution": "Landing page otimizada para campanhas de tráfego pago"
+			},
+			{
+				"icon": "photo_camera",
+				"problem": "Só tem Instagram, mas sem site para mostrar serviços",
+				"solution": "Site institucional conectado às suas redes"
+			},
+			{
+				"icon": "schedule",
+				"problem": "Não atualiza o que oferece nem os horários",
+				"solution": "Site fácil de editar, sem depender de programador"
+			}
+		]
+	},
+	"solutions": {
 		"sectionTitle": "Soluções para Sua Presença Digital",
-		"subtitle": "Tudo que um pequeno ou médio negócio precisa para crescer online — de forma simples, rápida e sem complicação.",
+		"sectionSubtitle": "Tudo que um pequeno ou médio negócio precisa para crescer online — de forma simples, rápida e sem complicação.",
 		"cards": [
 			{ "icon": "language", "title": "Site Institucional", "description": "Sua vitrine digital 24 horas por dia. Apresente seus serviços, horários, contato e localização de forma profissional e atrativa." },
 			{ "icon": "campaign", "title": "Landing Page para Campanhas", "description": "Páginas criadas sob medida para Google Ads e Facebook Ads. Design focado em conversão, carregamento rápido e integração com WhatsApp." },
 			{ "icon": "share", "title": "Integração com Redes Sociais", "description": "Seu site conectado ao Instagram, Facebook e WhatsApp. Centralize sua presença digital e facilite o contato com seus clientes." }
 		]
 	},
-	"terminal": {
-		"title": "diagnostico-digital.log",
-		"lines": [
-			{ "type": "warn", "prompt": "!", "text": "Cliente procurou seu negócio no Google e não encontrou" },
-			{ "type": "warn", "prompt": "!", "text": "Cliente foi para o concorrente que estava bem posicionado" },
-			{ "type": "info", "prompt": "→", "text": "Diagnóstico gratuito disponível — descubra como aparecer" },
-			{ "type": "success", "prompt": "✓", "text": "Solução: site moderno + landing page + integração com redes" }
-		],
-		"status": "Presença Digital Recomendada"
-	},
 	"process": {
 		"sectionTitle": "Como Funciona",
-		"subtitle": "Um processo simples e transparente para tirar seu negócio do papel digital.",
+		"sectionSubtitle": "Um processo simples e transparente para tirar seu negócio do papel digital.",
 		"steps": [
 			{ "number": "01", "title": "Diagnóstico", "description": "Entendemos seu negócio, seu público e seus concorrentes. Mapeamos onde você precisa aparecer e o que seus clientes buscam." },
 			{ "number": "02", "title": "Estratégia", "description": "Definimos as páginas, palavras-chave e canais ideais para sua presença digital — Google, Facebook, Instagram ou todos juntos." },

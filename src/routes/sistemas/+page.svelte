@@ -26,29 +26,41 @@
 	primaryCtaLabel={sistemas.hero.primaryCta.label}
 	primaryCtaHref={whatsappUrl}
 	primaryCtaIcon={sistemas.hero.primaryCta.icon}
-	secondaryCtaLabel={sistemas.hero.secondaryCta.label}
-	secondaryCtaHref={sistemas.hero.secondaryCta.href}
-	secondaryCtaIcon={sistemas.hero.secondaryCta.icon}
-	bgGradient="right"
+	bgGradient={sistemas.hero.bgGradient as 'center' | 'left' | 'right'}
 />
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- EXCELÊNCIA EM ENGENHARIA DIGITAL            -->
+<!-- HERO STATS STRIP                            -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="stats-strip" aria-label="Estatísticas-chave">
+	<div class="stats-strip__inner">
+		{#each sistemas.stats.items as stat}
+			<div class="stats-strip__item">
+				<div class="stats-strip__value">{stat.value}</div>
+				<div class="stats-strip__label">{stat.label}</div>
+			</div>
+		{/each}
+	</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- POR QUE ESTAR ONLINE É URGENTE              -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="page-section">
 	<div class="page-section__inner">
 		<div class="page-section__header">
-			<h2 class="page-section__title">{sistemas.engineering.sectionTitle}</h2>
+			<h2 class="page-section__title">{sistemas.urgency.sectionTitle}</h2>
+			{#if sistemas.urgency.sectionSubtitle}
+				<p class="page-section__subtitle">{sistemas.urgency.sectionSubtitle}</p>
+			{/if}
 		</div>
 		<div class="page-section__grid page-section__grid--2col">
-			{#each sistemas.engineering.cards as card}
+			{#each sistemas.urgency.cards as card}
 				<FeatureCard
 					icon={card.icon}
 					title={card.title}
 					description={card.description}
 					tags={card.tags ?? []}
-					metrics={card.metrics ?? []}
-					featured={card.featured ?? false}
 				/>
 			{/each}
 		</div>
@@ -56,18 +68,73 @@
 </section>
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- STACK TECNOLÓGICA                           -->
+<!-- ISSO É PARA VOCÊ SE…                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="page-section page-section--alt">
+	<div class="page-section__inner">
+		<div class="page-section__header">
+			<h2 class="page-section__title">{sistemas.forWho.sectionTitle}</h2>
+			{#if sistemas.forWho.sectionSubtitle}
+				<p class="page-section__subtitle">{sistemas.forWho.sectionSubtitle}</p>
+			{/if}
+		</div>
+		<ul class="for-who" role="list">
+			{#each sistemas.forWho.items as item}
+				<li class="for-who__item">
+					<span class="material-symbols-outlined for-who__icon">{item.icon}</span>
+					<span class="for-who__text">{item.text}</span>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- O QUE ESTÁ FALTANDO NA SUA PRESENÇA DIGITAL -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="page-section">
 	<div class="page-section__inner">
 		<div class="page-section__header">
-			<h2 class="page-section__title">{sistemas.stack.sectionTitle}</h2>
-			{#if sistemas.stack.subtitle}
-				<p class="page-section__subtitle">{sistemas.stack.subtitle}</p>
+			<h2 class="page-section__title">{sistemas.missing.sectionTitle}</h2>
+			{#if sistemas.missing.sectionSubtitle}
+				<p class="page-section__subtitle">{sistemas.missing.sectionSubtitle}</p>
+			{/if}
+		</div>
+		<div class="missing-grid">
+			{#each sistemas.missing.items as item}
+				<article class="missing-card">
+					<div class="missing-card__icon-wrapper">
+						<span class="material-symbols-outlined missing-card__icon">{item.icon}</span>
+					</div>
+					<div class="missing-card__body">
+						<div class="missing-card__problem">
+							<span class="missing-card__label missing-card__label--problem">Sinal de Alerta</span>
+							<p>{item.problem}</p>
+						</div>
+						<div class="missing-card__solution">
+							<span class="missing-card__label missing-card__label--solution">Como Resolver</span>
+							<p>{item.solution}</p>
+						</div>
+					</div>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SOLUÇÕES PARA SUA PRESENÇA DIGITAL          -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="page-section page-section--alt">
+	<div class="page-section__inner">
+		<div class="page-section__header">
+			<h2 class="page-section__title">{sistemas.solutions.sectionTitle}</h2>
+			{#if sistemas.solutions.sectionSubtitle}
+				<p class="page-section__subtitle">{sistemas.solutions.sectionSubtitle}</p>
 			{/if}
 		</div>
 		<div class="page-section__grid page-section__grid--3col">
-			{#each sistemas.stack.cards as card}
+			{#each sistemas.solutions.cards as card}
 				<div class="stack-card glass-panel-light">
 					<div class="stack-card__icon-wrapper">
 						<span class="material-symbols-outlined stack-card__icon">{card.icon}</span>
@@ -81,44 +148,14 @@
 </section>
 
 <!-- ═══════════════════════════════════════════ -->
-<!-- TERMINAL STATUS                             -->
-<!-- ═══════════════════════════════════════════ -->
-<section class="page-section">
-	<div class="terminal glass-panel">
-		<div class="terminal__header">
-			<div class="terminal__dots">
-				<span class="terminal__dot terminal__dot--red"></span>
-				<span class="terminal__dot terminal__dot--yellow"></span>
-				<span class="terminal__dot terminal__dot--green"></span>
-			</div>
-			<span class="terminal__title">{sistemas.terminal.title}</span>
-		</div>
-		<div class="terminal__body">
-			{#each sistemas.terminal.lines as line}
-				<div class="terminal__line terminal__line--{line.type}">
-					<span class="terminal__prompt">{line.prompt}</span>
-					<span>{line.text}</span>
-				</div>
-			{/each}
-			<div class="terminal__status">
-				<span class="terminal__status-badge">
-					<span class="terminal__status-dot"></span>
-					{sistemas.terminal.status}
-				</span>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- ═══════════════════════════════════════════ -->
-<!-- PROCESSO DE DESENVOLVIMENTO                 -->
+<!-- COMO FUNCIONA                               -->
 <!-- ═══════════════════════════════════════════ -->
 <section class="page-section">
 	<div class="page-section__inner">
 		<div class="page-section__header">
 			<h2 class="page-section__title">{sistemas.process.sectionTitle}</h2>
-			{#if sistemas.process.subtitle}
-				<p class="page-section__subtitle">{sistemas.process.subtitle}</p>
+			{#if sistemas.process.sectionSubtitle}
+				<p class="page-section__subtitle">{sistemas.process.sectionSubtitle}</p>
 			{/if}
 		</div>
 		<div class="page-section__grid page-section__grid--4col">
@@ -148,7 +185,16 @@
 <style>
 	/* ── Shared Section Layout ── */
 	.page-section {
-		padding: 80px var(--spacing-margin-mobile);
+		padding: 64px var(--spacing-margin-mobile);
+	}
+
+	.page-section--alt {
+		background: linear-gradient(
+			135deg,
+			rgba(0, 224, 255, 0.05) 0%,
+			rgba(186, 242, 255, 0.02) 50%,
+			transparent 100%
+		);
 	}
 
 	.page-section__inner {
@@ -158,10 +204,10 @@
 
 	.page-section__header {
 		text-align: center;
-		margin-bottom: 48px;
+		margin-bottom: 56px;
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 16px;
 	}
 
 	.page-section__title {
@@ -169,15 +215,16 @@
 		font-size: var(--font-size-headline-lg-mobile);
 		font-weight: var(--font-weight-headline-lg);
 		color: var(--color-on-surface);
+		line-height: var(--line-height-headline-lg);
 	}
 
 	.page-section__subtitle {
 		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.7;
-		max-width: 36rem;
+		font-size: var(--font-size-body-lg);
+		color: var(--color-on-surface-variant);
+		max-width: 40rem;
 		margin: 0 auto;
+		line-height: var(--line-height-body-lg);
 	}
 
 	.page-section__grid {
@@ -185,22 +232,167 @@
 		gap: 24px;
 	}
 
-	@media (min-width: 768px) {
-		.page-section__title {
-			font-size: var(--font-size-headline-lg);
-		}
+	/* ── Hero Stats Strip ── */
+	.stats-strip {
+		background: var(--color-surface-container-low);
+		border-top: 1px solid rgba(186, 242, 255, 0.1);
+		border-bottom: 1px solid rgba(186, 242, 255, 0.1);
+		padding: 32px var(--spacing-margin-mobile);
+	}
 
-		.page-section__grid--2col {
-			grid-template-columns: repeat(2, 1fr);
-		}
+	.stats-strip__inner {
+		max-width: var(--spacing-container-max);
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 24px;
+		text-align: center;
+	}
 
-		.page-section__grid--3col {
-			grid-template-columns: repeat(3, 1fr);
-		}
+	.stats-strip__item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
 
-		.page-section__grid--4col {
-			grid-template-columns: repeat(4, 1fr);
-		}
+	.stats-strip__value {
+		font-family: var(--font-display);
+		font-size: var(--font-size-headline-lg);
+		font-weight: var(--font-weight-display-lg);
+		color: var(--color-primary-container);
+		line-height: 1;
+	}
+
+	.stats-strip__label {
+		font-family: var(--font-body);
+		font-size: var(--font-size-body-md);
+		color: var(--color-on-surface-variant);
+		line-height: var(--line-height-body-md);
+	}
+
+	/* ── For Who (checklist) ── */
+	.for-who {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+		max-width: 48rem;
+		margin: 0 auto;
+	}
+
+	.for-who__item {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 16px 20px;
+		background: rgba(186, 242, 255, 0.04);
+		border: 1px solid rgba(186, 242, 255, 0.15);
+		border-radius: var(--radius-md);
+		transition: border-color 0.3s, background 0.3s;
+	}
+
+	.for-who__item:hover {
+		background: rgba(186, 242, 255, 0.08);
+		border-color: rgba(186, 242, 255, 0.3);
+	}
+
+	.for-who__icon {
+		font-size: 28px;
+		color: var(--color-primary-container);
+		flex-shrink: 0;
+		font-variation-settings: 'FILL' 1;
+	}
+
+	.for-who__text {
+		font-family: var(--font-body);
+		font-size: var(--font-size-body-md);
+		color: var(--color-on-surface);
+		line-height: var(--line-height-body-md);
+	}
+
+	/* ── Missing (problems + solutions) ── */
+	.missing-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.missing-card {
+		display: flex;
+		gap: 20px;
+		padding: 24px;
+		border-radius: var(--radius-lg);
+		border: 1px solid rgba(186, 242, 255, 0.1);
+		background: var(--color-surface-container-low);
+		transition: border-color 0.3s, transform 0.3s;
+	}
+
+	.missing-card:hover {
+		border-color: rgba(186, 242, 255, 0.3);
+		transform: translateY(-2px);
+	}
+
+	.missing-card__icon-wrapper {
+		width: 56px;
+		height: 56px;
+		border-radius: var(--radius-md);
+		background: rgba(255, 189, 46, 0.12);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.missing-card__icon {
+		font-size: 28px;
+		color: var(--color-terminal-yellow);
+		font-variation-settings: 'FILL' 1;
+	}
+
+	.missing-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		flex: 1;
+	}
+
+	.missing-card__label {
+		display: inline-block;
+		font-family: var(--font-code);
+		font-size: var(--font-size-label-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		padding: 2px 8px;
+		border-radius: var(--radius-sm);
+		margin-bottom: 4px;
+	}
+
+	.missing-card__label--problem {
+		background: rgba(255, 189, 46, 0.15);
+		color: var(--color-terminal-yellow);
+	}
+
+	.missing-card__label--solution {
+		background: rgba(39, 201, 63, 0.15);
+		color: var(--color-terminal-green);
+	}
+
+	.missing-card__problem p,
+	.missing-card__solution p {
+		font-family: var(--font-body);
+		font-size: var(--font-size-body-md);
+		color: var(--color-on-surface);
+		line-height: var(--line-height-body-md);
+	}
+
+	.missing-card__problem p {
+		opacity: 0.85;
+	}
+
+	.missing-card__solution p {
+		color: var(--color-on-surface);
 	}
 
 	/* ── Stack Card ── */
@@ -211,11 +403,13 @@
 		flex-direction: column;
 		gap: 16px;
 		text-align: center;
-		transition: transform 0.3s;
+		transition: transform 0.3s, border-color 0.3s;
+		border: 1px solid rgba(186, 242, 255, 0.08);
 	}
 
 	.stack-card:hover {
 		transform: translateY(-4px);
+		border-color: rgba(186, 242, 255, 0.3);
 	}
 
 	.stack-card__icon-wrapper {
@@ -244,101 +438,66 @@
 	.stack-card__text {
 		font-family: var(--font-body);
 		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.7;
+		color: var(--color-on-surface-variant);
 		line-height: var(--line-height-body-md);
 	}
 
-	/* ── Terminal ── */
-	.terminal {
-		max-width: 42rem;
-		margin: 0 auto;
-		border-radius: var(--radius-md);
-		border: 1px solid rgba(0, 224, 255, 0.15);
-		overflow: hidden;
+	/* ── Responsive: tablet breakpoint (768px) ── */
+	@media (min-width: 768px) {
+		.page-section {
+			padding: 96px var(--spacing-margin-desktop);
+		}
+
+		.page-section__title {
+			font-size: var(--font-size-headline-lg);
+		}
+
+		.page-section__grid--2col {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.page-section__grid--3col {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.page-section__grid--4col {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.stats-strip__inner {
+			grid-template-columns: repeat(3, 1fr);
+			text-align: left;
+		}
+
+		.stats-strip__item {
+			gap: 8px;
+		}
+
+		.for-who {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.missing-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 
-	.terminal__header {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 12px 16px;
-		background: rgba(0, 224, 255, 0.05);
-		border-bottom: 1px solid rgba(0, 224, 255, 0.08);
-	}
+	/* ── Responsive: desktop breakpoint (1024px) ── */
+	@media (min-width: 1024px) {
+		.page-section__grid--3col {
+			grid-template-columns: repeat(3, 1fr);
+		}
 
-	.terminal__dots {
-		display: flex;
-		gap: 6px;
-	}
+		.page-section__grid--4col {
+			grid-template-columns: repeat(4, 1fr);
+		}
 
-	.terminal__dot {
-		width: 10px;
-		height: 10px;
-		border-radius: var(--radius-full);
-	}
+		.for-who {
+			grid-template-columns: repeat(2, 1fr);
+		}
 
-	.terminal__dot--red { background: var(--color-terminal-red); }
-	.terminal__dot--yellow { background: var(--color-terminal-yellow); }
-	.terminal__dot--green { background: var(--color-terminal-green); }
-
-	.terminal__title {
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-		color: var(--color-on-surface);
-		opacity: 0.4;
-	}
-
-	.terminal__body {
-		padding: 20px 24px;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-
-	.terminal__line {
-		display: flex;
-		gap: 12px;
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-	}
-
-	.terminal__prompt {
-		flex-shrink: 0;
-		width: 20px;
-		text-align: center;
-	}
-
-	.terminal__line--success { color: var(--color-terminal-green); }
-	.terminal__line--info { color: var(--color-primary-container); }
-	.terminal__line--warn { color: var(--color-terminal-yellow); }
-	.terminal__line--muted { color: var(--color-on-surface); opacity: 0.4; }
-
-	.terminal__status {
-		margin-top: 8px;
-		padding-top: 12px;
-		border-top: 1px solid rgba(0, 224, 255, 0.08);
-	}
-
-	.terminal__status-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-		color: var(--color-primary-container);
-	}
-
-	.terminal__status-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: var(--radius-full);
-		background: var(--color-terminal-green);
-		animation: pulse-glow 2s ease-in-out infinite;
-	}
-
-	@keyframes pulse-glow {
-		0%, 100% { box-shadow: 0 0 0 0 rgba(39, 201, 63, 0.4); }
-		50% { box-shadow: 0 0 0 6px rgba(39, 201, 63, 0); }
+		.missing-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 </style>

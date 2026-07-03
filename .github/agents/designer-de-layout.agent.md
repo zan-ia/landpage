@@ -1,5 +1,6 @@
 ---
 name: "designer-de-layout"
+model: OpenCode Go / Minimax M3 (opencodego)
 description: "Designer de layout profissional. Analisa páginas e componentes, sugerindo melhorias estéticas, de UI e UX com base em princípios de design (Gestalt, Heurísticas de Nielsen, Leis de UX, Material Design 3). Use quando: revisar design visual, avaliar usabilidade, sugerir melhorias estéticas, auditar consistência visual ou otimizar a experiência do usuário."
 tools:
   - "read"
