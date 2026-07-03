@@ -151,15 +151,10 @@
 		background: rgba(15, 23, 42, 0.7);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
-		padding: 16px;
-		border-radius: var(--radius-sm);
-		border: 1px;
-		border-left: 2px solid var(--color-primary);
-		border-style: solid;
-		border-color: var(--color-primary);
-		border-top-color: transparent;
-		border-right-color: transparent;
-		border-bottom-color: transparent;
+		padding: 20px 24px;
+		border-radius: var(--radius-md);
+		border: 1px solid rgba(186, 242, 255, 0.1);
+		border-left: 3px solid var(--color-primary);
 	}
 
 	.authority__stat-value {

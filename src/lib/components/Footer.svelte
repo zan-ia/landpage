@@ -19,13 +19,12 @@
 			{#each site.footer.navItems as item}
 				<a class="footer__link" href={resolveHref(item.ref)}>{item.label}</a>
 			{/each}
+			<a class="footer__link" href={resolveHref('/#contato')}>CONTATO</a>
 		</nav>
 	</div>
-	<div>
-		<p class="footer__version">
-			version {site.site.version}
-		</p>
-	</div>
+	<p class="footer__version">
+		version {site.site.version}
+	</p>
 </footer>
 
 <style>

@@ -10,7 +10,7 @@
 			"icon": "chat"
 		},
 		"secondaryCta": {
-			"label": "Ver Portfólio",
+			"label": "Ver Serviços",
 			"href": "#servicos",
 			"icon": "visibility"
 		},

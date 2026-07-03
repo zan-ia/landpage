@@ -28,7 +28,7 @@
 		padding: 40px;
 		border-radius: var(--radius-lg);
 		border-top: 4px solid var(--color-primary);
-		box-shadow: var(--shadow-whatsapp);
+		box-shadow: var(--shadow-glow-primary);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
