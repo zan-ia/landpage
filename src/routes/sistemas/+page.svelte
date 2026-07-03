@@ -580,8 +580,8 @@
 
 	.result-screen__map-marker {
 		position: absolute;
-		top: 50%;
-		left: 50%;
+		top: 60%;
+		left: 55%;
 		transform: translate(-50%, -100%);
 		z-index: 3;
 		animation: bounce 1s ease-in-out infinite;
@@ -750,8 +750,9 @@
 	}
 
 	.result-screen__msg {
+		min-width: 55%;
 		max-width: 88%;
-		padding: 5px 7px 4px 7px;
+		padding: 5px 8px 4px 8px;
 		border-radius: 8px;
 		position: relative;
 		font-size: 9px;
@@ -777,23 +778,20 @@
 	}
 
 	.result-screen__msg-body {
-		display: flex;
-		align-items: flex-end;
-		gap: 5px;
+		display: block;
 	}
 
 	.result-screen__msg p {
 		margin: 0;
 		color: #202124;
-		flex: 1;
 	}
 
 	.result-screen__msg-time {
-		flex-shrink: 0;
+		display: block;
+		text-align: right;
 		font-size: 7px;
 		color: #8696a0;
-		white-space: nowrap;
-		padding-bottom: 1px;
+		margin-top: 2px;
 		line-height: 1;
 	}
 
