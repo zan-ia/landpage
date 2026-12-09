@@ -1,5 +1,7 @@
 # Harness Copilot — Relatório de Validação
 
+> **Status update (2026-12-08):** the harness was migrated to **OpenCode 2**. The canonical files now live in `.opencode/` and `opencode.json`; the Copilot files under `.github/` are kept as legacy copies and are not loaded by OpenCode. This report documents the legacy validation. For the current reference, see `.opencode/skills/harness-engineering-reference/SKILL.md` and `.opencode/instructions/tool-usage.md`.
+
 **Data:** 2026-06-27  
 **Tarefa:** Task-01 — Pesquisa e Validação do Harness Copilot  
 **Fonte oficial:** [VS Code Agent Customization Docs](https://code.visualstudio.com/docs/agent-customization/overview) (atualizado em 24/06/2026)
