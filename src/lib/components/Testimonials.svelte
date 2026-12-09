@@ -33,9 +33,10 @@
 	let scrollLeftStart = 0;
 	let lastMoveX = 0;
 	let lastMoveTime = 0;
-	let momentumFrame: number | undefined;
 	let isJumping = false;
-	let animationFrameId: number | undefined;
+	let autoPlayTimer: ReturnType<typeof setTimeout> | undefined;
+	let scrollFrameId: number | undefined;
+	let scrollLeftMax = 0;
 	let jumpFallbackTimer: ReturnType<typeof setTimeout> | undefined;
 
 	// ── Derived: displayBlock ──
@@ -172,11 +173,17 @@
 		goToReal(next, true);
 	}
 
-	// ── Scroll Handler com Boundary Detection ──
-	function scrollHandler() {
+	// ── Scroll handler com Boundary Detection (rAF throttle) ──
+	function onCarouselScroll() {
+		if (scrollFrameId !== undefined) return;
+		scrollFrameId = requestAnimationFrame(processScroll);
+	}
+
+	function processScroll() {
+		scrollFrameId = undefined;
 		if (!carouselEl || isDragging || isJumping) return;
 
-		const currentScroll = carouselEl.scrollLeft;
+		const currentScroll = carouselEl.scrollLeft; // única leitura do frame
 		scrollLeft = currentScroll;
 
 		const blockWidth = blockLen * step;
@@ -222,16 +229,12 @@
 		isDragging = true;
 		startX = e.clientX;
 		scrollLeftStart = carouselEl.scrollLeft;
+		scrollLeftMax = carouselEl.scrollWidth - carouselEl.clientWidth;
 		lastMoveX = e.clientX;
 		lastMoveTime = performance.now();
 		carouselEl.setPointerCapture(e.pointerId);
 		carouselEl.style.cursor = 'grabbing';
 		carouselEl.style.userSelect = 'none';
-		// Apply will-change during interaction
-		carouselEl.querySelectorAll('.testimonial__card').forEach(card => {
-			(card as HTMLElement).style.willChange = 'transform';
-		});
-		if (momentumFrame) { cancelAnimationFrame(momentumFrame); momentumFrame = undefined; }
 		stopAutoPlay();
 	}
 
@@ -239,8 +242,9 @@
 		if (!isDragging || !carouselEl) return;
 		e.preventDefault();
 		const dx = startX - e.clientX;
-		carouselEl.scrollLeft = scrollLeftStart - dx;
-		scrollLeft = carouselEl.scrollLeft;
+		const nextScroll = Math.min(Math.max(0, scrollLeftStart - dx), scrollLeftMax);
+		carouselEl.scrollLeft = nextScroll;
+		scrollLeft = nextScroll;
 		lastMoveX = e.clientX;
 		lastMoveTime = performance.now();
 	}
@@ -250,10 +254,6 @@
 		isDragging = false;
 		carouselEl.style.cursor = '';
 		carouselEl.style.userSelect = '';
-		// Remove will-change
-		carouselEl.querySelectorAll('.testimonial__card').forEach(card => {
-			(card as HTMLElement).style.willChange = '';
-		});
 
 		// Calculate swipe velocity
 		const dt = performance.now() - lastMoveTime;
@@ -325,32 +325,28 @@
 		}
 	}
 
-	// ── Auto-play (requestAnimationFrame) ──
+	// ── Auto-play (setTimeout recursivo) ──
+	const AUTOPLAY_INTERVAL = 4000;
+
 	function startAutoPlay() {
 		if (prefersReducedMotion) return;
 		stopAutoPlay();
-		let lastTime = performance.now();
-		const interval = 4000;
+		scheduleNext();
+	}
 
-		function tick(now: number) {
-			if (!autoPlayActive || prefersReducedMotion) {
-				animationFrameId = undefined;
-				return;
-			}
-			if (now - lastTime >= interval) {
-				lastTime = now;
-				goNext();
-			}
-			animationFrameId = requestAnimationFrame(tick);
-		}
-
-		animationFrameId = requestAnimationFrame(tick);
+	function scheduleNext() {
+		autoPlayTimer = setTimeout(() => {
+			autoPlayTimer = undefined;
+			if (!autoPlayActive || prefersReducedMotion) return;
+			goNext();
+			scheduleNext();
+		}, AUTOPLAY_INTERVAL);
 	}
 
 	function stopAutoPlay() {
-		if (animationFrameId) {
-			cancelAnimationFrame(animationFrameId);
-			animationFrameId = undefined;
+		if (autoPlayTimer) {
+			clearTimeout(autoPlayTimer);
+			autoPlayTimer = undefined;
 		}
 	}
 
@@ -381,7 +377,7 @@
 	$effect(() => {
 		return () => {
 			stopAutoPlay();
-			if (momentumFrame) cancelAnimationFrame(momentumFrame);
+			if (scrollFrameId !== undefined) cancelAnimationFrame(scrollFrameId);
 			if (jumpFallbackTimer) clearTimeout(jumpFallbackTimer);
 		};
 	});
@@ -423,7 +419,7 @@
 					onpointerup={onPointerUp}
 					onpointerleave={onPointerLeave}
 					onpointercancel={onPointerCancel}
-					onscroll={scrollHandler}
+					onscroll={onCarouselScroll}
 					onkeydown={onKeyDown}
 				>
 					{#each tripleBlock as t, idx}
@@ -593,15 +589,17 @@
 		border-radius: var(--radius-lg);
 		border: 1px solid rgba(186, 242, 255, 0.1);
 		background: rgba(255, 255, 255, 0.03);
-		backdrop-filter: blur(24px);
-		-webkit-backdrop-filter: blur(24px);
+		/* 18 cards no carrossel: cada backdrop-filter cria uma camada de composição
+		   durante o scroll. O fundo atrás do carrossel é uniforme (dark surface),
+		   então o blur não agrega — o vidro é definido por borda + transparência. */
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
 		flex-shrink: 0;
 		width: min(350px, 80vw);
 		user-select: none;
 		scroll-snap-align: start;
 		scroll-snap-stop: always; /* evita pular múltiplos cards em scroll rápido */
 		scroll-margin: 0 var(--spacing-margin-mobile); /* garante snap visível dentro do padding */
-		/* will-change aplicado via JS somente durante drag */
 		transition: box-shadow 0.5s ease, transform 0.5s ease;
 		contain: layout style paint; /* isola repaint do card */
 	}

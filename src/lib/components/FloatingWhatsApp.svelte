@@ -3,6 +3,7 @@
 
 	let isVisible = $state(false);
 	let prefersReducedMotion = $state(false);
+	let visibilitySentinel = $state<HTMLElement>();
 
 	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
@@ -14,15 +15,21 @@
 		return () => mq.removeEventListener('change', handler);
 	});
 
+	// FAB visibility via sentinel (equivale a scrollY > 70% do viewport)
 	$effect(() => {
-		const handleScroll = () => {
-			isVisible = window.scrollY > window.innerHeight * 0.7;
-		};
-		handleScroll();
-		window.addEventListener('scroll', handleScroll, { passive: true });
-		return () => window.removeEventListener('scroll', handleScroll);
+		if (!visibilitySentinel) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				isVisible = !entry.isIntersecting;
+			},
+			{ threshold: 0 }
+		);
+		observer.observe(visibilitySentinel);
+		return () => observer.disconnect();
 	});
 </script>
+
+<div class="floating-whatsapp__sentinel" bind:this={visibilitySentinel} aria-hidden="true"></div>
 
 <!-- svelte-ignore a11y_invalid_attribute -->
 <a
@@ -38,6 +45,16 @@
 </a>
 
 <style>
+	.floating-whatsapp__sentinel {
+		position: absolute;
+		top: 70vh;
+		top: 70dvh; /* acompanha a URL bar no mobile; 70vh é fallback */
+		left: 0;
+		width: 1px;
+		height: 1px;
+		pointer-events: none;
+	}
+
 	.floating-whatsapp {
 		position: fixed;
 		bottom: 24px;
