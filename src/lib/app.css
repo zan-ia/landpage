@@ -110,7 +110,8 @@
 	--color-inverse-on-surface: #2a3043;
 	--color-surface-tint: #00daf8;
 	--color-whatsapp: #1EB856;
-	--color-on-whatsapp: #ffffff;
+	/* Texto escuro sobre o verde: 5,89:1 (WCAG AA para texto e ícones) */
+	--color-on-whatsapp: #062b16;
 
 	/* Cores do Terminal */
 	--color-terminal-red: #ff5f56;
@@ -246,6 +247,12 @@ img {
 	max-width: 100%;
 	height: auto;
 	display: block;
+}
+
+/* ── Foco visível global (WCAG 2.4.7) ── */
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 3px;
 }
 
 /* ── Glass Panel ── */

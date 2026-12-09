@@ -50,7 +50,7 @@
 			</a>
 		</div>
 	</div>
-	<div class="hero__discovery">
+	<div class="hero__discovery" aria-hidden="true">
 		<span class="hero__discovery-label">Descubra</span>
 		<div class="hero__discovery-line"></div>
 	</div>
@@ -205,6 +205,12 @@
 		gap: 8px;
 		opacity: 0.6;
 		animation: discovery-bounce 2s ease-in-out infinite;
+	}
+
+	@media (max-width: 767px) {
+		.hero__discovery {
+			display: none;
+		}
 	}
 
 	@keyframes discovery-bounce {
