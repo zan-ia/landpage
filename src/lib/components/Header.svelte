@@ -2,6 +2,7 @@
 	import site from '$lib/data/site.json';
 	import { base } from '$app/paths';
 	import { page } from '$app/stores';
+	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
 	let scrolled = $state(false);
 	let menuOpen = $state(false);
@@ -71,13 +72,19 @@
 	// Header "scrolled" via IntersectionObserver sentinel (equivale a scrollY > 20)
 	$effect(() => {
 		if (!scrollSentinel) return;
-		const observer = new IntersectionObserver(
+
+		const observer = createIntersectionObserver(
+			scrollSentinel,
 			([entry]) => {
 				scrolled = !entry.isIntersecting;
 			},
 			{ threshold: 0 }
 		);
-		observer.observe(scrollSentinel);
+
+		// Fallback (#62): sem IO o header permanece no estado inicial
+		// (scrolled = false); o header fixo continua legível e navegável.
+		if (!observer) return;
+
 		return () => observer.disconnect();
 	});
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import testimonials from '$lib/data/testimonials.json';
+	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
 	// ── Types ──
 	interface Testimonial {
@@ -92,13 +93,22 @@
 	// ── IntersectionObserver ──
 	$effect(() => {
 		if (!sectionEl) return;
-		const observer = new IntersectionObserver(
+
+		const observer = createIntersectionObserver(
+			sectionEl,
 			([entry]) => {
 				isInViewport = entry.isIntersecting;
 			},
 			{ threshold: 0.2 }
 		);
-		observer.observe(sectionEl);
+
+		// Fallback (#62): sem IO, assume visível. O autoplay continua sujeito a
+		// hover/foco/aba visível/reduced motion/userPaused, então não vira loop solto.
+		if (!observer) {
+			isInViewport = true;
+			return;
+		}
+
 		return () => observer.disconnect();
 	});
 
@@ -143,8 +153,27 @@
 			}
 		}
 
-		const observer = new ResizeObserver(updateMetrics);
-		observer.observe(carouselEl);
+		// Fallback (#62): RO ausente ou construtor que lança não pode derrubar o
+		// effect. Mede uma vez e segue sem reavaliação em resize.
+		if (typeof ResizeObserver === 'undefined') {
+			updateMetrics();
+			return;
+		}
+
+		let observer: ResizeObserver | undefined;
+
+		try {
+			observer = new ResizeObserver(updateMetrics);
+			observer.observe(carouselEl);
+		} catch {
+			observer = undefined;
+		}
+
+		if (!observer) {
+			updateMetrics();
+			return;
+		}
+
 		// Initial measurement
 		updateMetrics();
 		return () => observer.disconnect();
