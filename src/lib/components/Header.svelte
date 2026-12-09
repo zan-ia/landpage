@@ -5,6 +5,7 @@
 
 	let scrolled = $state(false);
 	let menuOpen = $state(false);
+	let scrollSentinel = $state<HTMLElement>();
 
 	/** Check if a nav item matches the current route */
 	function isActive(itemRef: string): boolean {
@@ -21,10 +22,6 @@
 	function contactHref(): string {
 		const whatsapp = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 		return isActive('/') ? resolveHref('/#contato') : whatsapp;
-	}
-
-	function handleScroll() {
-		scrolled = window.scrollY > 20;
 	}
 
 	function toggleMenu() {
@@ -71,9 +68,17 @@
 		return () => { document.body.style.overflow = ''; };
 	});
 
+	// Header "scrolled" via IntersectionObserver sentinel (equivale a scrollY > 20)
 	$effect(() => {
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
+		if (!scrollSentinel) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				scrolled = !entry.isIntersecting;
+			},
+			{ threshold: 0 }
+		);
+		observer.observe(scrollSentinel);
+		return () => observer.disconnect();
 	});
 
 	/** Prefix internal paths with SvelteKit base path. */
@@ -81,6 +86,8 @@
 </script>
 
 <svelte:window on:keydown={onKeydown} />
+
+<div class="header__scroll-sentinel" bind:this={scrollSentinel} aria-hidden="true"></div>
 
 <header class="header" class:header--scrolled={scrolled}>
 	<div class="header__inner">
@@ -145,6 +152,15 @@
 	.header--scrolled {
 		background: rgba(12, 19, 36, 0.95);
 		box-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+	}
+
+	.header__scroll-sentinel {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: 21px; /* sai da viewport em scrollY > 20px */
+		pointer-events: none;
 	}
 
 	@media (min-width: 768px) {
