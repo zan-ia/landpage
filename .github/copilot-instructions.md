@@ -1,5 +1,7 @@
 ﻿# Institutional Landing Page — Copilot Instructions
 
+> **Legacy harness notice:** the canonical harness is now OpenCode 2, in `.opencode/` and `opencode.json`. This file and the other `.github/` agent/instruction/prompt/skill files are kept for VS Code Copilot compatibility and are not loaded by OpenCode. See `AGENTS.md` for the current architecture.
+
 ## Stack
 - **SvelteKit 5** (Runes mode) + `@sveltejs/adapter-static`
 - **Vanilla CSS** with Svelte scoped `<style>` blocks — NO Tailwind

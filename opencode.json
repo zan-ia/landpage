@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".opencode/instructions/tool-usage.md",
+    ".opencode/instructions/pipeline-workflow.md",
+    ".opencode/instructions/skills-usage.md"
+  ],
+  "permissions": [
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
+    { "action": "shell", "resource": "git push --force *", "effect": "ask" },
+    { "action": "edit", "resource": "build/**", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+  "experimental": {
+    "todo": true
+  },
+  "watcher": {
+    "ignore": ["build/**", ".svelte-kit/**", "node_modules/**"]
+  }
+}
