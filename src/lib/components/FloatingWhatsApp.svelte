@@ -1,5 +1,6 @@
 <script lang="ts">
 	import site from '$lib/data/site.json';
+	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
 	let isVisible = $state(false);
 	let prefersReducedMotion = $state(false);
@@ -19,14 +20,31 @@
 	// FAB visibility via sentinel (equivale a scrollY > 70% do viewport)
 	$effect(() => {
 		if (!visibilitySentinel) return;
-		const observer = new IntersectionObserver(
+
+		const observer = createIntersectionObserver(
+			visibilitySentinel,
 			([entry]) => {
 				isVisible = !entry.isIntersecting;
 			},
 			{ threshold: 0 }
 		);
-		observer.observe(visibilitySentinel);
-		return () => observer.disconnect();
+
+		if (observer) return () => observer.disconnect();
+
+		// Fallback (#62): mesma semântica do listener removido na #61.
+		const updateVisibility = () => {
+			isVisible = window.scrollY > window.innerHeight * 0.7;
+		};
+
+		updateVisibility(); // estado correto em reload com scroll restaurado
+		window.addEventListener('scroll', updateVisibility, { passive: true });
+		// IO reavalia quando a viewport muda de altura; resize mantém paridade no fallback.
+		window.addEventListener('resize', updateVisibility, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', updateVisibility);
+			window.removeEventListener('resize', updateVisibility);
+		};
 	});
 
 	// Se o FAB sumir enquanto está focado, devolve o foco ao fluxo normal
