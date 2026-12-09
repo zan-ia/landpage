@@ -3,6 +3,66 @@
 /* Global Styles — Design Tokens + Reset + Shared Utilities     */
 /* ══════════════════════════════════════════════════════════════ */
 
+/* ── Fontes self-hosted (woff2, subset latin) ── */
+/* Nota de base path: url('/assets/fonts/...') é absoluto e funciona com base = '' (domínio na raiz).
+   Se o site for servido em subpath (BASE_PATH não vazio), mover as fontes para src/lib/assets/fonts/
+   e referenciá-las por caminho relativo (o Vite emite URLs com hash em _app/immutable/ e respeita o base). */
+/* Space Grotesk: variável 300–700; o CSS do Google aponta todos os pesos para o mesmo arquivo. */
+@font-face {
+	font-family: 'Space Grotesk';
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+	src: url('/assets/fonts/space-grotesk-latin-var.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist: variável 300–600 (pesos usados hoje). */
+@font-face {
+	font-family: 'Geist';
+	font-style: normal;
+	font-weight: 300 600;
+	font-display: swap;
+	src: url('/assets/fonts/geist-latin-var.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* JetBrains Mono: variável 400–500 (pesos usados hoje). */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url('/assets/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Material Symbols Outlined: subset dos 53 ícones; sem unicode-range (usa ligaduras/PUA). */
+@font-face {
+	font-family: 'Material Symbols Outlined';
+	font-style: normal;
+	font-weight: 100 700;
+	font-display: swap;
+	src: url('/assets/fonts/material-symbols-outlined-subset.woff2') format('woff2');
+}
+
+.material-symbols-outlined {
+	font-family: 'Material Symbols Outlined';
+	font-weight: normal;
+	font-style: normal;
+	font-size: 24px;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	display: inline-block;
+	white-space: nowrap;
+	word-wrap: normal;
+	direction: ltr;
+	-webkit-font-feature-settings: 'liga';
+	-webkit-font-smoothing: antialiased;
+	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
 /* ── Design Tokens (Material Design 3 — Dark Mode) ── */
 :root {
 	/* Cores Primárias */
