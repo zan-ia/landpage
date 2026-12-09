@@ -8,12 +8,28 @@
 <section class="hero">
 	<div class="hero__bg">
 		<div class="hero__overlay"></div>
-		<img
-			src="{base}/assets/images/cover.png"
-			fetchpriority="high"
-			alt=""
-			class="hero__image"
-		/>
+		<picture class="hero__picture">
+			<source
+				type="image/avif"
+				srcset="{base}/assets/images/cover-480.avif 480w, {base}/assets/images/cover-768.avif 768w, {base}/assets/images/cover-1152.avif 1152w, {base}/assets/images/cover-1536.avif 1536w"
+				sizes="100vw"
+			/>
+			<source
+				type="image/webp"
+				srcset="{base}/assets/images/cover-480.webp 480w, {base}/assets/images/cover-768.webp 768w, {base}/assets/images/cover-1152.webp 1152w, {base}/assets/images/cover-1536.webp 1536w"
+				sizes="100vw"
+			/>
+			<img
+				src="{base}/assets/images/cover-1536.webp"
+				alt=""
+				class="hero__image"
+				width="1536"
+				height="1024"
+				loading="eager"
+				fetchpriority="high"
+				decoding="async"
+			/>
+		</picture>
 	</div>
 	<div class="hero__content">
 		<div class="hero__badge">
@@ -68,7 +84,14 @@
 		z-index: 10;
 	}
 
+	.hero__picture {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
 	.hero__image {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

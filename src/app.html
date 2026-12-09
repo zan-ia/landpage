@@ -5,10 +5,23 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="text-scale" content="scale" />
+		<!-- LCP do hero: mesmo candidato AVIF do <picture> em Hero.svelte -->
+		<link
+			rel="preload"
+			as="image"
+			type="image/avif"
+			href="%sveltekit.assets%/assets/images/cover-1536.avif"
+			imagesrcset="%sveltekit.assets%/assets/images/cover-480.avif 480w, %sveltekit.assets%/assets/images/cover-768.avif 768w, %sveltekit.assets%/assets/images/cover-1152.avif 1152w, %sveltekit.assets%/assets/images/cover-1536.avif 1536w"
+			imagesizes="100vw"
+			fetchpriority="high"
+		/>
 		<title>ZAN.IA | Deep Tech Systems</title>
 		<link rel="icon" href="%sveltekit.assets%/assets/images/zania.logo.ico" type="image/x-icon" />
 		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
-		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=add_circle,ads_click,api,arrow_back,arrow_forward,arrow_forward_ios,bolt,call,campaign,chat,chat_bubble,check_circle,close,description,directions,forum,groups,hub,keyboard_double_arrow_down,language,location_on,manage_search,memory,menu,menu_book,mic,mic_external_on,more_vert,movie,movie_filter,palette,phone_iphone,photo_camera,public,rocket_launch,schedule,search,search_off,sentiment_satisfied,settings_input_component,share,smart_toy,smartphone,spatial_audio_off,star,support_agent,sync,trending_up,verified,verified_user,video_settings,visibility,web_asset&amp;display=block"
+			rel="stylesheet"
+		/>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

@@ -8,7 +8,7 @@
 	import ScrollAnimation from '$lib/components/ScrollAnimation.svelte';
 </script>
 
-<ScrollAnimation><Hero /></ScrollAnimation>
+<Hero />
 <ScrollAnimation><Authority /></ScrollAnimation>
 <ScrollAnimation><Solutions /></ScrollAnimation>
 <ScrollAnimation><Differential /></ScrollAnimation>
