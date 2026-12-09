@@ -24,9 +24,25 @@
 	let isHovering = $state(false);
 	let prefersReducedMotion = $state(false);
 	let isInViewport = $state(false);
-	let autoPlayActive = $state(true);
+	let isFocusWithin = $state(false);
+	let isDocumentVisible = $state(true);
+	let userPaused = $state(false);
+	let liveMessage = $state('');
+	let isMounted = $state(false);
 	let isDragging = $state(false);
 	let noSnap = $state(false);
+
+	// ── Derived: autoplay ativo ──
+	// Centraliza todas as condições que mantêm o autoplay ligado.
+	let autoPlayActive = $derived(
+		isInViewport &&
+			!isHovering &&
+			!isFocusWithin &&
+			isDocumentVisible &&
+			!prefersReducedMotion &&
+			!userPaused &&
+			!isDragging
+	);
 
 	// ── Non-reactive state ──
 	let startX = 0;
@@ -60,13 +76,6 @@
 		return (Math.round(scrollLeft / step) % blockLen) % total;
 	});
 
-	// ── Derived: live region text ──
-	let liveRegionText = $derived.by(() => {
-		const t = typed[realIndex];
-		if (!t) return '';
-		return `Depoimento ${realIndex + 1} de ${total}: ${t.name}, ${t.role}`;
-	});
-
 	// ── prefers-reduced-motion ──
 	function checkReducedMotion() {
 		prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,6 +100,16 @@
 		);
 		observer.observe(sectionEl);
 		return () => observer.disconnect();
+	});
+
+	// ── Visibilidade da aba ──
+	$effect(() => {
+		const updateVisibility = () => {
+			isDocumentVisible = document.visibilityState === 'visible';
+		};
+		updateVisibility();
+		document.addEventListener('visibilitychange', updateVisibility);
+		return () => document.removeEventListener('visibilitychange', updateVisibility);
 	});
 
 	// ── Single ResizeObserver no container do carrossel ──
@@ -146,12 +165,21 @@
 		});
 	});
 
+	// ── Anúncio apenas manual (aria-live) ──
+	function announceSlide(index: number) {
+		const t = typed[index];
+		if (!t) return;
+		liveMessage = `Depoimento ${index + 1} de ${total}: ${t.name}, ${t.role}`;
+	}
+
 	// ── Navegação ──
-	function goToReal(index: number, smooth = true) {
+	function goToReal(index: number, smooth = true, manual = false) {
 		if (!carouselEl || !blockLen) return;
 		// Não rouba foco de elementos interativos
 		const activeTag = document.activeElement?.tagName;
 		if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+		if (manual) announceSlide(index);
 
 		const target = (blockLen + index) * step;
 		isJumping = true;
@@ -278,6 +306,10 @@
 			targetIdx -= blockLen;
 		}
 
+		// Anuncia o slide de destino (o texto é o destino, não o frame intermediário)
+		const targetReal = (((targetIdx % blockLen) + blockLen) % blockLen) % total;
+		announceSlide(targetReal);
+
 		// Smooth scroll to target
 		isJumping = true;
 		noSnap = true;
@@ -292,9 +324,6 @@
 		carouselEl.addEventListener('scrollend', releaseJump, { once: true });
 		if (jumpFallbackTimer) clearTimeout(jumpFallbackTimer);
 		jumpFallbackTimer = setTimeout(releaseJump, 500);
-
-		// Resume auto-play after drag
-		if (!isHovering && autoPlayActive) startAutoPlay();
 	}
 
 	function onPointerUp(_e: PointerEvent) {
@@ -312,24 +341,19 @@
 	// ── Keyboard Navigation ──
 	function onKeyDown(e: KeyboardEvent) {
 		if (!carouselEl) return;
-		if (e.key === 'ArrowLeft') {
-			e.preventDefault();
-			stopAutoPlay();
-			autoPlayActive = false;
-			goToReal((realIndex - 1 + total) % total);
-		} else if (e.key === 'ArrowRight') {
-			e.preventDefault();
-			stopAutoPlay();
-			autoPlayActive = false;
-			goToReal((realIndex + 1) % total);
-		}
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		e.preventDefault();
+		userPaused = true;
+		stopAutoPlay();
+		const delta = e.key === 'ArrowLeft' ? -1 : 1;
+		goToReal((realIndex + delta + total) % total, true, true);
 	}
 
 	// ── Auto-play (setTimeout recursivo) ──
 	const AUTOPLAY_INTERVAL = 4000;
 
 	function startAutoPlay() {
-		if (prefersReducedMotion) return;
+		if (!autoPlayActive || prefersReducedMotion) return;
 		stopAutoPlay();
 		scheduleNext();
 	}
@@ -357,20 +381,44 @@
 
 	function onSectionLeave() {
 		isHovering = false;
-		if (isInViewport && !prefersReducedMotion) {
-			startAutoPlay();
+	}
+
+	// ── Pausa por foco e toque ──
+	function onSectionFocusIn(e: FocusEvent) {
+		const target = e.target as Element | null;
+		if (!target) return;
+		isFocusWithin = !target.closest('.testimonials__autoplay');
+	}
+
+	function onSectionFocusOut(e: FocusEvent) {
+		const next = e.relatedTarget as Node | null;
+		if (!next || !sectionEl?.contains(next)) {
+			isFocusWithin = false;
 		}
 	}
 
-	// ── Autoplay lifecycle ──
+	function onSectionTouchStart(e: TouchEvent) {
+		const target = e.target as Element | null;
+		if (target?.closest('.testimonials__autoplay')) return;
+		userPaused = true;
+		stopAutoPlay();
+	}
+
+	// ── Botão Pausar/Retomar ──
+	function toggleUserPaused() {
+		userPaused = !userPaused;
+		if (userPaused) stopAutoPlay();
+	}
+
+	// ── Lifecycle do autoplay ──
 	$effect(() => {
-		if (isInViewport && !isHovering && !prefersReducedMotion) {
-			autoPlayActive = true;
-			startAutoPlay();
-		} else {
-			autoPlayActive = false;
-			stopAutoPlay();
-		}
+		if (autoPlayActive) startAutoPlay();
+		else stopAutoPlay();
+	});
+
+	// ── Marca montagem (habilita o botão Pausar/Retomar) ──
+	$effect(() => {
+		isMounted = true;
 	});
 
 	// ── Cleanup ──
@@ -393,6 +441,9 @@
 		bind:this={sectionEl}
 		onmouseenter={onSectionEnter}
 		onmouseleave={onSectionLeave}
+		onfocusin={onSectionFocusIn}
+		onfocusout={onSectionFocusOut}
+		ontouchstart={onSectionTouchStart}
 	>
 		<div class="testimonials__inner">
 			<div class="testimonials__header">
@@ -410,6 +461,7 @@
 					class="testimonials__carousel"
 					class:testimonials__carousel--reduced={prefersReducedMotion}
 					class:testimonials__carousel--no-snap={noSnap}
+					id="testimonials-carousel"
 					role="group"
 					aria-label="Depoimentos"
 					tabindex="0"
@@ -459,19 +511,34 @@
 			</div>
 
 			<!-- Região aria-live para screen readers -->
-			<div class="testimonials__sr-only" aria-live="polite" aria-atomic="true">{liveRegionText}</div>
+			<div class="testimonials__sr-only" aria-live="polite" aria-atomic="true">{liveMessage}</div>
 
-			<!-- Dots de navegação -->
-			<div class="testimonials__dots">
-				{#each typed as _, i}
-					<button
-						class="testimonials__dot"
-						class:testimonials__dot--active={i === realIndex}
-						class:testimonials__dot--pulsing={i === realIndex && !isHovering && autoPlayActive}
-						onclick={() => goToReal(i)}
-						aria-label={`Depoimento ${i + 1}`}
-					></button>
-				{/each}
+			<!-- Controles: dots + pausar/retomar -->
+			<div class="testimonials__controls">
+				<div class="testimonials__dots">
+					{#each typed as _, i}
+						<button
+							class="testimonials__dot"
+							class:testimonials__dot--active={i === realIndex}
+							class:testimonials__dot--pulsing={i === realIndex && autoPlayActive}
+							onclick={() => goToReal(i, true, true)}
+							aria-label={`Depoimento ${i + 1}`}
+						></button>
+					{/each}
+				</div>
+
+				<button
+					type="button"
+					class="testimonials__autoplay"
+					class:testimonials__autoplay--ready={isMounted}
+					onclick={toggleUserPaused}
+					aria-controls="testimonials-carousel"
+					aria-label={userPaused
+						? 'Retomar reprodução automática dos depoimentos'
+						: 'Pausar reprodução automática dos depoimentos'}
+				>
+					{userPaused ? 'Retomar' : 'Pausar'}
+				</button>
 			</div>
 		</div>
 	</section>
@@ -573,13 +640,6 @@
 		transition: none;
 	}
 
-	/* ── Keyboard focus ring ── */
-	.testimonials__carousel:focus-visible {
-		outline: 2px solid var(--color-primary);
-		outline-offset: 4px;
-		border-radius: var(--radius-lg);
-	}
-
 	/* ── Card ── */
 	.testimonial__card {
 		display: flex;
@@ -677,12 +737,48 @@
 		margin-top: 2px;
 	}
 
-	/* ── Dots ── */
+	/* ── Controles (dots + pausar/retomar) ── */
+	.testimonials__controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-sm) var(--spacing-md);
+		margin-top: var(--spacing-md);
+	}
+
 	.testimonials__dots {
 		display: flex;
 		justify-content: center;
 		gap: 8px;
-		margin-top: 16px;
+		margin-top: 0;
+	}
+
+	.testimonials__autoplay {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		min-height: 32px;
+		padding: 6px 14px;
+		border: 1px solid var(--color-outline-variant);
+		border-radius: var(--radius-full);
+		background: transparent;
+		color: var(--color-on-surface-variant);
+		font-family: var(--font-code);
+		font-size: var(--font-size-label-sm);
+		letter-spacing: var(--letter-spacing-label-sm);
+		text-transform: uppercase;
+		transition: border-color 0.2s, color 0.2s, background 0.2s;
+	}
+
+	.testimonials__autoplay--ready {
+		display: inline-flex;
+	}
+
+	.testimonials__autoplay:hover {
+		border-color: var(--color-primary);
+		color: var(--color-primary);
+		background: rgba(186, 242, 255, 0.06);
 	}
 
 	.testimonials__dot {
@@ -743,6 +839,10 @@
 
 		.testimonials__dot--active.testimonials__dot--pulsing {
 			animation: none;
+		}
+
+		.testimonials__autoplay--ready {
+			display: none;
 		}
 	}
 </style>

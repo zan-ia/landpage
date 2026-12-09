@@ -344,7 +344,7 @@
 
 	/* ── Hero Stats Strip ── */
 	.stats-strip {
-		background: var(--color-surface-container-low);
+		background: var(--color-surface-container);
 		border-top: 1px solid rgba(186, 242, 255, 0.1);
 		border-bottom: 1px solid rgba(186, 242, 255, 0.1);
 		padding: 32px var(--spacing-margin-mobile);
@@ -889,7 +889,7 @@
 		padding: 24px;
 		border-radius: var(--radius-lg);
 		border: 1px solid rgba(186, 242, 255, 0.1);
-		background: var(--color-surface-container-low);
+		background: var(--color-surface-container);
 		transition: border-color 0.3s, transform 0.3s;
 	}
 

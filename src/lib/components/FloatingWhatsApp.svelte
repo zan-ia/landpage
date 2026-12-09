@@ -4,6 +4,7 @@
 	let isVisible = $state(false);
 	let prefersReducedMotion = $state(false);
 	let visibilitySentinel = $state<HTMLElement>();
+	let fabEl = $state<HTMLAnchorElement>();
 
 	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
@@ -27,12 +28,20 @@
 		observer.observe(visibilitySentinel);
 		return () => observer.disconnect();
 	});
+
+	// Se o FAB sumir enquanto está focado, devolve o foco ao fluxo normal
+	$effect(() => {
+		if (!isVisible && fabEl && document.activeElement === fabEl) {
+			fabEl.blur();
+		}
+	});
 </script>
 
 <div class="floating-whatsapp__sentinel" bind:this={visibilitySentinel} aria-hidden="true"></div>
 
 <!-- svelte-ignore a11y_invalid_attribute -->
 <a
+	bind:this={fabEl}
 	href={whatsappUrl}
 	target="_blank"
 	rel="noopener noreferrer"
@@ -40,6 +49,8 @@
 	class:floating-whatsapp--visible={isVisible}
 	class:floating-whatsapp--reduced={prefersReducedMotion}
 	aria-label="Falar com especialista no WhatsApp"
+	aria-hidden={!isVisible}
+	tabindex={isVisible ? 0 : -1}
 >
 	<span class="material-symbols-outlined">chat</span>
 </a>
