@@ -32,7 +32,11 @@ jobs:
 
       - name: Build
         env:
-          BASE_PATH: '/${{ github.event.repository.name }}'
+          # O domínio customizado (www.zan.ia.br) é servido na raiz.
+          # Base vazia gera assets em /assets e /_app.
+          # Para project pages SEM domínio customizado, usar
+          # '/${{ github.event.repository.name }}' e remover static/CNAME.
+          BASE_PATH: ''
         run: npm run build
 
       - name: Upload artifact
