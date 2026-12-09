@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Compara todos os ligatures usados em src/ com o subset de icon_names em src/app.html.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+// Compara todos os ligatures usados em src/ com o subset self-hosted (scripts/material-symbols-icons.txt).
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -46,20 +46,31 @@ for (const icon of ['bolt', 'chat', 'smart_toy', 'arrow_forward', 'keyboard_doub
 	used.add(icon);
 }
 
-// 4. Lista declarada no app.html (ou no HTML construído via APP_HTML=...)
-const html = readFileSync(process.env.APP_HTML || join(root, 'src/app.html'), 'utf8');
-const match = html.match(/icon_names=([^&"']+)/);
-if (!match) {
-	console.error('❌ icon_names não encontrado em src/app.html');
+// 4. Lista do subset self-hosted (uma por linha)
+const listPath = join(root, 'scripts', 'material-symbols-icons.txt');
+if (!existsSync(listPath)) {
+	console.error('❌ scripts/material-symbols-icons.txt não encontrado');
 	process.exit(1);
 }
-const declared = new Set(match[1].split(',').map((s) => s.trim()).filter(Boolean));
+const declared = new Set(
+	readFileSync(listPath, 'utf8')
+		.split(/\r?\n/)
+		.map((s) => s.trim())
+		.filter(Boolean)
+);
+
+// 5. Garante que o woff2 self-hosted existe (static/ é copiado para build/)
+const fontPath = join(root, 'static', 'assets', 'fonts', 'material-symbols-outlined-subset.woff2');
+if (!existsSync(fontPath) || statSync(fontPath).size === 0) {
+	console.error('❌ static/assets/fonts/material-symbols-outlined-subset.woff2 ausente ou vazio');
+	process.exit(1);
+}
 
 const missing = [...used].filter((icon) => !declared.has(icon)).sort();
 const unused = [...declared].filter((icon) => !used.has(icon)).sort();
 
 console.log(`Usados: ${used.size} | Declarados: ${declared.size}`);
-if (missing.length) console.log('❌ Faltando no icon_names:', missing.join(', '));
+if (missing.length) console.log('❌ Faltando no subset:', missing.join(', '));
 if (unused.length) console.log('ℹ️  Declarados sem uso (ok se intencional):', unused.join(', '));
 if (missing.length) process.exit(1);
 console.log('✅ Todos os ícones usados estão no subset.');
