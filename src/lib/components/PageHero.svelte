@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolveHref } from '$lib/utils/paths';
 
 	let {
 		badgeIcon = 'bolt',
@@ -30,9 +30,6 @@
 		scrollIndicator?: boolean;
 		bgGradient?: 'center' | 'left' | 'right';
 	} = $props();
-
-	/** Prefix internal paths (starting with '/') with SvelteKit base path. */
-	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <section class="page-hero">

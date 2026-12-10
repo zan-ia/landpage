@@ -7,6 +7,10 @@
 	import PageCTA from '$lib/components/PageCTA.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import PhoneMockup from '$lib/components/PhoneMockup.svelte';
+	import StatsStrip from '$lib/components/StatsStrip.svelte';
+	import MissingCard from '$lib/components/MissingCard.svelte';
+	import StackCard from '$lib/components/StackCard.svelte';
+	import PreviewFeatures from '$lib/components/PreviewFeatures.svelte';
 	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
 	const whatsappUrl = getWhatsAppUrl();
@@ -36,21 +40,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <!-- HERO STATS STRIP                            -->
 <!-- ═══════════════════════════════════════════ -->
-<section class="stats-strip" aria-label="Estatísticas-chave">
-	<div class="stats-strip__inner">
-		{#each sistemas.stats.items as stat}
-			<div class="stats-strip__item">
-				<div class="stats-strip__icon-wrapper">
-					<span class="material-symbols-outlined stats-strip__icon">{stat.icon}</span>
-				</div>
-				<div class="stats-strip__content">
-					<div class="stats-strip__value">{stat.value}</div>
-					<div class="stats-strip__label">{stat.label}</div>
-				</div>
-			</div>
-		{/each}
-	</div>
-</section>
+<StatsStrip items={sistemas.stats.items} />
 
 <!-- ═══════════════════════════════════════════ -->
 <!-- POR QUE ESTAR ONLINE É URGENTE              -->
@@ -89,17 +79,7 @@
 		</div>
 		<div class="preview">
 			<PhoneMockup />
-			<ul class="preview__features" role="list">
-				{#each sistemas.preview.items as item}
-					<li class="preview__feature">
-						<span class="material-symbols-outlined preview__feature-icon">{item.icon}</span>
-						<div class="preview__feature-body">
-							<h3 class="preview__feature-title">{item.title}</h3>
-							<p class="preview__feature-text">{item.description}</p>
-						</div>
-					</li>
-				{/each}
-			</ul>
+			<PreviewFeatures items={sistemas.preview.items} />
 		</div>
 	</div>
 </section>
@@ -117,17 +97,7 @@
 		</div>
 		<div class="missing-grid">
 			{#each sistemas.missing.items as item}
-				<article class="missing-card">
-					<div class="missing-card__icon-wrapper">
-						<span class="material-symbols-outlined missing-card__icon">{item.icon}</span>
-					</div>
-					<div class="missing-card__body">
-						<div class="missing-card__problem">
-							<span class="missing-card__label missing-card__label--problem">Sinal de Alerta</span>
-							<p>{item.problem}</p>
-						</div>
-					</div>
-				</article>
+				<MissingCard icon={item.icon} problem={item.problem} />
 			{/each}
 		</div>
 	</div>
@@ -146,13 +116,7 @@
 		</div>
 		<div class="page-section__grid page-section__grid--3col">
 			{#each sistemas.solutions.cards as card}
-				<div class="stack-card glass-panel-light">
-					<div class="stack-card__icon-wrapper">
-						<span class="material-symbols-outlined stack-card__icon">{card.icon}</span>
-					</div>
-					<h3 class="stack-card__title">{card.title}</h3>
-					<p class="stack-card__text">{card.description}</p>
-				</div>
+				<StackCard icon={card.icon} title={card.title} description={card.description} />
 			{/each}
 		</div>
 	</div>
@@ -239,67 +203,6 @@
 		gap: 24px;
 	}
 
-	/* ── Hero Stats Strip ── */
-	.stats-strip {
-		background: var(--color-surface-container);
-		border-top: 1px solid var(--color-primary-a10);
-		border-bottom: 1px solid var(--color-primary-a10);
-		padding: 32px var(--spacing-margin-mobile);
-	}
-
-	.stats-strip__inner {
-		max-width: var(--spacing-container-max);
-		margin: 0 auto;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 24px;
-		text-align: center;
-	}
-
-	.stats-strip__item {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 12px;
-	}
-
-	.stats-strip__icon-wrapper {
-		width: 48px;
-		height: 48px;
-		border-radius: var(--radius-md);
-		background: var(--color-primary-container-a10);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.stats-strip__icon {
-		font-size: 28px;
-		color: var(--color-primary-container);
-		font-variation-settings: 'FILL' 1;
-	}
-
-	.stats-strip__content {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-
-	.stats-strip__value {
-		font-family: var(--font-display);
-		font-size: var(--font-size-headline-md);
-		font-weight: var(--font-weight-display-lg);
-		color: var(--color-primary-container);
-		line-height: 1;
-	}
-
-	.stats-strip__label {
-		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface-variant);
-		line-height: var(--line-height-body-md);
-	}
-
 	/* ── Preview (phone mockup + featues) ── */
 	.preview {
 		display: grid;
@@ -308,180 +211,11 @@
 		align-items: center;
 	}
 
-	.preview__features {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 16px;
-	}
-
-	.preview__feature {
-		display: flex;
-		gap: 16px;
-		padding: 16px;
-		background: rgba(186, 242, 255, 0.04);
-		border: 1px solid var(--color-primary-a10);
-		border-radius: var(--radius-md);
-		transition:
-			border-color 0.3s,
-			background 0.3s;
-	}
-
-	.preview__feature:hover {
-		border-color: var(--color-primary-a30);
-		background: var(--color-primary-a08);
-	}
-
-	.preview__feature-icon {
-		width: 40px;
-		height: 40px;
-		flex-shrink: 0;
-		font-size: 32px;
-		color: var(--color-primary-container);
-		font-variation-settings: 'FILL' 1;
-	}
-
-	.preview__feature-body {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-
-	.preview__feature-title {
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-lg);
-		font-weight: var(--font-weight-semibold);
-		color: var(--color-on-surface);
-		line-height: 1.3;
-	}
-
-	.preview__feature-text {
-		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface-variant);
-		line-height: var(--line-height-body-md);
-	}
-
 	/* ── Missing (problems + solutions) ── */
 	.missing-grid {
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: 20px;
-	}
-
-	.missing-card {
-		display: flex;
-		gap: 20px;
-		padding: 24px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-primary-a10);
-		background: var(--color-surface-container);
-		transition:
-			border-color 0.3s,
-			transform 0.3s;
-	}
-
-	.missing-card:hover {
-		border-color: var(--color-primary-a30);
-		transform: translateY(-2px);
-	}
-
-	.missing-card__icon-wrapper {
-		width: 56px;
-		height: 56px;
-		border-radius: var(--radius-md);
-		background: rgba(255, 189, 46, 0.12);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-	}
-
-	.missing-card__icon {
-		font-size: 28px;
-		color: var(--color-terminal-yellow);
-		font-variation-settings: 'FILL' 1;
-	}
-
-	.missing-card__body {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		flex: 1;
-	}
-
-	.missing-card__label {
-		display: inline-block;
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-		text-transform: uppercase;
-		letter-spacing: var(--letter-spacing-wide);
-		padding: 2px 8px;
-		border-radius: var(--radius-sm);
-		margin-bottom: 4px;
-	}
-
-	.missing-card__label--problem {
-		background: rgba(255, 189, 46, 0.15);
-		color: var(--color-terminal-yellow);
-	}
-
-	.missing-card__problem p {
-		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		line-height: var(--line-height-body-md);
-	}
-
-	/* ── Stack Card ── */
-	.stack-card {
-		padding: 32px;
-		border-radius: var(--radius-lg);
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		text-align: center;
-		transition:
-			transform 0.3s,
-			border-color 0.3s;
-		border: 1px solid var(--color-primary-a08);
-	}
-
-	.stack-card:hover {
-		transform: translateY(-4px);
-		border-color: var(--color-primary-a30);
-	}
-
-	.stack-card__icon-wrapper {
-		width: 64px;
-		height: 64px;
-		border-radius: var(--radius-md);
-		background: var(--color-primary-container-a10);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin: 0 auto;
-		color: var(--color-primary-container);
-	}
-
-	.stack-card__icon {
-		font-size: 36px;
-	}
-
-	.stack-card__title {
-		font-family: var(--font-display);
-		font-size: var(--font-size-headline-md);
-		font-weight: var(--font-weight-headline-md);
-		color: var(--color-on-surface);
-	}
-
-	.stack-card__text {
-		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface-variant);
-		line-height: var(--line-height-body-md);
 	}
 
 	/* ── Responsive: tablet breakpoint (768px) ── */
@@ -506,26 +240,7 @@
 			grid-template-columns: repeat(2, 1fr);
 		}
 
-		.stats-strip {
-			padding: 48px var(--spacing-margin-desktop);
-		}
-
-		.stats-strip__inner {
-			grid-template-columns: repeat(3, 1fr);
-			text-align: left;
-		}
-
-		.stats-strip__item {
-			flex-direction: row;
-			align-items: center;
-			gap: 16px;
-		}
-
 		.missing-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.preview__features {
 			grid-template-columns: repeat(2, 1fr);
 		}
 	}
@@ -547,10 +262,6 @@
 		.preview {
 			grid-template-columns: 5fr 6fr;
 			gap: var(--spacing-2xl);
-		}
-
-		.preview__features {
-			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>

@@ -2,16 +2,8 @@
 	import { tick } from 'svelte';
 	import testimonials from '$lib/data/testimonials.json';
 	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
-
-	// ── Types ──
-	interface Testimonial {
-		stars: number;
-		text: string;
-		initials: string;
-		name: string;
-		role: string;
-		company?: string;
-	}
+	import TestimonialCard from '$lib/components/TestimonialCard.svelte';
+	import type { Testimonial } from '$lib/components/TestimonialCard.svelte';
 
 	const typed = testimonials as Testimonial[];
 	const total = typed.length;
@@ -512,33 +504,14 @@
 				>
 					{#each tripleBlock as t, idx}
 						{@const idxInBlock = idx % blockLen}
-						{@const isBlock1 = idx < blockLen}
-						{@const isBlock3 = idx >= 2 * blockLen}
-						{@const isMiddle = !isBlock1 && !isBlock3}
-						<div
-							class="testimonial__card glass-panel"
-							aria-hidden={isBlock1 || isBlock3}
-							role={isMiddle ? 'group' : null}
-							aria-roledescription={isMiddle ? 'slide' : null}
-							aria-label={isMiddle ? `Depoimento ${(idxInBlock % total) + 1} de ${total}` : null}
-						>
-							<div class="testimonial__stars">
-								{#each Array(t.stars) as _}
-									<span class="material-symbols-outlined testimonial__star">star</span>
-								{/each}
-							</div>
-							<p class="testimonial__text">{t.text}</p>
-							<div class="testimonial__author">
-								<div class="testimonial__avatar">{t.initials}</div>
-								<div>
-									<div class="testimonial__name">{t.name}</div>
-									<div class="testimonial__role">{t.role}</div>
-									{#if t.company}
-										<div class="testimonial__company">{t.company}</div>
-									{/if}
-								</div>
-							</div>
-						</div>
+						{@const isClone = idx < blockLen || idx >= 2 * blockLen}
+						<TestimonialCard
+							testimonial={t}
+							index={idxInBlock % total}
+							{total}
+							{isClone}
+							reduced={prefersReducedMotion}
+						/>
 					{/each}
 				</div>
 
@@ -671,110 +644,6 @@
 		scroll-behavior: auto;
 	}
 
-	.testimonials__carousel--reduced .testimonial__card {
-		scroll-snap-align: none;
-		transition: none;
-	}
-
-	/* ── Card ── */
-	.testimonial__card {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
-		padding: 32px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-primary-a10);
-		background: rgba(255, 255, 255, 0.03);
-		/* 18 cards no carrossel: cada backdrop-filter cria uma camada de composição
-		   durante o scroll. O fundo atrás do carrossel é uniforme (dark surface),
-		   então o blur não agrega — o vidro é definido por borda + transparência. */
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
-		flex-shrink: 0;
-		width: min(350px, 80vw);
-		user-select: none;
-		scroll-snap-align: start;
-		scroll-snap-stop: always; /* evita pular múltiplos cards em scroll rápido */
-		scroll-margin: 0 var(--spacing-margin-mobile); /* garante snap visível dentro do padding */
-		transition:
-			box-shadow 0.5s ease,
-			transform 0.5s ease;
-		contain: layout style paint; /* isola repaint do card */
-	}
-
-	.testimonial__card:hover {
-		box-shadow: var(--shadow-glow-primary);
-	}
-
-	@media (min-width: 768px) {
-		.testimonial__card {
-			width: 450px;
-		}
-	}
-
-	/* ── Stars ── */
-	.testimonial__stars {
-		display: flex;
-		gap: 4px;
-		color: var(--color-primary);
-	}
-
-	.testimonial__star {
-		font-size: 20px;
-		font-variation-settings: 'FILL' 1;
-	}
-
-	/* ── Text ── */
-	.testimonial__text {
-		font-family: var(--font-body);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-		opacity: 0.8;
-		font-style: italic;
-		line-height: var(--line-height-body-lg);
-		white-space: normal;
-	}
-
-	/* ── Author ── */
-	.testimonial__author {
-		margin-top: auto;
-		display: flex;
-		align-items: center;
-		gap: 16px;
-	}
-
-	.testimonial__avatar {
-		width: 48px;
-		height: 48px;
-		border-radius: var(--radius-full);
-		background: var(--color-primary-a20);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--color-primary);
-		font-weight: 700;
-	}
-
-	.testimonial__name {
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-md);
-		color: var(--color-on-surface);
-	}
-
-	.testimonial__role {
-		font-family: var(--font-code);
-		font-size: var(--font-size-label-sm);
-		opacity: 0.6;
-	}
-
-	.testimonial__company {
-		font-family: var(--font-body);
-		font-size: var(--font-size-label-sm);
-		color: var(--color-primary);
-		opacity: 0.8;
-		margin-top: 2px;
-	}
-
 	/* ── Controles (dots + pausar/retomar) ── */
 	.testimonials__controls {
 		display: flex;
@@ -887,10 +756,6 @@
 	@media (prefers-reduced-motion: reduce) {
 		.testimonials__carousel {
 			scroll-behavior: auto;
-		}
-
-		.testimonial__card {
-			transition: none;
 		}
 
 		.testimonials__dot--active.testimonials__dot--pulsing::before {
