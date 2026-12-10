@@ -102,5 +102,5 @@ All Svelte components use **Runes mode** (Svelte 5). Do not use Svelte 4 pattern
 Each component has its own `<style>` with Svelte's automatic scoping. Use:
 - Design tokens: `var(--color-*)`, `var(--font-*)`, `var(--spacing-*)`
 - BEM-like naming: `component__element--modifier`
-- Media queries for responsiveness (768px breakpoint)
+- Media queries for responsiveness (768px tablet, 1024px dense grids)
 

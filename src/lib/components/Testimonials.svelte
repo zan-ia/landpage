@@ -678,7 +678,7 @@
 		gap: 24px;
 		padding: 32px;
 		border-radius: var(--radius-lg);
-		border: 1px solid rgba(186, 242, 255, 0.1);
+		border: 1px solid var(--color-primary-a10);
 		background: rgba(255, 255, 255, 0.03);
 		/* 18 cards no carrossel: cada backdrop-filter cria uma camada de composição
 		   durante o scroll. O fundo atrás do carrossel é uniforme (dark surface),
@@ -740,7 +740,7 @@
 		width: 48px;
 		height: 48px;
 		border-radius: var(--radius-full);
-		background: rgba(186, 242, 255, 0.2);
+		background: var(--color-primary-a20);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -809,7 +809,7 @@
 	.testimonials__autoplay:hover {
 		border-color: var(--color-primary);
 		color: var(--color-primary);
-		background: rgba(186, 242, 255, 0.06);
+		background: var(--color-primary-a06);
 	}
 
 	.testimonials__dot {
@@ -832,7 +832,7 @@
 		width: 8px;
 		height: 8px;
 		border-radius: var(--radius-full);
-		background: rgba(186, 242, 255, 0.2); /* opcional: var(--color-primary-a20) */
+		background: var(--color-primary-a20);
 		transition: background 0.3s, box-shadow 0.3s;
 	}
 

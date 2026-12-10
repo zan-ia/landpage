@@ -132,7 +132,7 @@ npm run preview  # Build preview locally
 - **Animations:** `@keyframes` defined in `app.css`; use `.animate-*` classes when needed
 - **Icons:** `<span class="material-symbols-outlined">icon_name</span>`
 - **Images:** Reference as `/assets/images/name.ext` (mapped from `static/assets/images/`)
-- **Responsiveness:** Mobile breakpoint at 768px via media queries in components
+- **Responsiveness:** Mobile-first; breakpoints em 768px (tablet) e 1024px (grades densas 3–4 colunas)
 - **Glass panels:** Global class `.glass-panel` with backdrop-filter and subtle border
 - **Skills:** Before editing, load the conventions mapped in `.opencode/instructions/skills-usage.md` (Svelte, CSS, HTML, TypeScript, style architecture, project organization, deploy)
 

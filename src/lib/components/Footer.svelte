@@ -31,7 +31,7 @@
 	.footer {
 		width: 100%;
 		padding: 48px var(--spacing-margin-mobile);
-		border-top: 1px solid rgba(59, 73, 76, 0.1);
+		border-top: 1px solid var(--color-outline-variant-a10);
 	}
 
 	@media (min-width: 768px) {
@@ -91,7 +91,7 @@
 		font-family: var(--font-display);
 		font-size: var(--font-size-headline-md);
 		color: var(--color-on-surface);
-		letter-spacing: -0.05em;
+		letter-spacing: var(--letter-spacing-tighter);
 	}
 
 	.footer__copyright {

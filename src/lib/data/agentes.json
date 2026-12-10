@@ -35,7 +35,7 @@
 				"icon": "settings_input_component",
 				"title": "Gestão Operacional",
 				"description": "Automação de fluxos de trabalho complexos e integração de silos de dados para decisões rápidas.",
-				"features": ["ETL Automático", "Orchestration Engine"]
+				"features": ["ETL Automático", "Motor de Orquestração"]
 			}
 		]
 	},

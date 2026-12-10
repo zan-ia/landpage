@@ -229,7 +229,7 @@
 		background: rgba(12, 19, 36, 0.8);
 		backdrop-filter: blur(24px);
 		-webkit-backdrop-filter: blur(24px);
-		border-bottom: 1px solid rgba(59, 73, 76, 0.15);
+		border-bottom: 1px solid var(--color-outline-variant-a15);
 		transition: background 0.3s, box-shadow 0.3s;
 	}
 
@@ -281,7 +281,7 @@
 		font-family: var(--font-display);
 		font-size: var(--font-size-headline-md);
 		font-weight: 700;
-		letter-spacing: -0.05em;
+		letter-spacing: var(--letter-spacing-tighter);
 		color: var(--color-primary);
 	}
 
@@ -299,7 +299,7 @@
 	}
 
 	.header__menu-toggle:hover {
-		background: rgba(0, 224, 255, 0.08);
+		background: var(--color-primary-container-a08);
 	}
 
 	.header__menu-icon {
@@ -336,7 +336,7 @@
 
 	.header__link:hover {
 		opacity: 1;
-		background: rgba(0, 224, 255, 0.08);
+		background: var(--color-primary-container-a08);
 	}
 
 	.header__link--active {
@@ -361,7 +361,7 @@
 			background: rgba(12, 19, 36, 0.98);
 			backdrop-filter: blur(24px);
 			-webkit-backdrop-filter: blur(24px);
-			border-left: 1px solid rgba(59, 73, 76, 0.15);
+			border-left: 1px solid var(--color-outline-variant-a15);
 			transform: translateX(100%);
 			visibility: hidden;
 			transition:
@@ -388,7 +388,7 @@
 		}
 
 		.header__link:hover {
-			background: rgba(0, 224, 255, 0.1);
+			background: var(--color-primary-container-a10);
 		}
 	}
 

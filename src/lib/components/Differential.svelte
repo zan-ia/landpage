@@ -61,7 +61,7 @@
 		font-size: var(--font-size-label-sm);
 		color: var(--color-primary);
 		text-transform: uppercase;
-		letter-spacing: 0.3em;
+		letter-spacing: var(--letter-spacing-widest);
 	}
 
 	.differential__card {
@@ -72,7 +72,7 @@
 		text-align: center;
 		padding: 48px;
 		border-radius: var(--radius-xl);
-		border: 1px solid rgba(186, 242, 255, 0.2);
+		border: 1px solid var(--color-primary-a20);
 		display: flex;
 		flex-direction: column;
 		align-items: center;

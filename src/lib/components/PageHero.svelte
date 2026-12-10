@@ -31,20 +31,17 @@
 		bgGradient?: 'center' | 'left' | 'right';
 	} = $props();
 
-	const gradientMap: Record<string, string> = {
-		center: 'radial-gradient(ellipse at 50% 20%, rgba(0, 224, 255, 0.1) 0%, transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(0, 224, 255, 0.04) 0%, transparent 45%)',
-		left: 'radial-gradient(ellipse at 30% 40%, rgba(0, 224, 255, 0.08) 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, rgba(186, 242, 255, 0.04) 0%, transparent 50%)',
-		right: 'radial-gradient(ellipse at 20% 50%, rgba(0, 224, 255, 0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(0, 224, 255, 0.04) 0%, transparent 50%)'
-	};
-
-	const bg = $derived(gradientMap[bgGradient] ?? gradientMap.center);
-
 	/** Prefix internal paths (starting with '/') with SvelteKit base path. */
 	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
 </script>
 
 <section class="page-hero">
-	<div class="page-hero__bg" style="background: {bg}"></div>
+	<div
+		class="page-hero__bg"
+		class:page-hero__bg--center={bgGradient !== 'left' && bgGradient !== 'right'}
+		class:page-hero__bg--left={bgGradient === 'left'}
+		class:page-hero__bg--right={bgGradient === 'right'}
+	></div>
 	<div class="page-hero__content">
 		{#if badgeText}
 			<div class="page-hero__badge">
@@ -102,6 +99,24 @@
 		z-index: 0;
 	}
 
+	.page-hero__bg--center {
+		background:
+			radial-gradient(ellipse at 50% 20%, rgba(0, 224, 255, 0.1) 0%, transparent 55%),
+			radial-gradient(ellipse at 80% 80%, rgba(0, 224, 255, 0.04) 0%, transparent 45%);
+	}
+
+	.page-hero__bg--left {
+		background:
+			radial-gradient(ellipse at 30% 40%, rgba(0, 224, 255, 0.08) 0%, transparent 55%),
+			radial-gradient(ellipse at 70% 70%, rgba(186, 242, 255, 0.04) 0%, transparent 50%);
+	}
+
+	.page-hero__bg--right {
+		background:
+			radial-gradient(ellipse at 20% 50%, rgba(0, 224, 255, 0.08) 0%, transparent 60%),
+			radial-gradient(ellipse at 80% 30%, rgba(0, 224, 255, 0.04) 0%, transparent 50%);
+	}
+
 	.page-hero__content {
 		position: relative;
 		z-index: 10;
@@ -119,7 +134,7 @@
 		padding: 4px 16px;
 		border-radius: var(--radius-full);
 		border: 1px solid rgba(0, 224, 255, 0.3);
-		background: rgba(0, 224, 255, 0.1);
+		background: var(--color-primary-container-a10);
 		color: var(--color-primary-fixed-dim);
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);

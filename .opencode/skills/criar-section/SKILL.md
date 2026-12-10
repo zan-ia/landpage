@@ -131,7 +131,7 @@ Creates a new Svelte component in `src/lib/components/` maintaining visual consi
 - [ ] Typography with `var(--font-display)` / `var(--font-body)`
 - [ ] Scoped `<style>` in the component itself
 - [ ] Design tokens (`var(--color-*)`, never hex)
-- [ ] Responsive (mobile-first, 768px breakpoint)
+- [ ] Responsive (mobile-first, 768px tablet e 1024px grades densas)
 - [ ] Material Symbols icons
 - [ ] 96px vertical padding
 - [ ] Max-width with `var(--spacing-container-max)`

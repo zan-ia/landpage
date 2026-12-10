@@ -140,7 +140,7 @@ Generates a new Svelte component or route following the landing page design syst
 4. **Use scoped CSS**: `<style>` in the component itself
 5. **Design tokens**: Always `var(--color-*)`, `var(--font-*)`, `var(--spacing-*)`
 6. **Glass panels**: Use the global `.glass-panel` class
-7. **Responsiveness**: Mobile-first, 768px breakpoint
+7. **Responsiveness**: Mobile-first, 768px tablet e 1024px grades densas
 8. **Icons**: Material Symbols Outlined
 
 ## Reference Files

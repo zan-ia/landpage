@@ -105,6 +105,19 @@
 	--color-outline: #859397;
 	--color-outline-variant: #3b494c;
 
+	/* Alpha de apoio — valores repetidos convertidos em tokens (#56) */
+	--color-primary-a05: rgba(186, 242, 255, 0.05);
+	--color-primary-a06: rgba(186, 242, 255, 0.06);
+	--color-primary-a08: rgba(186, 242, 255, 0.08);
+	--color-primary-a10: rgba(186, 242, 255, 0.1);
+	--color-primary-a20: rgba(186, 242, 255, 0.2);
+	--color-primary-a30: rgba(186, 242, 255, 0.3);
+	--color-primary-a40: rgba(186, 242, 255, 0.4);
+	--color-primary-container-a08: rgba(0, 224, 255, 0.08);
+	--color-primary-container-a10: rgba(0, 224, 255, 0.1);
+	--color-outline-variant-a10: rgba(59, 73, 76, 0.1);
+	--color-outline-variant-a15: rgba(59, 73, 76, 0.15);
+
 	/* Cores Funcionais */
 	--color-inverse-surface: #dce1fb;
 	--color-inverse-on-surface: #2a3043;
@@ -145,8 +158,9 @@
 	/* Letter Spacing */
 	--letter-spacing-display-lg: -0.02em;
 	--letter-spacing-label-sm: 0.05em;
-	--letter-spacing-wide: 0.2em;
-	--letter-spacing-widest: 0.1em;
+	--letter-spacing-wide: 0.1em;
+	--letter-spacing-wider: 0.2em;
+	--letter-spacing-widest: 0.3em;
 	--letter-spacing-tight: -0.02em;
 	--letter-spacing-tighter: -0.05em;
 

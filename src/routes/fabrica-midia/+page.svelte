@@ -196,7 +196,7 @@
 		flex-direction: column;
 		gap: 14px;
 		padding-top: 8px;
-		border-top: 1px solid rgba(0, 224, 255, 0.08);
+		border-top: 1px solid var(--color-primary-container-a08);
 	}
 
 	.fusion-card__item {
