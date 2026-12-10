@@ -7,7 +7,6 @@
 	let { children } = $props();
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <a href="#main-content" class="skip-link">Pular para conteúdo</a>
 <Header />
 <main id="main-content" class="layout__main">

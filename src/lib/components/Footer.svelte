@@ -23,7 +23,7 @@
 		</nav>
 	</div>
 	<p class="footer__version">
-		version {site.site.version}
+		versão {site.site.version}
 	</p>
 </footer>
 

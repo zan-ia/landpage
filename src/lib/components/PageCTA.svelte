@@ -91,8 +91,7 @@
 	.page-cta__response-time {
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
-		color: var(--color-on-surface);
-		opacity: 0.4;
+		color: var(--color-on-surface-variant);
 	}
 
 	@media (min-width: 768px) {

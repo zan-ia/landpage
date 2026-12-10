@@ -1,7 +1,7 @@
 <script lang="ts">
 	import site from '$lib/data/site.json';
 	import { base } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
 	let scrolled = $state(false);
@@ -10,7 +10,7 @@
 
 	/** Check if a nav item matches the current route */
 	function isActive(itemRef: string): boolean {
-		const current = $page.url.pathname;
+		const current = page.url.pathname;
 		// Home page: matches '/' or '/index.html'
 		if (itemRef === '/') return current === base + '/' || current === base || current === '/';
 		// Anchor links (/#contato): active only on home page
@@ -92,7 +92,7 @@
 	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
 </script>
 
-<svelte:window on:keydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} />
 
 <div class="header__scroll-sentinel" bind:this={scrollSentinel} aria-hidden="true"></div>
 
@@ -102,7 +102,7 @@
 			<span class="material-symbols-outlined header__icon">memory</span>
 			<span class="header__title">ZAN.IA</span>
 		</a>
-		<nav class="header__nav" class:header__nav--open={menuOpen} aria-label="Main navigation">
+		<nav class="header__nav" class:header__nav--open={menuOpen} aria-label="Navegação principal">
 			{#each site.header.navItems as item}
 				{@const href = item.label === 'CONTATO' ? contactHref() : resolveHref(item.ref)}
 				{@const isExternal = href.startsWith('https://')}

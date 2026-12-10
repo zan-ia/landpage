@@ -8,7 +8,6 @@
 	<div class="cta__card glass-panel">
 		<h2 class="cta__title">Pronto para liderar a revolução no seu setor?</h2>
 		<p class="cta__text">Nossa equipe de especialistas está pronta para diagnosticar sua infraestrutura atual.</p>
-		<!-- svelte-ignore a11y_invalid_attribute -->
 		<a class="cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
 			<span class="material-symbols-outlined">chat</span>
 			{site.whatsapp.label}
