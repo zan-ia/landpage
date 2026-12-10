@@ -28,6 +28,15 @@
 			return;
 		}
 
+		// Deep link para um alvo dentro deste bloco (ex.: /#solucoes): não armar.
+		// O translateY(20px) do fade-in-up entra no rect usado pelo scrollIntoView()
+		// do SvelteKit; após o reveal o alvo sobe ~20px e a âncora pousa acima do
+		// scroll-margin de 88px. Sem armar, o rect fica estável e a âncora pousa em 88px.
+		if (el.querySelector(':target')) {
+			isVisible = true;
+			return;
+		}
+
 		// Só arma o que está inteiramente fora da viewport. Armar um bloco
 		// já visível faria o conteúdo piscar (visível -> opacity 0 -> fade).
 		const rect = el.getBoundingClientRect();

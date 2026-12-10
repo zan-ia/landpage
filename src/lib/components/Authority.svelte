@@ -12,7 +12,10 @@
 					class="authority__image"
 					alt="Close-up macro de circuitos integrados de alta tecnologia com trilhas neurais azuis brilhantes dentro de uma câmara de vidro"
 					src="{base}/assets/images/authority-circuit.webp"
+					width="512"
+					height="512"
 					loading="lazy"
+					decoding="async"
 				/>
 			</div>
 		</div>
