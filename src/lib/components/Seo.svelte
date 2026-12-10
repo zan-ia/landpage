@@ -12,7 +12,7 @@
 		imageHeight = 1024,
 		type = 'website',
 		noindex = false,
-		jsonLd
+		jsonLd,
 	}: {
 		title: string;
 		description: string;
@@ -28,9 +28,7 @@
 
 	const canonicalUrl = $derived(new URL(path, site.site.url).href);
 	const imageUrl = $derived(new URL(image, site.site.url).href);
-	const jsonLdText = $derived(
-		jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
-	);
+	const jsonLdText = $derived(jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '');
 </script>
 
 <svelte:head>
@@ -60,6 +58,7 @@
 
 	{#if jsonLdText && !noindex}
 		<!-- Svelte 5 trata filhos de <script> como texto cru; injetar a tag inteira é a única forma de o JSON-LD ser emitido. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD serializado de dados controlados; sem entrada de usuário. -->
 		{@html `<script type="application/ld+json">${jsonLdText}</script>`}
 	{/if}
 </svelte:head>

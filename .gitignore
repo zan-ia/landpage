@@ -27,3 +27,8 @@ vite.config.ts.timestamp-*
 
 # Playwright MCP (logs de sessão)
 .playwright-mcp/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/

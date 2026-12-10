@@ -29,6 +29,7 @@
 	let isDocumentVisible = $state(true);
 	let userPaused = $state(false);
 	let liveMessage = $state('');
+	// eslint-disable-next-line svelte/prefer-writable-derived -- flag de montagem para habilitar o controle visual; derivar não expressa o ciclo de vida.
 	let isMounted = $state(false);
 	let isDragging = $state(false);
 	let noSnap = $state(false);
@@ -42,7 +43,7 @@
 			isDocumentVisible &&
 			!prefersReducedMotion &&
 			!userPaused &&
-			!isDragging
+			!isDragging,
 	);
 
 	// ── Non-reactive state ──
@@ -99,7 +100,7 @@
 			([entry]) => {
 				isInViewport = entry.isIntersecting;
 			},
-			{ threshold: 0.2 }
+			{ threshold: 0.2 },
 		);
 
 		// Fallback (#62): sem IO, assume visível. O autoplay continua sujeito a
@@ -214,7 +215,10 @@
 
 		const target = (blockLen + index) * step;
 		isJumping = true;
-		carouselEl.scrollTo({ left: target, behavior: smooth && !prefersReducedMotion ? 'smooth' : 'instant' });
+		carouselEl.scrollTo({
+			left: target,
+			behavior: smooth && !prefersReducedMotion ? 'smooth' : 'instant',
+		});
 		scrollLeft = target;
 
 		const releaseJump = () => {
@@ -330,7 +334,6 @@
 		}
 
 		// Normalize to middle block
-		const blockWidth = blockLen * step;
 		if (targetIdx < blockLen) {
 			targetIdx += blockLen;
 		} else if (targetIdx >= 2 * blockLen) {
@@ -479,7 +482,9 @@
 		<div class="testimonials__inner">
 			<div class="testimonials__header">
 				<h2 class="testimonials__title">O que nossos parceiros dizem</h2>
-				<p class="testimonials__subtitle">Histórias de transformação digital impulsionadas por IA.</p>
+				<p class="testimonials__subtitle">
+					Histórias de transformação digital impulsionadas por IA.
+				</p>
 			</div>
 
 			<div class="testimonials__carousel-wrapper">
@@ -691,7 +696,9 @@
 		scroll-snap-align: start;
 		scroll-snap-stop: always; /* evita pular múltiplos cards em scroll rápido */
 		scroll-margin: 0 var(--spacing-margin-mobile); /* garante snap visível dentro do padding */
-		transition: box-shadow 0.5s ease, transform 0.5s ease;
+		transition:
+			box-shadow 0.5s ease,
+			transform 0.5s ease;
 		contain: layout style paint; /* isola repaint do card */
 	}
 
@@ -799,7 +806,10 @@
 		font-size: var(--font-size-label-sm);
 		letter-spacing: var(--letter-spacing-label-sm);
 		text-transform: uppercase;
-		transition: border-color 0.2s, color 0.2s, background 0.2s;
+		transition:
+			border-color 0.2s,
+			color 0.2s,
+			background 0.2s;
 	}
 
 	.testimonials__autoplay--ready {
@@ -833,7 +843,9 @@
 		height: 8px;
 		border-radius: var(--radius-full);
 		background: var(--color-primary-a20);
-		transition: background 0.3s, box-shadow 0.3s;
+		transition:
+			background 0.3s,
+			box-shadow 0.3s;
 	}
 
 	.testimonials__dot--active::before {
@@ -860,7 +872,8 @@
 	}
 
 	@keyframes dot-pulse {
-		0%, 100% {
+		0%,
+		100% {
 			opacity: 0.6;
 			transform: scale(1);
 		}

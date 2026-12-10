@@ -1,0 +1,25 @@
+# Gerados
+build/
+.svelte-kit/
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+
+# Lockfile e binários
+package-lock.json
+static/
+
+# Documentação histórica e harness (evita diff massivo fora do escopo)
+docs/
+.github/plans/
+.github/agents/
+.github/instructions/
+.github/prompts/
+.github/skills/
+.github/hooks/
+.github/ISSUES.md
+.github/copilot-instructions.md
+.opencode/
+AGENTS.md
+opencode.json
