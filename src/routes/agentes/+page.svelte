@@ -5,8 +5,9 @@
 	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import PageCTA from '$lib/components/PageCTA.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+	const whatsappUrl = getWhatsAppUrl();
 </script>
 
 <Seo

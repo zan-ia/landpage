@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import site from '$lib/data/site.json';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+	const whatsappUrl = getWhatsAppUrl();
 
 	/** Prefix internal paths with SvelteKit base path. */
 	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;

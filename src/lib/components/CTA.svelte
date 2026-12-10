@@ -1,7 +1,8 @@
 <script lang="ts">
 	import site from '$lib/data/site.json';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+	const whatsappUrl = getWhatsAppUrl();
 </script>
 
 <section class="cta" id="contato">

@@ -26,89 +26,50 @@
 	].filter(Boolean).join(' '));
 </script>
 
-{#if href}
-	<a {href} class={cardClasses}>
-		{#if featured}<div class="feature-card__glow"></div>{/if}
-		<div class="feature-card__icon-wrapper">
-			<span class="material-symbols-outlined feature-card__icon">{icon}</span>
-		</div>
-		<div class="feature-card__body">
-			<h3 class="feature-card__title">{title}</h3>
-			{#if description}<p class="feature-card__text">{description}</p>{/if}
-		</div>
-		{#if tags.length > 0}
-			<div class="feature-card__tags">
-				{#each tags as tag}
-					<span class="feature-card__tag">{tag}</span>
-				{/each}
-			</div>
-		{/if}
-		{#if features.length > 0}
-			<ul class="feature-card__features">
-				{#each features as feature}
-					<li class="feature-card__feature">
-						<span class="material-symbols-outlined feature-card__check">check_circle</span>
-						{feature}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-		{#if metrics.length > 0}
-			<div class="feature-card__metrics">
-				{#each metrics as metric}
-					<div class="feature-card__metric">
-						<span class="feature-card__metric-value">
-							{metric.value}
-							{#if metric.unit}<span class="feature-card__metric-unit">{metric.unit}</span>{/if}
-						</span>
-						<span class="feature-card__metric-label">{metric.label}</span>
-					</div>
-				{/each}
-			</div>
-		{/if}
-	</a>
-{:else}
-	<div class={cardClasses}>
-		{#if featured}<div class="feature-card__glow"></div>{/if}
-		<div class="feature-card__icon-wrapper">
-			<span class="material-symbols-outlined feature-card__icon">{icon}</span>
-		</div>
-		<div class="feature-card__body">
-			<h3 class="feature-card__title">{title}</h3>
-			{#if description}<p class="feature-card__text">{description}</p>{/if}
-		</div>
-		{#if tags.length > 0}
-			<div class="feature-card__tags">
-				{#each tags as tag}
-					<span class="feature-card__tag">{tag}</span>
-				{/each}
-			</div>
-		{/if}
-		{#if features.length > 0}
-			<ul class="feature-card__features">
-				{#each features as feature}
-					<li class="feature-card__feature">
-						<span class="material-symbols-outlined feature-card__check">check_circle</span>
-						{feature}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-		{#if metrics.length > 0}
-			<div class="feature-card__metrics">
-				{#each metrics as metric}
-					<div class="feature-card__metric">
-						<span class="feature-card__metric-value">
-							{metric.value}
-							{#if metric.unit}<span class="feature-card__metric-unit">{metric.unit}</span>{/if}
-						</span>
-						<span class="feature-card__metric-label">{metric.label}</span>
-					</div>
-				{/each}
-			</div>
-		{/if}
+<svelte:element
+	this={href ? 'a' : 'div'}
+	href={href || undefined}
+	class={cardClasses}
+>
+	{#if featured}<div class="feature-card__glow"></div>{/if}
+	<div class="feature-card__icon-wrapper">
+		<span class="material-symbols-outlined feature-card__icon">{icon}</span>
 	</div>
-{/if}
+	<div class="feature-card__body">
+		<h3 class="feature-card__title">{title}</h3>
+		{#if description}<p class="feature-card__text">{description}</p>{/if}
+	</div>
+	{#if tags.length > 0}
+		<div class="feature-card__tags">
+			{#each tags as tag}
+				<span class="feature-card__tag">{tag}</span>
+			{/each}
+		</div>
+	{/if}
+	{#if features.length > 0}
+		<ul class="feature-card__features">
+			{#each features as feature}
+				<li class="feature-card__feature">
+					<span class="material-symbols-outlined feature-card__check">check_circle</span>
+					{feature}
+				</li>
+			{/each}
+		</ul>
+	{/if}
+	{#if metrics.length > 0}
+		<div class="feature-card__metrics">
+			{#each metrics as metric}
+				<div class="feature-card__metric">
+					<span class="feature-card__metric-value">
+						{metric.value}
+						{#if metric.unit}<span class="feature-card__metric-unit">{metric.unit}</span>{/if}
+					</span>
+					<span class="feature-card__metric-label">{metric.label}</span>
+				</div>
+			{/each}
+		</div>
+	{/if}
+</svelte:element>
 
 <style>
 	.feature-card {
