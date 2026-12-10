@@ -35,4 +35,12 @@ export default ts.config(
 			parserOptions: { parser: ts.parser },
 		},
 	},
+	// Módulos rune (`.svelte.ts`): o eslint-plugin-svelte já aplica o
+	// svelte-eslint-parser nesses arquivos; falta apenas o sub-parser de TS.
+	{
+		files: ['**/*.svelte.ts'],
+		languageOptions: {
+			parserOptions: { parser: ts.parser },
+		},
+	},
 );
