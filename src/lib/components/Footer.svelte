@@ -1,9 +1,6 @@
 <script lang="ts">
 	import site from '$lib/data/site.json';
-	import { base } from '$app/paths';
-
-	/** Prefix internal paths with SvelteKit base path. */
-	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
+	import { resolveHref } from '$lib/utils/paths';
 </script>
 
 <footer class="footer">

@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { base } from '$app/paths';
 	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
+	import { resolveHref } from '$lib/utils/paths';
 
 	const whatsappUrl = getWhatsAppUrl();
-
-	/** Prefix internal paths with SvelteKit base path. */
-	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <section class="solutions" id="solucoes">
