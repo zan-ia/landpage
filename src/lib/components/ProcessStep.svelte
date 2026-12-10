@@ -27,7 +27,8 @@
 		gap: 16px;
 		padding: 28px 24px;
 		border-radius: var(--radius-md);
-		border: 1px solid rgba(0, 224, 255, 0.1);
+		border: 1px solid var(--color-primary-container-a10);
+		/* fundo glass específico do card; valor único, mantido literal (§6.6) */
 		background: rgba(12, 19, 36, 0.5);
 		position: relative;
 		overflow: hidden;
@@ -48,7 +49,8 @@
 		font-size: var(--font-size-display-lg);
 		font-weight: var(--font-weight-bold);
 		color: var(--color-primary-container);
-		opacity: 0.15;
+		/* 64px/700 = texto grande (WCAG 1.4.3): 0.45 → 3.21:1 sobre o card. */
+		opacity: 0.45;
 		line-height: 1;
 	}
 

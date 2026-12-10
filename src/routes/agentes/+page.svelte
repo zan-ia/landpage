@@ -203,8 +203,7 @@
 	.metric-card__label {
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
-		color: var(--color-on-surface);
-		opacity: 0.5;
+		color: var(--color-on-surface-variant);
 		letter-spacing: var(--letter-spacing-label-sm);
 	}
 

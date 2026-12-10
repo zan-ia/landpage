@@ -116,8 +116,15 @@ background: radial-gradient(
   gap: var(--spacing-gutter);
 }
 
-/* Desktop: 3 columns */
+/* Tablet: 2 columns */
 @media (min-width: 768px) {
+  .solutions__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop denso: 3 columns */
+@media (min-width: 1024px) {
   .solutions__grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -126,12 +133,12 @@ background: radial-gradient(
 
 ### Grids by Component
 
-| Component | Mobile | Desktop |
-|-----------|--------|---------|
-| Solutions | 1 col | 3 cols |
-| Authority | 1 col | 3 cols |
-| Differential | 1 col | 2 cols |
-| Testimonials | horizontal scroll | horizontal scroll |
+| Component | Mobile | 768px | 1024px |
+|-----------|--------|-------|--------|
+| Solutions | 1 col | 2 cols | 3 cols |
+| Authority | 1 col | 2 cols | 2 cols |
+| Differential | 1 card | 1 card | 1 card |
+| Testimonials | carrossel | carrossel | carrossel |
 
 ## 5. Badge / Tag Pattern
 

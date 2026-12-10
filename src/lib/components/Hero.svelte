@@ -113,8 +113,8 @@
 		gap: 8px;
 		padding: 4px 12px;
 		border-radius: var(--radius-full);
-		border: 1px solid rgba(186, 242, 255, 0.3);
-		background: rgba(186, 242, 255, 0.1);
+		border: 1px solid var(--color-primary-a30);
+		background: var(--color-primary-a10);
 		color: var(--color-primary-fixed-dim);
 		margin: 0 auto;
 	}
@@ -128,7 +128,7 @@
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		letter-spacing: var(--letter-spacing-wide);
 	}
 
 	.hero__title {
@@ -228,7 +228,7 @@
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
 		text-transform: uppercase;
-		letter-spacing: 0.2em;
+		letter-spacing: var(--letter-spacing-wider);
 	}
 
 	.hero__discovery-line {

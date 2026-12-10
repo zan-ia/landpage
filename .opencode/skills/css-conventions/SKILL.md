@@ -130,7 +130,7 @@ Use the `.glass-panel` class in Svelte components:
 
 ## 5. Media Queries and Responsiveness
 
-Single breakpoint at **768px** (mobile). Mobile-first: write for mobile and use `@media (min-width: 768px)` for desktop.
+Mobile-first: **768px** para tablet e **1024px** para grades densas (3–4 colunas). Não force 3 colunas em 768px — os cards ficam apertados.
 
 ```css
 /* Mobile (default) */
@@ -140,8 +140,15 @@ Single breakpoint at **768px** (mobile). Mobile-first: write for mobile and use 
   gap: var(--spacing-gutter);
 }
 
-/* Desktop */
+/* Tablet */
 @media (min-width: 768px) {
+  .solutions__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop denso */
+@media (min-width: 1024px) {
   .solutions__grid {
     grid-template-columns: repeat(3, 1fr);
   }

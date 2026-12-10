@@ -123,7 +123,7 @@
 		gap: 24px;
 		padding: 32px;
 		border-radius: var(--radius-lg);
-		border: 1px solid rgba(186, 242, 255, 0.1);
+		border: 1px solid var(--color-primary-a10);
 		position: relative;
 		overflow: hidden;
 		transition: border-color 0.5s;
@@ -139,7 +139,7 @@
 		top: -48px;
 		width: 128px;
 		height: 128px;
-		background: rgba(186, 242, 255, 0.05);
+		background: var(--color-primary-a05);
 		border-radius: var(--radius-full);
 		filter: blur(32px);
 	}
@@ -148,7 +148,7 @@
 		width: 64px;
 		height: 64px;
 		border-radius: var(--radius-sm);
-		background: rgba(186, 242, 255, 0.1);
+		background: var(--color-primary-a10);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -188,7 +188,7 @@
 	.solutions__card-footer {
 		margin-top: auto;
 		padding-top: 24px;
-		border-top: 1px solid rgba(59, 73, 76, 0.1);
+		border-top: 1px solid var(--color-outline-variant-a10);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -196,7 +196,7 @@
 		font-family: var(--font-code);
 		font-size: var(--font-size-code-md);
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		letter-spacing: var(--letter-spacing-wide);
 	}
 
 	/* ── Solutions CTA ── */
@@ -215,14 +215,14 @@
 		font-size: var(--font-size-body-md);
 		padding: 16px 32px;
 		border-radius: var(--radius-full);
-		border: 1px solid rgba(186, 242, 255, 0.2);
+		border: 1px solid var(--color-primary-a20);
 		text-decoration: none;
 		transition: background 0.3s, border-color 0.3s;
 	}
 
 	.solutions__cta:hover {
-		background: rgba(186, 242, 255, 0.08);
-		border-color: rgba(186, 242, 255, 0.4);
+		background: var(--color-primary-a08);
+		border-color: var(--color-primary-a40);
 	}
 
 </style>

@@ -107,7 +107,7 @@ npm run check     # Type-check with svelte-check
 - Scoped `<style>` in each component (no conflicts)
 - BEM-like classes: `component__element--modifier`
 - Design tokens via `var(--color-*)`, `var(--font-*)`, `var(--spacing-*)`
-- Single breakpoint: 768px (`@media (min-width: 768px)`)
+- Breakpoints: 768px (tablet) e 1024px (grades densas); mobile-first
 
 ### Dependency Rules (Import Direction)
 
@@ -133,12 +133,12 @@ import type { PageData } from './$types';
 
 | ID | Component |
 |----|-----------|
-| `#hero` | `Hero.svelte` |
-| `#solutions` | `Solutions.svelte` |
-| `#authority` | `Authority.svelte` |
-| `#differential` | `Differential.svelte` |
-| `#testimonials` | `Testimonials.svelte` |
-| `#contact` | `CTA.svelte` |
+| `#main-content` | `src/routes/+layout.svelte` (main) |
+| `#solucoes` | `src/lib/components/Solutions.svelte` |
+| `#capacidades` | `src/routes/agentes/+page.svelte` |
+| `#servicos` | `src/routes/fabrica-midia/+page.svelte` |
+| `#contato` | `src/lib/components/CTA.svelte` / `PageCTA.svelte` |
+| `#testimonials-carousel` | `src/lib/components/Testimonials.svelte` (carrossel) |
 
 ## 6. External Dependencies (CDN)
 
@@ -161,6 +161,6 @@ Only Google Fonts and Material Symbols (loaded via `src/app.html`):
 | Build size | < 200kB (initial HTML+CSS+JS) | Core Web Vitals |
 | Images | < 200kB each | LCP |
 | CDN Dependencies | 2 (Google Fonts + Symbols) | Autonomy |
-| Breakpoints | 1 (768px) | Simplicity |
+| Breakpoints | 2 (768px, 1024px) | Grades legíveis sem apertar cards |
 | Components | < 300 lines each | Maintainability |
 

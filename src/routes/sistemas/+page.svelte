@@ -246,8 +246,8 @@
 	/* ── Hero Stats Strip ── */
 	.stats-strip {
 		background: var(--color-surface-container);
-		border-top: 1px solid rgba(186, 242, 255, 0.1);
-		border-bottom: 1px solid rgba(186, 242, 255, 0.1);
+		border-top: 1px solid var(--color-primary-a10);
+		border-bottom: 1px solid var(--color-primary-a10);
 		padding: 32px var(--spacing-margin-mobile);
 	}
 
@@ -271,7 +271,7 @@
 		width: 48px;
 		height: 48px;
 		border-radius: var(--radius-md);
-		background: rgba(0, 224, 255, 0.1);
+		background: var(--color-primary-container-a10);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -326,14 +326,14 @@
 		gap: 16px;
 		padding: 16px;
 		background: rgba(186, 242, 255, 0.04);
-		border: 1px solid rgba(186, 242, 255, 0.1);
+		border: 1px solid var(--color-primary-a10);
 		border-radius: var(--radius-md);
 		transition: border-color 0.3s, background 0.3s;
 	}
 
 	.preview__feature:hover {
-		border-color: rgba(186, 242, 255, 0.3);
-		background: rgba(186, 242, 255, 0.08);
+		border-color: var(--color-primary-a30);
+		background: var(--color-primary-a08);
 	}
 
 	.preview__feature-icon {
@@ -378,13 +378,13 @@
 		gap: 20px;
 		padding: 24px;
 		border-radius: var(--radius-lg);
-		border: 1px solid rgba(186, 242, 255, 0.1);
+		border: 1px solid var(--color-primary-a10);
 		background: var(--color-surface-container);
 		transition: border-color 0.3s, transform 0.3s;
 	}
 
 	.missing-card:hover {
-		border-color: rgba(186, 242, 255, 0.3);
+		border-color: var(--color-primary-a30);
 		transform: translateY(-2px);
 	}
 
@@ -417,7 +417,7 @@
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		letter-spacing: var(--letter-spacing-wide);
 		padding: 2px 8px;
 		border-radius: var(--radius-sm);
 		margin-bottom: 4px;
@@ -444,19 +444,19 @@
 		gap: 16px;
 		text-align: center;
 		transition: transform 0.3s, border-color 0.3s;
-		border: 1px solid rgba(186, 242, 255, 0.08);
+		border: 1px solid var(--color-primary-a08);
 	}
 
 	.stack-card:hover {
 		transform: translateY(-4px);
-		border-color: rgba(186, 242, 255, 0.3);
+		border-color: var(--color-primary-a30);
 	}
 
 	.stack-card__icon-wrapper {
 		width: 64px;
 		height: 64px;
 		border-radius: var(--radius-md);
-		background: rgba(0, 224, 255, 0.1);
+		background: var(--color-primary-container-a10);
 		display: flex;
 		align-items: center;
 		justify-content: center;
