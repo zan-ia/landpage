@@ -85,7 +85,8 @@
 
 	.floating-whatsapp {
 		position: fixed;
-		bottom: 24px;
+		bottom: 24px; /* fallback */
+		bottom: calc(24px + env(safe-area-inset-bottom, 0px));
 		right: 24px;
 		z-index: 50;
 		width: 56px;

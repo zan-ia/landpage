@@ -99,4 +99,10 @@
 			font-size: var(--font-size-headline-lg);
 		}
 	}
+
+	@media (max-width: 767px) {
+		.page-cta {
+			padding-bottom: calc(80px + var(--fab-clearance) + env(safe-area-inset-bottom, 0px));
+		}
+	}
 </style>

@@ -149,7 +149,7 @@
 	}
 
 	.page-section__grid--2col {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: 1fr; /* mobile: 1 coluna */
 	}
 
 	@media (min-width: 768px) {
@@ -157,10 +157,16 @@
 			font-size: var(--font-size-headline-lg);
 		}
 
+		.page-section__grid--2col {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
 		.page-section__grid--3col {
 			grid-template-columns: repeat(3, 1fr);
 		}
+	}
 
+	@media (min-width: 1024px) {
 		.page-section__grid--4col-desktop {
 			grid-template-columns: repeat(4, 1fr);
 		}
@@ -183,6 +189,7 @@
 		font-weight: var(--font-weight-bold);
 		color: var(--color-primary-container);
 		line-height: 1;
+		white-space: nowrap;
 	}
 
 	.metric-card__unit {

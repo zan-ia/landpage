@@ -2,19 +2,26 @@
 	import site from '$lib/data/site.json';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
 	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
+	let { menuOpen = $bindable(false) }: { menuOpen?: boolean } = $props();
+
 	let scrolled = $state(false);
-	let menuOpen = $state(false);
 	let scrollSentinel = $state<HTMLElement>();
+	let headerEl = $state<HTMLElement>();
+	let navEl = $state<HTMLElement>();
+	let toggleEl = $state<HTMLButtonElement>();
+
+	const NAV_ID = 'primary-navigation';
 
 	/** Check if a nav item matches the current route */
 	function isActive(itemRef: string): boolean {
 		const current = page.url.pathname;
 		// Home page: matches '/' or '/index.html'
 		if (itemRef === '/') return current === base + '/' || current === base || current === '/';
-		// Anchor links (/#contato): active only on home page
-		if (itemRef.startsWith('/#')) return current === base + '/' || current === base || current === '/';
+		// Anchor links (/#contato) nunca são "page"
+		if (itemRef.startsWith('/#')) return false;
 		// Internal routes (/sistemas, /agentes, etc.)
 		return current.startsWith(base + itemRef) || current === base + itemRef;
 	}
@@ -25,29 +32,85 @@
 		return isActive('/') ? resolveHref('/#contato') : whatsapp;
 	}
 
-	function toggleMenu() {
-		menuOpen = !menuOpen;
+	function closeMenu(restoreFocus = false) {
+		if (!menuOpen) return;
+		menuOpen = false;
+		if (restoreFocus) toggleEl?.focus();
 	}
 
-	function closeMenu() {
-		menuOpen = false;
+	function getHeaderFocusables(): HTMLElement[] {
+		if (!headerEl) return [];
+		return Array.from(
+			headerEl.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+		);
 	}
 
 	function onKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape') closeMenu();
+		if (!menuOpen) return;
+
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			closeMenu(true); // foco volta ao toggle
+			return;
+		}
+
+		if (e.key !== 'Tab') return;
+
+		const focusables = getHeaderFocusables();
+		if (focusables.length === 0) return;
+
+		const first = focusables[0];
+		const last = focusables[focusables.length - 1];
+		const active = document.activeElement as HTMLElement | null;
+
+		// Se o foco escapou (ou está no body), devolve para o primeiro elemento.
+		if (!active || !headerEl?.contains(active)) {
+			e.preventDefault();
+			first.focus();
+			return;
+		}
+
+		if (e.shiftKey && active === first) {
+			e.preventDefault();
+			last.focus();
+		} else if (!e.shiftKey && active === last) {
+			e.preventDefault();
+			first.focus();
+		}
 	}
 
 	// Close menu when clicking outside
 	function onClickOutside(e: MouseEvent) {
 		const target = e.target as HTMLElement;
-		if (!target.closest('.header')) closeMenu();
+		if (!target.closest('.header')) closeMenu(false);
 	}
+
+	// Foco inicial: primeiro link do nav quando o drawer abre.
+	$effect(() => {
+		if (!menuOpen || !navEl) return;
+		const firstLink = navEl.querySelector<HTMLElement>('a[href]');
+		firstLink?.focus();
+	});
+
+	// Ao cruzar para desktop, fecha o drawer e restaura o scroll lock.
+	$effect(() => {
+		const mq = window.matchMedia('(max-width: 767px)');
+		const onChange = () => {
+			if (!mq.matches) closeMenu(false);
+		};
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
+	});
+
+	// Fecha em qualquer navegação (inclusive links do header e back/forward).
+	afterNavigate(() => closeMenu(false));
 
 	// Close menu on scroll
 	$effect(() => {
 		if (menuOpen) {
-			window.addEventListener('scroll', closeMenu, { once: true });
-			return () => window.removeEventListener('scroll', closeMenu);
+			const onScroll = () => closeMenu(false);
+			window.addEventListener('scroll', onScroll, { once: true });
+			return () => window.removeEventListener('scroll', onScroll);
 		}
 	});
 
@@ -61,12 +124,12 @@
 
 	// Prevent body scroll when menu is open
 	$effect(() => {
-		if (menuOpen) {
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
-		}
-		return () => { document.body.style.overflow = ''; };
+		if (!menuOpen) return;
+		const previous = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		return () => {
+			document.body.style.overflow = previous;
+		};
 	});
 
 	// Header "scrolled" via IntersectionObserver sentinel (equivale a scrollY > 20)
@@ -96,13 +159,19 @@
 
 <div class="header__scroll-sentinel" bind:this={scrollSentinel} aria-hidden="true"></div>
 
-<header class="header" class:header--scrolled={scrolled}>
+<header class="header" class:header--scrolled={scrolled} bind:this={headerEl}>
 	<div class="header__inner">
-		<a href={resolveHref('/')} class="header__brand" onclick={closeMenu}>
+		<a href={resolveHref('/')} class="header__brand" onclick={() => closeMenu(false)}>
 			<span class="material-symbols-outlined header__icon">memory</span>
 			<span class="header__title">ZAN.IA</span>
 		</a>
-		<nav class="header__nav" class:header__nav--open={menuOpen} aria-label="Navegação principal">
+		<nav
+			id={NAV_ID}
+			bind:this={navEl}
+			class="header__nav"
+			class:header__nav--open={menuOpen}
+			aria-label="Navegação principal"
+		>
 			{#each site.header.navItems as item}
 				{@const href = item.label === 'CONTATO' ? contactHref() : resolveHref(item.ref)}
 				{@const isExternal = href.startsWith('https://')}
@@ -111,7 +180,7 @@
 					class="header__link"
 					class:header__link--active={isActive(item.ref)}
 					aria-current={isActive(item.ref) ? 'page' : undefined}
-					onclick={closeMenu}
+					onclick={() => closeMenu(false)}
 					{...isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
 				>
 					{item.label}
@@ -119,10 +188,12 @@
 			{/each}
 		</nav>
 		<button
+			bind:this={toggleEl}
 			class="header__menu-toggle"
-			onclick={(e) => { e.stopPropagation(); toggleMenu(); }}
+			onclick={(e) => { e.stopPropagation(); menuOpen = !menuOpen; }}
 			aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
 			aria-expanded={menuOpen}
+			aria-controls={NAV_ID}
 		>
 			<span class="material-symbols-outlined header__menu-icon">
 				{menuOpen ? 'close' : 'menu'}
@@ -132,8 +203,12 @@
 </header>
 
 {#if menuOpen}
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="header__overlay" onclick={closeMenu} onkeydown={(e) => { if (e.key === 'Escape') closeMenu(); }}></div>
+	<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
+	<div
+		class="header__overlay"
+		aria-hidden="true"
+		onclick={() => closeMenu(true)}
+	></div>
 {/if}
 
 <style>
@@ -146,6 +221,7 @@
 		max-width: var(--spacing-container-max);
 		z-index: 50;
 		padding: 16px var(--spacing-margin-mobile);
+		min-height: var(--header-height);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -286,13 +362,20 @@
 			-webkit-backdrop-filter: blur(24px);
 			border-left: 1px solid rgba(59, 73, 76, 0.15);
 			transform: translateX(100%);
-			transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			visibility: hidden;
+			transition:
+				transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+				visibility 0s linear 0.3s;
 			z-index: 51;
 			overflow-y: auto;
 		}
 
 		.header__nav--open {
+			visibility: visible;
 			transform: translateX(0);
+			transition:
+				transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+				visibility 0s;
 		}
 
 		.header__link {

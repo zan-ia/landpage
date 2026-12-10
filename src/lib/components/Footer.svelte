@@ -40,6 +40,12 @@
 		}
 	}
 
+	@media (max-width: 767px) {
+		.footer {
+			padding-bottom: calc(48px + var(--fab-clearance) + env(safe-area-inset-bottom, 0px));
+		}
+	}
+
 	.footer__inner {
 		max-width: var(--spacing-container-max);
 		margin: 0 auto;
