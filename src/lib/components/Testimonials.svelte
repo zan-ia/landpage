@@ -133,7 +133,9 @@
 			if (!firstCard) return;
 
 			const cardWidth = firstCard.offsetWidth;
-			const gap = 24;
+			// Fonte da verdade: `.testimonials__carousel { gap: var(--spacing-gutter) }`.
+			// Fallback 24 = --spacing-gutter para navegadores que retornam "normal".
+			const gap = parseFloat(getComputedStyle(carouselEl).columnGap) || 24;
 			const newStep = cardWidth + gap;
 			const availableWidth = containerWidth - 32; // padding: 16px each side
 			const newCardsPerView = Math.max(1, Math.floor(availableWidth / newStep));

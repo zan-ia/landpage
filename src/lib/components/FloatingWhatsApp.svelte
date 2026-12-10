@@ -1,5 +1,5 @@
 <script lang="ts">
-	import site from '$lib/data/site.json';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
 
 	let isVisible = $state(false);
@@ -7,7 +7,7 @@
 	let visibilitySentinel = $state<HTMLElement>();
 	let fabEl = $state<HTMLAnchorElement>();
 
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+	const whatsappUrl = getWhatsAppUrl();
 
 	$effect(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

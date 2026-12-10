@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { createIntersectionObserver } from '$lib/utils/intersection-observer';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
 	let { menuOpen = $bindable(false) }: { menuOpen?: boolean } = $props();
 
@@ -28,7 +29,7 @@
 
 	/** CONTATO link behavior: WhatsApp on internal pages, anchor on home */
 	function contactHref(): string {
-		const whatsapp = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+		const whatsapp = getWhatsAppUrl();
 		return isActive('/') ? resolveHref('/#contato') : whatsapp;
 	}
 

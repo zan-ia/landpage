@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import site from '$lib/data/site.json';
+	import { getWhatsAppUrl } from '$lib/utils/whatsapp';
 
-	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
+	const whatsappUrl = getWhatsAppUrl();
 
 	const isNotFound = $derived(page.status === 404);
 </script>
