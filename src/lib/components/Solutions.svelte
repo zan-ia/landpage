@@ -5,7 +5,7 @@
 	const whatsappUrl = getWhatsAppUrl();
 
 	/** Prefix internal paths with SvelteKit base path. */
-	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
+	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <section class="solutions" id="solucoes">
@@ -21,7 +21,10 @@
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Sistemas &amp; Sites de IA</h3>
-					<p class="solutions__card-text">Plataformas robustas e personalizadas projetadas para escala global e performance máxima.</p>
+					<p class="solutions__card-text">
+						Plataformas robustas e personalizadas projetadas para escala global e performance
+						máxima.
+					</p>
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
@@ -36,7 +39,9 @@
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Agentes &amp; Automação</h3>
-					<p class="solutions__card-text">Chatbots inteligentes trabalhando 24/7 para sua gestão, suporte e vendas automáticas.</p>
+					<p class="solutions__card-text">
+						Chatbots inteligentes trabalhando 24/7 para sua gestão, suporte e vendas automáticas.
+					</p>
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
@@ -50,7 +55,9 @@
 				</div>
 				<div class="solutions__card-body">
 					<h3 class="solutions__card-title">Fábrica de Mídia IA</h3>
-					<p class="solutions__card-text">E-books, Audiobooks, Podcasts e Vídeos Dark automatizados com qualidade cinematográfica.</p>
+					<p class="solutions__card-text">
+						E-books, Audiobooks, Podcasts e Vídeos Dark automatizados com qualidade cinematográfica.
+					</p>
 				</div>
 				<div class="solutions__card-footer">
 					<span>Saiba mais</span>
@@ -217,12 +224,13 @@
 		border-radius: var(--radius-full);
 		border: 1px solid var(--color-primary-a20);
 		text-decoration: none;
-		transition: background 0.3s, border-color 0.3s;
+		transition:
+			background 0.3s,
+			border-color 0.3s;
 	}
 
 	.solutions__cta:hover {
 		background: var(--color-primary-a08);
 		border-color: var(--color-primary-a40);
 	}
-
 </style>

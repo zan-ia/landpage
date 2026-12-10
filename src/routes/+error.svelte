@@ -107,7 +107,9 @@
 		font-size: var(--font-size-body-md);
 		font-weight: var(--font-weight-semibold);
 		text-decoration: none;
-		transition: transform 0.2s, box-shadow 0.3s;
+		transition:
+			transform 0.2s,
+			box-shadow 0.3s;
 	}
 
 	.error-page__cta:hover {

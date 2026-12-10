@@ -122,7 +122,14 @@
 		--mockup-google-red: #ea4335;
 		--mockup-google-yellow: #fbbc04;
 		--mockup-google-surface-muted: #f1f3f4;
-		--mockup-map-bg: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 30%, #c6dafc 50%, #e8eaed 70%, #f8f9fa 100%);
+		--mockup-map-bg: linear-gradient(
+			135deg,
+			#e8f0fe 0%,
+			#d2e3fc 30%,
+			#c6dafc 50%,
+			#e8eaed 70%,
+			#f8f9fa 100%
+		);
 		--mockup-map-road: #fff;
 		--mockup-map-park-1: #c8e6a0;
 		--mockup-map-park-2: #b5d99c;
@@ -149,7 +156,9 @@
 		border-radius: 36px;
 		padding: 12px;
 		border: 1px solid rgba(186, 242, 255, 0.2);
-		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(186, 242, 255, 0.05) inset;
+		box-shadow:
+			0 20px 60px rgba(0, 0, 0, 0.4),
+			0 0 0 1px rgba(186, 242, 255, 0.05) inset;
 		position: relative;
 		transform: rotate(-2deg);
 		transition: transform 0.5s ease;
@@ -304,8 +313,8 @@
 				100% no-repeat,
 			linear-gradient(to right, var(--mockup-map-road) 0%, var(--mockup-map-road) 100%) 96px 0 / 4px
 				100% no-repeat,
-			linear-gradient(to right, var(--mockup-map-road) 0%, var(--mockup-map-road) 100%) 160px 0 / 3px
-				100% no-repeat,
+			linear-gradient(to right, var(--mockup-map-road) 0%, var(--mockup-map-road) 100%) 160px 0 /
+				3px 100% no-repeat,
 			/* Parks / green areas */
 			radial-gradient(ellipse at 15% 35%, var(--mockup-map-park-1) 0%, transparent 35%),
 			radial-gradient(ellipse at 80% 70%, var(--mockup-map-park-2) 0%, transparent 30%),
@@ -330,8 +339,13 @@
 	}
 
 	@keyframes bounce {
-		0%, 100% { transform: translate(-50%, -100%); }
-		50%      { transform: translate(-50%, -106%); }
+		0%,
+		100% {
+			transform: translate(-50%, -100%);
+		}
+		50% {
+			transform: translate(-50%, -106%);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

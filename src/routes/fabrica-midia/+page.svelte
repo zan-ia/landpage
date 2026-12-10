@@ -91,11 +91,7 @@
 		</div>
 		<div class="page-section__grid page-section__grid--3col">
 			{#each fabrica.flux.steps as step}
-				<ProcessStep
-					number={step.number}
-					title={step.title}
-					description={step.description}
-				/>
+				<ProcessStep number={step.number} title={step.title} description={step.description} />
 			{/each}
 		</div>
 	</div>
@@ -108,7 +104,7 @@
 	title={fabrica.cta.title}
 	text={fabrica.cta.text}
 	buttonLabel={site.whatsapp.label}
-	whatsappUrl={whatsappUrl}
+	{whatsappUrl}
 	buttonIcon={fabrica.cta.buttonIcon}
 />
 

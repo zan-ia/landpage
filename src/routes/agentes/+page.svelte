@@ -108,7 +108,7 @@
 	title={agentes.cta.title}
 	text={agentes.cta.text}
 	buttonLabel={site.whatsapp.label}
-	whatsappUrl={whatsappUrl}
+	{whatsappUrl}
 	buttonIcon={agentes.cta.buttonIcon}
 	responseTime={agentes.cta.responseTime}
 />
@@ -215,7 +215,9 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 12px;
-		transition: transform 0.3s, border-color 0.3s;
+		transition:
+			transform 0.3s,
+			border-color 0.3s;
 	}
 
 	.conn-item:hover {

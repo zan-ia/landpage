@@ -11,7 +11,7 @@
 export function createIntersectionObserver(
 	element: Element,
 	callback: IntersectionObserverCallback,
-	options?: IntersectionObserverInit
+	options?: IntersectionObserverInit,
 ): IntersectionObserver | null {
 	if (typeof IntersectionObserver === 'undefined') return null;
 

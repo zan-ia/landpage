@@ -24,7 +24,12 @@
 				"icon": "menu_book",
 				"title": "E-books",
 				"description": "Do roteiro à formatação final, cada página transmite autoridade e conhecimento curado.",
-				"tags": ["Design editorial", "Livros infantis", "Materiais didáticos", "Ilustrações profissionais"]
+				"tags": [
+					"Design editorial",
+					"Livros infantis",
+					"Materiais didáticos",
+					"Ilustrações profissionais"
+				]
 			},
 			{
 				"icon": "spatial_audio_off",
@@ -60,9 +65,21 @@
 		"sectionTitle": "Fluxo de Alta Performance",
 		"subtitle": "Do conceito à entrega em tempo recorde.",
 		"steps": [
-			{ "number": "01", "title": "Briefing Neural", "description": "Nossa IA analisa sua marca e objetivos para extrair o DNA criativo necessário para o projeto." },
-			{ "number": "02", "title": "Geração Alpha", "description": "Modelos de linguagem e motores visuais avançados geram a primeira versão da mídia em escala." },
-			{ "number": "03", "title": "Refino Humano", "description": "Diretores de arte e editores especialistas lapidam o conteúdo para garantir excelência cinematográfica." }
+			{
+				"number": "01",
+				"title": "Briefing Neural",
+				"description": "Nossa IA analisa sua marca e objetivos para extrair o DNA criativo necessário para o projeto."
+			},
+			{
+				"number": "02",
+				"title": "Geração Alpha",
+				"description": "Modelos de linguagem e motores visuais avançados geram a primeira versão da mídia em escala."
+			},
+			{
+				"number": "03",
+				"title": "Refino Humano",
+				"description": "Diretores de arte e editores especialistas lapidam o conteúdo para garantir excelência cinematográfica."
+			}
 		]
 	},
 	"cta": {

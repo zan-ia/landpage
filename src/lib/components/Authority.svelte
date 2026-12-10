@@ -26,7 +26,8 @@
 			</div>
 			<h2 class="authority__title">O Encontro do Legado com o Futuro</h2>
 			<p class="authority__text">
-				A Zan.IA é formada por entusiastas e veteranos. Combinamos décadas de bagagem de mercado com a agilidade da nova era tecnológica para entregar resultados reais.
+				A Zan.IA é formada por entusiastas e veteranos. Combinamos décadas de bagagem de mercado com
+				a agilidade da nova era tecnológica para entregar resultados reais.
 			</p>
 			<div class="authority__stats">
 				<div class="authority__stat">

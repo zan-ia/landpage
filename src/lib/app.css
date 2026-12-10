@@ -14,7 +14,9 @@
 	font-weight: 300 700;
 	font-display: swap;
 	src: url('/assets/fonts/space-grotesk-latin-var.woff2') format('woff2');
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Geist: variável 300–600 (pesos usados hoje). */
@@ -24,7 +26,9 @@
 	font-weight: 300 600;
 	font-display: swap;
 	src: url('/assets/fonts/geist-latin-var.woff2') format('woff2');
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* JetBrains Mono: variável 400–500 (pesos usados hoje). */
@@ -34,7 +38,9 @@
 	font-weight: 400 500;
 	font-display: swap;
 	src: url('/assets/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Material Symbols Outlined: subset dos 53 ícones; sem unicode-range (usa ligaduras/PUA). */
@@ -60,7 +66,11 @@
 	direction: ltr;
 	-webkit-font-feature-settings: 'liga';
 	-webkit-font-smoothing: antialiased;
-	font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+	font-variation-settings:
+		'FILL' 0,
+		'wght' 400,
+		'GRAD' 0,
+		'opsz' 24;
 }
 
 /* ── Design Tokens (Material Design 3 — Dark Mode) ── */
@@ -122,7 +132,7 @@
 	--color-inverse-surface: #dce1fb;
 	--color-inverse-on-surface: #2a3043;
 	--color-surface-tint: #00daf8;
-	--color-whatsapp: #1EB856;
+	--color-whatsapp: #1eb856;
 	/* Texto escuro sobre o verde: 5,89:1 (WCAG AA para texto e ícones) */
 	--color-on-whatsapp: #062b16;
 
@@ -191,8 +201,8 @@
 	--spacing-container-max: 1440px;
 
 	/* Layout fixo (issue #51) */
-	--header-height: 72px;   /* altura real do header: 16px topo + 16px base + conteúdo ~40px */
-	--fab-clearance: 80px;   /* FAB 56px + offset inferior 24px */
+	--header-height: 72px; /* altura real do header: 16px topo + 16px base + conteúdo ~40px */
+	--fab-clearance: 80px; /* FAB 56px + offset inferior 24px */
 
 	/* Border Radius */
 	--radius-sm: 8px;
@@ -242,12 +252,20 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	font-size: inherit;
 	font-weight: inherit;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
 	font-family: inherit;
 	font-size: 100%;
 	font-weight: inherit;
@@ -294,13 +312,23 @@ img {
 
 /* ── Animações ── */
 @keyframes fade-in-up {
-	from { opacity: 0; transform: translateY(20px); }
-	to { opacity: 1; transform: translateY(0); }
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 @keyframes scan-line {
-	0% { transform: translateY(-100%); }
-	100% { transform: translateY(100%); }
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(100%);
+	}
 }
 
 /* ── Scanning Line ── */
@@ -324,5 +352,7 @@ img {
 
 /* ── Responsivo ── */
 @media (max-width: 768px) {
-	.hide-mobile { display: none; }
+	.hide-mobile {
+		display: none;
+	}
 }

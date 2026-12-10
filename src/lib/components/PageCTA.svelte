@@ -5,7 +5,7 @@
 		buttonLabel = '',
 		whatsappUrl = '',
 		buttonIcon = 'chat',
-		responseTime = ''
+		responseTime = '',
 	}: {
 		title?: string;
 		text?: string;
@@ -80,7 +80,9 @@
 		padding: 18px 32px;
 		border-radius: var(--radius-sm);
 		text-decoration: none;
-		transition: transform 0.2s, box-shadow 0.3s;
+		transition:
+			transform 0.2s,
+			box-shadow 0.3s;
 		box-shadow: var(--shadow-whatsapp);
 	}
 

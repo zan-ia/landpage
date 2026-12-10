@@ -14,7 +14,7 @@
 		secondaryCtaHref = '',
 		secondaryCtaIcon = 'arrow_forward',
 		scrollIndicator = false,
-		bgGradient = 'center'
+		bgGradient = 'center',
 	}: {
 		badgeIcon?: string;
 		badgeText?: string;
@@ -32,7 +32,7 @@
 	} = $props();
 
 	/** Prefix internal paths (starting with '/') with SvelteKit base path. */
-	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
+	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <section class="page-hero">
@@ -60,7 +60,12 @@
 		{/if}
 		<div class="page-hero__actions">
 			{#if primaryCtaLabel && primaryCtaHref}
-				<a class="page-hero__cta page-hero__cta--primary" href={primaryCtaHref} target="_blank" rel="noopener noreferrer">
+				<a
+					class="page-hero__cta page-hero__cta--primary"
+					href={primaryCtaHref}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
 					<span class="material-symbols-outlined">{primaryCtaIcon}</span>
 					{primaryCtaLabel}
 				</a>
@@ -156,7 +161,11 @@
 	}
 
 	.page-hero__highlight {
-		background: linear-gradient(135deg, var(--color-primary-container), var(--color-primary-fixed-dim));
+		background: linear-gradient(
+			135deg,
+			var(--color-primary-container),
+			var(--color-primary-fixed-dim)
+		);
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
 		background-clip: text;
@@ -188,7 +197,9 @@
 		font-size: var(--font-size-body-md);
 		font-weight: var(--font-weight-semibold);
 		text-decoration: none;
-		transition: transform 0.2s, box-shadow 0.3s;
+		transition:
+			transform 0.2s,
+			box-shadow 0.3s;
 	}
 
 	.page-hero__cta:hover {
@@ -225,8 +236,13 @@
 	}
 
 	@keyframes bounce {
-		0%, 100% { transform: translateY(0); }
-		50% { transform: translateY(8px); }
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(8px);
+		}
 	}
 
 	@media (min-width: 768px) {

@@ -9,7 +9,7 @@
 	$effect(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		prefersReducedMotion = mq.matches;
-		const handler = () => prefersReducedMotion = mq.matches;
+		const handler = () => (prefersReducedMotion = mq.matches);
 		mq.addEventListener('change', handler);
 		return () => mq.removeEventListener('change', handler);
 	});
@@ -17,7 +17,11 @@
 	$effect(() => {
 		// Lê o matchMedia diretamente também: garante que nenhum bloco seja
 		// armado antes do primeiro effect de reduced motion rodar.
-		if (!el || prefersReducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		if (
+			!el ||
+			prefersReducedMotion ||
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
 			isArmed = false;
 			return;
 		}
@@ -72,7 +76,7 @@
 						obs.disconnect();
 					}
 				},
-				{ threshold }
+				{ threshold },
 			);
 
 			// Se o observer não entregar nem o callback inicial em 1 s,

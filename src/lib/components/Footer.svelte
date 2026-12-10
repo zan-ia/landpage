@@ -3,7 +3,7 @@
 	import { base } from '$app/paths';
 
 	/** Prefix internal paths with SvelteKit base path. */
-	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
+	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <footer class="footer">
