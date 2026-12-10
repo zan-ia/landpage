@@ -10,7 +10,7 @@
 				<div class="scanning-line"></div>
 				<img
 					class="authority__image"
-					alt="A sophisticated macro shot of high-tech integrated circuits and glowing blue neural pathways inside a glass chamber"
+					alt="Close-up macro de circuitos integrados de alta tecnologia com trilhas neurais azuis brilhantes dentro de uma câmara de vidro"
 					src="{base}/assets/images/authority-circuit.webp"
 					loading="lazy"
 				/>

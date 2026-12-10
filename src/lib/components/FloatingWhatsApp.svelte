@@ -57,7 +57,6 @@
 
 <div class="floating-whatsapp__sentinel" bind:this={visibilitySentinel} aria-hidden="true"></div>
 
-<!-- svelte-ignore a11y_invalid_attribute -->
 <a
 	bind:this={fabEl}
 	href={whatsappUrl}

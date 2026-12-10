@@ -60,7 +60,6 @@
 		</div>
 
 		<div class="solutions__cta-wrapper">
-			<!-- svelte-ignore a11y_invalid_attribute -->
 			<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="solutions__cta">
 				<span class="material-symbols-outlined">chat</span>
 				Falar com Especialista

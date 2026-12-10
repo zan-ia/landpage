@@ -7,7 +7,7 @@
 	},
 	"header": {
 		"navItems": [
-			{ "label": "INICIO", "ref": "/" },
+			{ "label": "INÍCIO", "ref": "/" },
 			{ "label": "SISTEMAS", "ref": "/sistemas" },
 			{ "label": "AGENTES", "ref": "/agentes" },
 			{ "label": "FÁBRICA", "ref": "/fabrica-midia" },

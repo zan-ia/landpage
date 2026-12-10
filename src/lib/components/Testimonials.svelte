@@ -779,7 +779,7 @@
 	.testimonials__dots {
 		display: flex;
 		justify-content: center;
-		gap: 8px;
+		gap: 0; /* alvo 24×24 já fornece espaçamento; gap visual = 8px+8px internos */
 		margin-top: 0;
 	}
 
@@ -811,18 +811,30 @@
 	}
 
 	.testimonials__dot {
-		width: 8px;
-		height: 8px;
-		border-radius: var(--radius-full);
-		background: rgba(186, 242, 255, 0.2);
-		transition: background 0.3s, box-shadow 0.3s;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
 		border: none;
 		padding: 0;
+		border-radius: var(--radius-full);
+		background: transparent;
 		cursor: pointer;
 		flex-shrink: 0;
 	}
 
-	.testimonials__dot--active {
+	.testimonials__dot::before {
+		content: '';
+		width: 8px;
+		height: 8px;
+		border-radius: var(--radius-full);
+		background: rgba(186, 242, 255, 0.2); /* opcional: var(--color-primary-a20) */
+		transition: background 0.3s, box-shadow 0.3s;
+	}
+
+	.testimonials__dot--active::before {
 		background: var(--color-primary);
 		box-shadow: 0 0 6px var(--color-primary-container);
 	}
@@ -841,7 +853,7 @@
 	}
 
 	/* ── Auto-play pulse on active dot (composited: só opacity + transform) ── */
-	.testimonials__dot--active.testimonials__dot--pulsing {
+	.testimonials__dot--active.testimonials__dot--pulsing::before {
 		animation: dot-pulse 2s ease-in-out infinite;
 	}
 
@@ -866,7 +878,7 @@
 			transition: none;
 		}
 
-		.testimonials__dot--active.testimonials__dot--pulsing {
+		.testimonials__dot--active.testimonials__dot--pulsing::before {
 			animation: none;
 		}
 
