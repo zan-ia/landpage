@@ -5,15 +5,22 @@
 	import FloatingWhatsApp from '$lib/components/FloatingWhatsApp.svelte';
 
 	let { children } = $props();
+	let menuOpen = $state(false);
 </script>
 
 <a href="#main-content" class="skip-link">Pular para conteúdo</a>
-<Header />
-<main id="main-content" class="layout__main">
-	{@render children()}
-</main>
-<Footer />
-<FloatingWhatsApp />
+<Header bind:menuOpen />
+<div
+	class="layout__content"
+	class:layout__content--menu-open={menuOpen}
+	inert={menuOpen || undefined}
+>
+	<main id="main-content" class="layout__main">
+		{@render children()}
+	</main>
+	<Footer />
+	<FloatingWhatsApp />
+</div>
 
 <style>
 	/* ── Skip Link ── */
@@ -39,6 +46,12 @@
 
 	/* ── Layout ── */
 	.layout__main {
-		padding-top: var(--spacing-2xl);
+		padding-top: var(--header-height);
+	}
+
+	/* Enquanto o drawer está aberto, o FAB não deve pintar sobre o overlay. */
+	.layout__content--menu-open :global(.floating-whatsapp) {
+		opacity: 0;
+		pointer-events: none;
 	}
 </style>
