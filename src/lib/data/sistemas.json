@@ -13,8 +13,16 @@
 	},
 	"stats": {
 		"items": [
-			{ "icon": "groups", "value": "97%", "label": "dos clientes pesquisam online antes de comprar" },
-			{ "icon": "trending_up", "value": "3x", "label": "mais conversão com landing page otimizada" },
+			{
+				"icon": "groups",
+				"value": "97%",
+				"label": "dos clientes pesquisam online antes de comprar"
+			},
+			{
+				"icon": "trending_up",
+				"value": "3x",
+				"label": "mais conversão com landing page otimizada"
+			},
 			{ "icon": "bolt", "value": "A partir de 72h", "label": "para seu site ir ao ar" }
 		]
 	},
@@ -40,10 +48,26 @@
 		"sectionTitle": "O Que Você Vai Receber",
 		"sectionSubtitle": "Mais que um site: uma presença digital pensada para converter visitantes em clientes.",
 		"items": [
-			{ "icon": "phone_iphone", "title": "Site Responsivo", "description": "Carrega rápido e funciona perfeitamente em qualquer tela — do celular ao desktop." },
-			{ "icon": "chat", "title": "WhatsApp Integrado", "description": "Botão flutuante e formulário de contato prontos para o cliente falar com você." },
-			{ "icon": "campaign", "title": "Pronto para Anúncios", "description": "Estrutura otimizada para Google Ads e Facebook Ads — tag, pixels e copy." },
-			{ "icon": "visibility", "title": "SEO Local Configurado", "description": "Apareça nas buscas da sua cidade e região quando o cliente procura seu serviço." }
+			{
+				"icon": "phone_iphone",
+				"title": "Site Responsivo",
+				"description": "Carrega rápido e funciona perfeitamente em qualquer tela — do celular ao desktop."
+			},
+			{
+				"icon": "chat",
+				"title": "WhatsApp Integrado",
+				"description": "Botão flutuante e formulário de contato prontos para o cliente falar com você."
+			},
+			{
+				"icon": "campaign",
+				"title": "Pronto para Anúncios",
+				"description": "Estrutura otimizada para Google Ads e Facebook Ads — tag, pixels e copy."
+			},
+			{
+				"icon": "visibility",
+				"title": "SEO Local Configurado",
+				"description": "Apareça nas buscas da sua cidade e região quando o cliente procura seu serviço."
+			}
 		]
 	},
 	"missing": {
@@ -80,19 +104,47 @@
 		"sectionTitle": "Soluções para Sua Presença Digital",
 		"sectionSubtitle": "Tudo que um pequeno ou médio negócio precisa para crescer online — de forma simples, rápida e sem complicação.",
 		"cards": [
-			{ "icon": "language", "title": "Site Institucional", "description": "Sua vitrine digital 24 horas por dia. Apresente seus serviços, horários, contato e localização de forma profissional e atrativa." },
-			{ "icon": "campaign", "title": "Landing Page para Campanhas", "description": "Páginas criadas sob medida para Google Ads e Facebook Ads. Design focado em conversão, carregamento rápido e integração com WhatsApp." },
-			{ "icon": "share", "title": "Integração com Redes Sociais", "description": "Seu site conectado ao Instagram, Facebook e WhatsApp. Centralize sua presença digital e facilite o contato com seus clientes." }
+			{
+				"icon": "language",
+				"title": "Site Institucional",
+				"description": "Sua vitrine digital 24 horas por dia. Apresente seus serviços, horários, contato e localização de forma profissional e atrativa."
+			},
+			{
+				"icon": "campaign",
+				"title": "Landing Page para Campanhas",
+				"description": "Páginas criadas sob medida para Google Ads e Facebook Ads. Design focado em conversão, carregamento rápido e integração com WhatsApp."
+			},
+			{
+				"icon": "share",
+				"title": "Integração com Redes Sociais",
+				"description": "Seu site conectado ao Instagram, Facebook e WhatsApp. Centralize sua presença digital e facilite o contato com seus clientes."
+			}
 		]
 	},
 	"process": {
 		"sectionTitle": "Como Funciona",
 		"sectionSubtitle": "Um processo simples e transparente para tirar seu negócio do papel digital.",
 		"steps": [
-			{ "number": "01", "title": "Diagnóstico", "description": "Entendemos seu negócio, seu público e seus concorrentes. Mapeamos onde você precisa aparecer e o que seus clientes buscam." },
-			{ "number": "02", "title": "Estratégia", "description": "Definimos as páginas, palavras-chave e canais ideais para sua presença digital — Google, Facebook, Instagram ou todos juntos." },
-			{ "number": "03", "title": "Criação", "description": "Desenvolvemos seu site ou landing page com design moderno, textos persuasivos e integração direta com WhatsApp e redes sociais." },
-			{ "number": "04", "title": "Publicação", "description": "Seu site no ar em poucos dias. Entregamos pronto para ser encontrado no Google e para receber campanhas de anúncios." }
+			{
+				"number": "01",
+				"title": "Diagnóstico",
+				"description": "Entendemos seu negócio, seu público e seus concorrentes. Mapeamos onde você precisa aparecer e o que seus clientes buscam."
+			},
+			{
+				"number": "02",
+				"title": "Estratégia",
+				"description": "Definimos as páginas, palavras-chave e canais ideais para sua presença digital — Google, Facebook, Instagram ou todos juntos."
+			},
+			{
+				"number": "03",
+				"title": "Criação",
+				"description": "Desenvolvemos seu site ou landing page com design moderno, textos persuasivos e integração direta com WhatsApp e redes sociais."
+			},
+			{
+				"number": "04",
+				"title": "Publicação",
+				"description": "Seu site no ar em poucos dias. Entregamos pronto para ser encontrado no Google e para receber campanhas de anúncios."
+			}
 		]
 	},
 	"cta": {

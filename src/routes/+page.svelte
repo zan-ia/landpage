@@ -25,8 +25,8 @@
 					contactType: 'sales',
 					telephone: `+${site.whatsapp.phone}`,
 					availableLanguage: ['pt-BR'],
-					url: `https://wa.me/${site.whatsapp.phone}`
-				}
+					url: `https://wa.me/${site.whatsapp.phone}`,
+				},
 			},
 			{
 				'@type': 'WebSite',
@@ -34,9 +34,9 @@
 				url: `${site.site.url}/`,
 				name: site.site.name,
 				inLanguage: 'pt-BR',
-				publisher: { '@id': `${site.site.url}/#organization` }
-			}
-		]
+				publisher: { '@id': `${site.site.url}/#organization` },
+			},
+		],
 	};
 </script>
 
@@ -44,7 +44,7 @@
 	title="ZAN.IA | Sites, Agentes de IA e Fábrica de Mídia"
 	description="Sites, agentes de IA, automação e fábrica de mídia. Tecnologia de ponta e conteúdo de elite com preço acessível. Fale com um especialista."
 	path="/"
-	jsonLd={jsonLd}
+	{jsonLd}
 />
 
 <Hero />

@@ -7,7 +7,7 @@
 		features = [] as string[],
 		metrics = [] as { value: string; unit?: string; label: string }[],
 		featured = false,
-		href = ''
+		href = '',
 	}: {
 		icon?: string;
 		title?: string;
@@ -19,18 +19,14 @@
 		href?: string;
 	} = $props();
 
-	const cardClasses = $derived([
-		'feature-card',
-		'glass-panel',
-		featured ? 'feature-card--featured' : ''
-	].filter(Boolean).join(' '));
+	const cardClasses = $derived(
+		['feature-card', 'glass-panel', featured ? 'feature-card--featured' : '']
+			.filter(Boolean)
+			.join(' '),
+	);
 </script>
 
-<svelte:element
-	this={href ? 'a' : 'div'}
-	href={href || undefined}
-	class={cardClasses}
->
+<svelte:element this={href ? 'a' : 'div'} href={href || undefined} class={cardClasses}>
 	{#if featured}<div class="feature-card__glow"></div>{/if}
 	<div class="feature-card__icon-wrapper">
 		<span class="material-symbols-outlined feature-card__icon">{icon}</span>
@@ -81,7 +77,9 @@
 		border: 1px solid var(--color-primary-a10);
 		position: relative;
 		overflow: hidden;
-		transition: border-color 0.4s, transform 0.3s;
+		transition:
+			border-color 0.4s,
+			transform 0.3s;
 		text-decoration: none;
 		color: inherit;
 	}

@@ -41,7 +41,8 @@
 			<span class="hero__highlight">Agora ao Seu Alcance.</span>
 		</h1>
 		<p class="hero__description">
-			Unimos a experiência de veteranos da indústria à inovação da IA para criar sistemas, automações e mídias integradas com custo-benefício imbatível.
+			Unimos a experiência de veteranos da indústria à inovação da IA para criar sistemas,
+			automações e mídias integradas com custo-benefício imbatível.
 		</p>
 		<div class="hero__cta-wrapper">
 			<a class="hero__cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -175,7 +176,9 @@
 		padding: 16px 32px;
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-glow-primary);
-		transition: box-shadow 0.3s, transform 0.15s;
+		transition:
+			box-shadow 0.3s,
+			transform 0.15s;
 	}
 
 	.hero__cta:hover {
@@ -214,8 +217,13 @@
 	}
 
 	@keyframes discovery-bounce {
-		0%, 100% { transform: translateX(-50%) translateY(0); }
-		50% { transform: translateX(-50%) translateY(4px); }
+		0%,
+		100% {
+			transform: translateX(-50%) translateY(0);
+		}
+		50% {
+			transform: translateX(-50%) translateY(4px);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

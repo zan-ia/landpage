@@ -42,7 +42,14 @@ for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.json'))) {
 }
 
 // 3. Defaults de componentes renderizados dinamicamente
-for (const icon of ['bolt', 'chat', 'smart_toy', 'arrow_forward', 'keyboard_double_arrow_down', 'check_circle']) {
+for (const icon of [
+	'bolt',
+	'chat',
+	'smart_toy',
+	'arrow_forward',
+	'keyboard_double_arrow_down',
+	'check_circle',
+]) {
 	used.add(icon);
 }
 
@@ -56,7 +63,7 @@ const declared = new Set(
 	readFileSync(listPath, 'utf8')
 		.split(/\r?\n/)
 		.map((s) => s.trim())
-		.filter(Boolean)
+		.filter(Boolean),
 );
 
 // 5. Garante que o woff2 self-hosted existe (static/ é copiado para build/)

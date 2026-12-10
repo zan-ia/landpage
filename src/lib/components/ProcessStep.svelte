@@ -2,7 +2,7 @@
 	let {
 		number = '01',
 		title = '',
-		description = ''
+		description = '',
 	}: {
 		number?: string;
 		title?: string;

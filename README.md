@@ -1,5 +1,7 @@
 # ZAN.IA — Landing Institucional
 
+[![CI](https://github.com/zan-ia/landpage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zan-ia/landpage/actions/workflows/ci.yml)
+
 Landing page institucional da Zan.IA: websites e sistemas de IA, agentes/automação
 e fábrica de mídia assistida por IA.
 
@@ -7,17 +9,17 @@ e fábrica de mídia assistida por IA.
 
 ## Stack
 
-| Camada | Tecnologia |
-|--------|-----------|
-| Framework | SvelteKit 5 (Runes) + Vite |
-| Build | `@sveltejs/adapter-static` → `build/` |
-| Estilos | CSS escopado por componente + tokens em `src/lib/app.css` (sem Tailwind) |
-| Fontes/ícones | Self-hosted (woff2) em `static/assets/fonts` |
-| Deploy | GitHub Pages via `.github/workflows/deploy.yml` |
+| Camada        | Tecnologia                                                               |
+| ------------- | ------------------------------------------------------------------------ |
+| Framework     | SvelteKit 5 (Runes) + Vite                                               |
+| Build         | `@sveltejs/adapter-static` → `build/`                                    |
+| Estilos       | CSS escopado por componente + tokens em `src/lib/app.css` (sem Tailwind) |
+| Fontes/ícones | Self-hosted (woff2) em `static/assets/fonts`                             |
+| Deploy        | GitHub Pages via `.github/workflows/deploy.yml`                          |
 
 ## Requisitos
 
-- Node.js >= 22 (mesma versão do CI)
+- Node.js >= 22.13 (mesma versão do CI, definida em `.nvmrc`)
 - npm
 
 ## Setup e desenvolvimento
@@ -29,14 +31,38 @@ npm run dev        # http://localhost:5173
 
 ## Scripts
 
-| Script | Descrição |
-|--------|-----------|
-| `npm run dev` | Servidor de desenvolvimento (HMR) |
-| `npm run build` | Build estático em `build/` |
-| `npm run preview` | Preview local do build |
-| `npm run check` | `svelte-kit sync` + `svelte-check` (TypeScript/Svelte) |
-| `npm run check:icons` | Valida ligaduras usadas vs. subset em `scripts/material-symbols-icons.txt` |
-| `npm run check:watch` | `svelte-check` em watch |
+| Script                 | Descrição                                                                  |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `npm run dev`          | Servidor de desenvolvimento (HMR)                                          |
+| `npm run build`        | Build estático em `build/`                                                 |
+| `npm run preview`      | Preview local do build                                                     |
+| `npm run check`        | `svelte-kit sync` + `svelte-check` (TypeScript/Svelte)                     |
+| `npm run check:icons`  | Valida ligaduras usadas vs. subset em `scripts/material-symbols-icons.txt` |
+| `npm run check:watch`  | `svelte-check` em watch                                                    |
+| `npm run lint`         | ESLint (flat config em `eslint.config.js`)                                 |
+| `npm run format`       | Prettier — escreve a formatação em todo o repositório                      |
+| `npm run format:check` | Prettier — valida a formatação sem alterar arquivos                        |
+| `npm run test:e2e`     | Playwright + axe (smoke de UI, navegação e acessibilidade)                 |
+| `npm run test:e2e:ui`  | Playwright em modo UI (debug local)                                        |
+
+## Qualidade e CI
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em `pull_request`
+e em `push` para `main`, com dois jobs:
+
+- **`check`** — `format:check`, `lint`, `check` (svelte-check), `check:icons` e `build`.
+- **`smoke`** — Playwright em Chromium com axe-core. Roda em PR e `workflow_dispatch`
+  (não em `push`, porque o deploy já faz o build).
+
+Para rodar o smoke localmente (uma vez para baixar o Chromium):
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+O merge em `main` exige os checks `check` e `smoke` verdes — a regra de branch
+protection (ruleset) é aplicada pelo owner do repositório após o primeiro run verde.
 
 ## Estrutura
 
@@ -51,6 +77,8 @@ npm run dev        # http://localhost:5173
 ## Deploy
 
 Push em `main` dispara o workflow de build + deploy para GitHub Pages.
+O workflow usa actions em Node 24 (`checkout@v7`, `setup-node@v7`,
+`upload-pages-artifact@v5`, `deploy-pages@v5`) e a versão do Node definida em `.nvmrc`.
 O domínio customizado (`static/CNAME` → `www.zan.ia.br`) é servido na raiz
 (`BASE_PATH: ''`). Para project page sem domínio customizado, definir
 `BASE_PATH` no workflow conforme o comentário existente.
@@ -60,6 +88,12 @@ O domínio customizado (`static/CNAME` → `www.zan.ia.br`) é servido na raiz
 Todo ícone Material Symbols usado no markup deve estar em
 `scripts/material-symbols-icons.txt` (subset self-hosted). `npm run check:icons`
 falha se faltar ícone.
+
+## Manutenção
+
+- Dependabot ([`.github/dependabot.yml`](.github/dependabot.yml)) abre semanalmente
+  PRs agrupados para dependências npm e GitHub Actions; majors de `svelte`,
+  `@sveltejs/kit`, `vite` e `typescript` são ignorados (exigem migração manual).
 
 ## Harness de agentes
 

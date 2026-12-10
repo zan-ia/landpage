@@ -171,11 +171,7 @@
 		</div>
 		<div class="page-section__grid page-section__grid--4col">
 			{#each sistemas.process.steps as step}
-				<ProcessStep
-					number={step.number}
-					title={step.title}
-					description={step.description}
-				/>
+				<ProcessStep number={step.number} title={step.title} description={step.description} />
 			{/each}
 		</div>
 	</div>
@@ -188,7 +184,7 @@
 	title={sistemas.cta.title}
 	text={sistemas.cta.text}
 	buttonLabel={site.whatsapp.label}
-	whatsappUrl={whatsappUrl}
+	{whatsappUrl}
 	buttonIcon={sistemas.cta.buttonIcon}
 	responseTime={sistemas.cta.responseTime}
 />
@@ -328,7 +324,9 @@
 		background: rgba(186, 242, 255, 0.04);
 		border: 1px solid var(--color-primary-a10);
 		border-radius: var(--radius-md);
-		transition: border-color 0.3s, background 0.3s;
+		transition:
+			border-color 0.3s,
+			background 0.3s;
 	}
 
 	.preview__feature:hover {
@@ -380,7 +378,9 @@
 		border-radius: var(--radius-lg);
 		border: 1px solid var(--color-primary-a10);
 		background: var(--color-surface-container);
-		transition: border-color 0.3s, transform 0.3s;
+		transition:
+			border-color 0.3s,
+			transform 0.3s;
 	}
 
 	.missing-card:hover {
@@ -443,7 +443,9 @@
 		flex-direction: column;
 		gap: 16px;
 		text-align: center;
-		transition: transform 0.3s, border-color 0.3s;
+		transition:
+			transform 0.3s,
+			border-color 0.3s;
 		border: 1px solid var(--color-primary-a08);
 	}
 

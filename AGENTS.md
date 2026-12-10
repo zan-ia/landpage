@@ -33,10 +33,16 @@ Institutional landing page.
 npm run dev      # Development at localhost:5173
 npm run build    # Generates build/ with static output
 npm run preview  # Build preview locally
+npm run lint         # ESLint (flat config)
+npm run format:check # Prettier
+npm run test:e2e     # Playwright + axe (requer npx playwright install chromium)
 # Automatic deploy via GitHub Actions on push to main branch
 # workflow: .github/workflows/deploy.yml
 # Served from: ./build/
 ```
+
+- **Node:** versão única em `.nvmrc` (22) — usada por `setup-node` nos workflows e refletida em `engines` (`>=22.13.0`).
+- **CI:** `.github/workflows/ci.yml` roda em PR (`check` + `smoke`) e em `push` para `main` (só `check`).
 
 ## File Structure
 

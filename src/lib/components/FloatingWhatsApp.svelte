@@ -12,7 +12,7 @@
 	$effect(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		prefersReducedMotion = mq.matches;
-		const handler = () => prefersReducedMotion = mq.matches;
+		const handler = () => (prefersReducedMotion = mq.matches);
 		mq.addEventListener('change', handler);
 		return () => mq.removeEventListener('change', handler);
 	});
@@ -26,7 +26,7 @@
 			([entry]) => {
 				isVisible = !entry.isIntersecting;
 			},
-			{ threshold: 0 }
+			{ threshold: 0 },
 		);
 
 		if (observer) return () => observer.disconnect();
@@ -102,7 +102,10 @@
 		opacity: 0;
 		transform: scale(0.8);
 		pointer-events: none;
-		transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+		transition:
+			opacity 0.3s ease,
+			transform 0.3s ease,
+			box-shadow 0.3s ease;
 	}
 
 	.floating-whatsapp--visible {

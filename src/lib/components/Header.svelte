@@ -41,9 +41,7 @@
 
 	function getHeaderFocusables(): HTMLElement[] {
 		if (!headerEl) return [];
-		return Array.from(
-			headerEl.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-		);
+		return Array.from(headerEl.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
 	}
 
 	function onKeydown(e: KeyboardEvent) {
@@ -142,7 +140,7 @@
 			([entry]) => {
 				scrolled = !entry.isIntersecting;
 			},
-			{ threshold: 0 }
+			{ threshold: 0 },
 		);
 
 		// Fallback (#62): sem IO o header permanece no estado inicial
@@ -153,7 +151,7 @@
 	});
 
 	/** Prefix internal paths with SvelteKit base path. */
-	const resolveHref = (href: string) => href.startsWith('/') ? base + href : href;
+	const resolveHref = (href: string) => (href.startsWith('/') ? base + href : href);
 </script>
 
 <svelte:window onkeydown={onKeydown} />
@@ -177,7 +175,7 @@
 				{@const href = item.label === 'CONTATO' ? contactHref() : resolveHref(item.ref)}
 				{@const isExternal = href.startsWith('https://')}
 				<a
-					href={href}
+					{href}
 					class="header__link"
 					class:header__link--active={isActive(item.ref)}
 					aria-current={isActive(item.ref) ? 'page' : undefined}
@@ -191,7 +189,10 @@
 		<button
 			bind:this={toggleEl}
 			class="header__menu-toggle"
-			onclick={(e) => { e.stopPropagation(); menuOpen = !menuOpen; }}
+			onclick={(e) => {
+				e.stopPropagation();
+				menuOpen = !menuOpen;
+			}}
 			aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
 			aria-expanded={menuOpen}
 			aria-controls={NAV_ID}
@@ -204,12 +205,7 @@
 </header>
 
 {#if menuOpen}
-	<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-	<div
-		class="header__overlay"
-		aria-hidden="true"
-		onclick={() => closeMenu(true)}
-	></div>
+	<div class="header__overlay" aria-hidden="true" onclick={() => closeMenu(true)}></div>
 {/if}
 
 <style>
@@ -230,7 +226,9 @@
 		backdrop-filter: blur(24px);
 		-webkit-backdrop-filter: blur(24px);
 		border-bottom: 1px solid var(--color-outline-variant-a15);
-		transition: background 0.3s, box-shadow 0.3s;
+		transition:
+			background 0.3s,
+			box-shadow 0.3s;
 	}
 
 	.header--scrolled {
@@ -331,7 +329,9 @@
 		padding: 8px 12px;
 		border-radius: var(--radius-full);
 		text-decoration: none;
-		transition: opacity 0.2s, background 0.2s;
+		transition:
+			opacity 0.2s,
+			background 0.2s;
 	}
 
 	.header__link:hover {

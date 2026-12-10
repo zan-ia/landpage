@@ -9,7 +9,8 @@
 		</div>
 		<h2 class="differential__title">Alta Tecnologia não precisa ser cara.</h2>
 		<p class="differential__text">
-			Quebramos a barreira do preço. Democratizamos o acesso à Deep Tech com soluções ultra avançadas por valores extremamente acessíveis.
+			Quebramos a barreira do preço. Democratizamos o acesso à Deep Tech com soluções ultra
+			avançadas por valores extremamente acessíveis.
 		</p>
 		<div class="differential__tags">
 			<span class="differential__tag">
