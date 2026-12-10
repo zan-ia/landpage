@@ -4,14 +4,16 @@
 	import PageHero from '$lib/components/PageHero.svelte';
 	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import PageCTA from '$lib/components/PageCTA.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 
 	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 </script>
 
-<svelte:head>
-	<title>Agentes & Automação | ZAN.IA</title>
-	<meta name="description" content="Agentes e automação de próxima geração. Força de trabalho digital inteligente 24/7 para atendimento, vendas e gestão operacional com IA preditiva." />
-</svelte:head>
+<Seo
+	title="Agentes & Automação | ZAN.IA"
+	description="Agentes e automação de próxima geração. Força de trabalho digital inteligente 24/7 para atendimento, vendas e gestão operacional com IA preditiva."
+	path="/agentes"
+/>
 
 <!-- ═══════════════════════════════════════════ -->
 <!-- HERO                                        -->
