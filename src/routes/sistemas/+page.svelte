@@ -5,14 +5,16 @@
 	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import ProcessStep from '$lib/components/ProcessStep.svelte';
 	import PageCTA from '$lib/components/PageCTA.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 
 	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 </script>
 
-<svelte:head>
-	<title>Sites & Landing Pages | ZAN.IA</title>
-	<meta name="description" content="Sites modernos e landing pages que colocam seu negócio no mapa. Presença digital para pequenos e médios negócios. Apareça no Google, Facebook e Instagram." />
-</svelte:head>
+<Seo
+	title="Sites & Landing Pages | ZAN.IA"
+	description="Sites modernos e landing pages que colocam seu negócio no mapa. Presença digital para pequenos e médios negócios. Apareça no Google, Facebook e Instagram."
+	path="/sistemas"
+/>
 
 <!-- ═══════════════════════════════════════════ -->
 <!-- HERO                                        -->

@@ -5,14 +5,16 @@
 	import FeatureCard from '$lib/components/FeatureCard.svelte';
 	import ProcessStep from '$lib/components/ProcessStep.svelte';
 	import PageCTA from '$lib/components/PageCTA.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 
 	const whatsappUrl = `https://wa.me/${site.whatsapp.phone}?text=${encodeURIComponent(site.whatsapp.message)}`;
 </script>
 
-<svelte:head>
-	<title>Fábrica de Mídia IA | ZAN.IA</title>
-	<meta name="description" content="Fábrica de Mídia IA: produção cinematográfica Supervisionada. E-books, Audiobooks, Podcasts e Vídeos Dark gerados por IA com supervisão de especialistas veteranos." />
-</svelte:head>
+<Seo
+	title="Fábrica de Mídia IA | ZAN.IA"
+	description="Fábrica de Mídia IA: produção cinematográfica supervisionada. E-books, audiobooks, podcasts e vídeos dark gerados por IA com especialistas."
+	path="/fabrica-midia"
+/>
 
 <!-- ═══════════════════════════════════════════ -->
 <!-- HERO                                        -->
