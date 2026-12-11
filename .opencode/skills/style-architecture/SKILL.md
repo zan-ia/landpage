@@ -60,8 +60,8 @@ Globally defined in `src/lib/app.css`:
 ```css
 .glass-panel {
   background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--color-primary-a10);
   border-radius: var(--radius-lg);
 }
@@ -71,6 +71,10 @@ Globally defined in `src/lib/app.css`:
   border-radius: var(--radius-xl);
 }
 ```
+
+> **Ordem importa (#88):** declare `-webkit-backdrop-filter` **antes** de `backdrop-filter`. O
+> minificador do Vite 8 (Lightning CSS) colapsa o par mantendo a última declaração; com a padrão
+> por último, o build emite as duas. `npm run check:css` valida o build.
 
 ### Usage in components
 

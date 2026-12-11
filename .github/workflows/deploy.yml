@@ -39,6 +39,9 @@ jobs:
           BASE_PATH: ''
         run: npm run build
 
+      - name: Check CSS prefix contract
+        run: npm run check:css
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

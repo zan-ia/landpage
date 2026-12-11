@@ -38,6 +38,7 @@ npm run dev        # http://localhost:5173
 | `npm run preview`      | Preview local do build                                                     |
 | `npm run check`        | `svelte-kit sync` + `svelte-check` (TypeScript/Svelte)                     |
 | `npm run check:icons`  | Valida ligaduras usadas vs. subset em `scripts/material-symbols-icons.txt` |
+| `npm run check:css`    | Valida o contrato prefixado/padrão de `backdrop-filter` no build           |
 | `npm run check:watch`  | `svelte-check` em watch                                                    |
 | `npm run lint`         | ESLint (flat config em `eslint.config.js`)                                 |
 | `npm run format`       | Prettier — escreve a formatação em todo o repositório                      |
@@ -50,7 +51,7 @@ npm run dev        # http://localhost:5173
 O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em `pull_request`
 e em `push` para `main`, com dois jobs:
 
-- **`check`** — `format:check`, `lint`, `check` (svelte-check), `check:icons` e `build`.
+- **`check`** — `format:check`, `lint`, `check` (svelte-check), `check:icons`, `build` e `check:css`.
 - **`smoke`** — Playwright em Chromium com axe-core. Roda em PR e `workflow_dispatch`
   (não em `push`, porque o deploy já faz o build).
 

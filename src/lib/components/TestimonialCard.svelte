@@ -60,9 +60,10 @@
 		padding: 32px;
 		/* 18 cards no carrossel: cada backdrop-filter cria uma camada de composição
 		   durante o scroll. O fundo atrás do carrossel é uniforme (dark surface),
-		   então o blur não agrega — o vidro é definido por borda + transparência. */
-		backdrop-filter: none;
+		   então o blur não agrega — o vidro é definido por borda + transparência.
+		   Prefixo primeiro e padrão por último: o Lightning CSS mantém a última (#88). */
 		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 		flex-shrink: 0;
 		width: min(350px, 80vw);
 		user-select: none;
