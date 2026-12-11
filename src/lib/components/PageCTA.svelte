@@ -17,13 +17,18 @@
 </script>
 
 <section class="page-cta" id="contato">
-	<div class="page-cta__card glass-panel">
+	<div class="page-cta__card glass-panel glass-panel--elevated">
 		<h2 class="page-cta__title">{title}</h2>
 		{#if text}
 			<p class="page-cta__text">{text}</p>
 		{/if}
 		{#if buttonLabel && whatsappUrl}
-			<a class="page-cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+			<a
+				class="btn btn--whatsapp btn--lg"
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				<span class="material-symbols-outlined">{buttonIcon}</span>
 				{buttonLabel}
 			</a>
@@ -36,15 +41,20 @@
 
 <style>
 	.page-cta {
-		padding: 80px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
 		text-align: center;
+	}
+
+	@media (min-width: 768px) {
+		.page-cta {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.page-cta__card {
 		max-width: 36rem;
 		margin: 0 auto;
 		padding: 48px 32px;
-		border-radius: var(--radius-xl);
 		border-top: 4px solid var(--color-primary-container);
 		box-shadow: var(--shadow-glow-primary);
 		display: flex;
@@ -68,28 +78,6 @@
 		line-height: var(--line-height-body-md);
 	}
 
-	.page-cta__button {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		background: var(--color-whatsapp);
-		color: var(--color-on-whatsapp);
-		font-family: var(--font-display);
-		font-size: var(--font-size-headline-md);
-		font-weight: var(--font-weight-semibold);
-		padding: 18px 32px;
-		border-radius: var(--radius-sm);
-		text-decoration: none;
-		transition:
-			transform 0.2s,
-			box-shadow 0.3s;
-		box-shadow: var(--shadow-whatsapp);
-	}
-
-	.page-cta__button:hover {
-		transform: scale(1.04);
-	}
-
 	.page-cta__response-time {
 		font-family: var(--font-code);
 		font-size: var(--font-size-label-sm);
@@ -104,7 +92,9 @@
 
 	@media (max-width: 767px) {
 		.page-cta {
-			padding-bottom: calc(80px + var(--fab-clearance) + env(safe-area-inset-bottom, 0px));
+			padding-bottom: calc(
+				var(--section-padding) + var(--fab-clearance) + env(safe-area-inset-bottom, 0px)
+			);
 		}
 	}
 </style>

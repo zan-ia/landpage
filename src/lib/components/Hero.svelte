@@ -45,9 +45,14 @@
 			automações e mídias integradas com custo-benefício imbatível.
 		</p>
 		<div class="hero__cta-wrapper">
-			<a class="hero__cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+			<a
+				class="btn btn--primary btn--lg"
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				Falar com Especialista
-				<span class="material-symbols-outlined hero__cta-icon">chat</span>
+				<span class="material-symbols-outlined">chat</span>
 			</a>
 		</div>
 	</div>
@@ -66,9 +71,14 @@
 		align-items: center;
 		justify-content: center;
 		text-align: center;
-		padding-left: var(--spacing-margin-mobile);
-		padding-right: var(--spacing-margin-mobile);
+		padding-inline: var(--content-gutter);
 		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.hero {
+			padding-inline: var(--content-gutter-desktop);
+		}
 	}
 
 	.hero__bg {
@@ -162,39 +172,6 @@
 
 	.hero__cta-wrapper {
 		padding-top: 32px;
-	}
-
-	.hero__cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		background: var(--color-primary-container);
-		color: var(--color-on-primary-container);
-		font-family: var(--font-display);
-		font-size: var(--font-size-headline-md);
-		font-weight: 700;
-		padding: 16px 32px;
-		border-radius: var(--radius-md);
-		box-shadow: var(--shadow-glow-primary);
-		transition:
-			box-shadow 0.3s,
-			transform 0.15s;
-	}
-
-	.hero__cta:hover {
-		box-shadow: var(--shadow-glow-primary-hover);
-	}
-
-	.hero__cta:active {
-		transform: scale(0.95);
-	}
-
-	.hero__cta-icon {
-		transition: transform 0.3s;
-	}
-
-	.hero__cta:hover .hero__cta-icon {
-		transform: translateX(4px);
 	}
 
 	.hero__discovery {

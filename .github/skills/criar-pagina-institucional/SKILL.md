@@ -45,7 +45,7 @@ Generates a new Svelte component or route following the landing page design syst
 
 | Component | Class | Description |
 |---|---|---|
-| **Glass Panel** | `.glass-panel` | Global in `app.css` — blur(24px), subtle border |
+| **Glass Panel** | `.glass-panel` | Global in `app.css` — blur(12px), border + radius |
 | **Material Icon** | `<span class="material-symbols-outlined">name</span>` | Google Material Symbols |
 | **Card Grid** | CSS grid 3 cols (responsive) | `grid-template-columns: repeat(3, 1fr)` |
 

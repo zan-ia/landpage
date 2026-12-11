@@ -159,8 +159,11 @@ Return ONLY this information (the orchestrator will use it to decide next steps)
 ### Global Classes (app.css)
 | Class | Use |
 |--------|-----|
-| `.glass-panel` | Cards with backdrop-filter |
-| `.glass-panel-light` | Lighter variant |
+| `.glass-panel` | Glass cards (blur + border + radius) |
+| `.glass-panel--elevated` | Highlight glass cards (border a20 + radius xl) |
+| `.btn` | Base button utility (pair with one fill) |
+| `.btn--primary` | Brand cyan CTA |
+| `.btn--ghost` | Transparent bordered CTA |
+| `.btn--whatsapp` | Green CTA — WhatsApp links only |
+| `.btn--lg` | Large button size |
 | `.scanning-line` | Decorative scan line |
-| `.electric-glow` | Primary glow shadow |
-| `.animate-pulse-glow` | Pulse animation |

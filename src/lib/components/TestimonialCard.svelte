@@ -58,9 +58,6 @@
 		flex-direction: column;
 		gap: 24px;
 		padding: 32px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-primary-a10);
-		background: rgba(255, 255, 255, 0.03);
 		/* 18 cards no carrossel: cada backdrop-filter cria uma camada de composição
 		   durante o scroll. O fundo atrás do carrossel é uniforme (dark surface),
 		   então o blur não agrega — o vidro é definido por borda + transparência. */

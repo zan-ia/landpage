@@ -98,12 +98,12 @@ Use the **component__element--modifier** pattern with kebab-case.
 | Component | Prefix | Example |
 |-----------|---------|---------|
 | **Header** | `.header__*` | `.header__nav`, `.header__logo` |
-| **Hero** | `.hero__*` | `.hero__title`, `.hero__cta` |
+| **Hero** | `.hero__*` | `.hero__title`, `.hero__badge` |
 | **Solutions** | `.solutions__*` | `.solutions__grid`, `.solutions__card` |
 | **Authority** | `.authority__*` | `.authority__counter` |
 | **Differential** | `.differential__*` | `.differential__item` |
 | **Testimonials** | `.testimonials__*` / `.testimonial__*` | `.testimonial__card` |
-| **CTA** | `.cta__*` | `.cta__button` |
+| **CTA** | `.cta__*` (layout) | botão usa utilitários globais `.btn*` |
 | **Footer** | `.footer__*` | `.footer__link` |
 
 ## 4. Glass Panel (Global Component)
@@ -112,10 +112,10 @@ Defined in `src/lib/app.css`:
 
 ```css
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(186, 242, 255, 0.1);
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-primary-a10);
   border-radius: var(--radius-lg);
 }
 ```
@@ -189,10 +189,10 @@ Keep specificity low. Svelte's scoped CSS already adds a unique hash, preventing
 
 ```css
 /* ✅ Correct — direct class */
-.hero__cta { }
+.hero__title { }
 
 /* ❌ Avoid — unnecessary nesting */
-section .hero .hero__container .hero__cta { }
+section .hero .hero__container .hero__title { }
 ```
 
 ### Prohibitions

@@ -73,8 +73,6 @@
 		flex-direction: column;
 		gap: 20px;
 		padding: 32px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-primary-a10);
 		position: relative;
 		overflow: hidden;
 		transition:

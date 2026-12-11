@@ -174,7 +174,7 @@
 		width: 100%;
 		max-width: var(--spacing-container-max);
 		z-index: 50;
-		padding: 16px var(--spacing-margin-mobile);
+		padding: 16px var(--content-gutter);
 		min-height: var(--header-height);
 		display: flex;
 		justify-content: space-between;
@@ -204,7 +204,7 @@
 
 	@media (min-width: 768px) {
 		.header {
-			padding: 16px var(--spacing-margin-desktop);
+			padding: 16px var(--content-gutter-desktop);
 		}
 	}
 

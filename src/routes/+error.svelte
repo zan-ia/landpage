@@ -14,7 +14,7 @@
 </svelte:head>
 
 <section class="error-page" aria-labelledby="error-title">
-	<div class="error-page__card glass-panel">
+	<div class="error-page__card glass-panel glass-panel--elevated">
 		<span class="material-symbols-outlined error-page__icon" aria-hidden="true">search_off</span>
 		<p class="error-page__code">{page.status}</p>
 		<h1 id="error-title" class="error-page__title">
@@ -26,13 +26,8 @@
 				: 'Não foi possível carregar esta página. Tente novamente ou volte ao início.'}
 		</p>
 		<div class="error-page__actions">
-			<a class="error-page__cta error-page__cta--primary" href="{base}/">Voltar ao início</a>
-			<a
-				class="error-page__cta error-page__cta--secondary"
-				href={whatsappUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
+			<a class="btn btn--primary" href="{base}/">Voltar ao início</a>
+			<a class="btn btn--ghost" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
 				Falar com especialista
 			</a>
 		</div>
@@ -45,14 +40,19 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 120px var(--spacing-margin-mobile) 80px;
+		padding: 120px var(--content-gutter) 80px;
+	}
+
+	@media (min-width: 768px) {
+		.error-page {
+			padding-inline: var(--content-gutter-desktop);
+		}
 	}
 
 	.error-page__card {
 		max-width: 36rem;
 		width: 100%;
 		padding: 48px 32px;
-		border-radius: var(--radius-xl);
 		border-top: 4px solid var(--color-primary-container);
 		box-shadow: var(--shadow-glow-primary);
 		display: flex;
@@ -95,44 +95,6 @@
 		justify-content: center;
 		gap: 12px;
 		margin-top: 8px;
-	}
-
-	.error-page__cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 14px 28px;
-		border-radius: var(--radius-sm);
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-md);
-		font-weight: var(--font-weight-semibold);
-		text-decoration: none;
-		transition:
-			transform 0.2s,
-			box-shadow 0.3s;
-	}
-
-	.error-page__cta:hover {
-		transform: translateY(-2px);
-	}
-
-	.error-page__cta--primary {
-		background: var(--color-primary-container);
-		color: var(--color-on-primary-container);
-		box-shadow: var(--shadow-glow-primary);
-	}
-
-	.error-page__cta--primary:hover {
-		box-shadow: var(--shadow-glow-primary-hover);
-	}
-
-	.error-page__cta--secondary {
-		border: 1px solid var(--color-outline-variant);
-		color: var(--color-on-surface);
-	}
-
-	.error-page__cta--secondary:hover {
-		border-color: var(--color-primary-container);
 	}
 
 	@media (min-width: 768px) {

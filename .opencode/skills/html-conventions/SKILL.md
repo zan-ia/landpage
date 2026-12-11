@@ -198,7 +198,12 @@ Mandatory order in `<head>`:
 </a>
 
 <!-- ✅ CTA como link, não como div clicável -->
-<a href="https://wa.me/5511999999999" class="cta__button glass-panel">
+<a
+  href="https://wa.me/5511999999999"
+  class="btn btn--whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+>
   Iniciar Projeto
 </a>
 ```

@@ -27,13 +27,13 @@
 <style>
 	.footer {
 		width: 100%;
-		padding: 48px var(--spacing-margin-mobile);
+		padding: 48px var(--content-gutter);
 		border-top: 1px solid var(--color-outline-variant-a10);
 	}
 
 	@media (min-width: 768px) {
 		.footer {
-			padding: 48px var(--spacing-margin-desktop);
+			padding: 48px var(--content-gutter-desktop);
 		}
 	}
 

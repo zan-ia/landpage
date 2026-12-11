@@ -10,7 +10,7 @@
 	} = $props();
 </script>
 
-<div class="stack-card glass-panel-light">
+<div class="stack-card glass-panel">
 	<div class="stack-card__icon-wrapper">
 		<span class="material-symbols-outlined stack-card__icon">{icon}</span>
 	</div>
@@ -21,7 +21,6 @@
 <style>
 	.stack-card {
 		padding: 32px;
-		border-radius: var(--radius-lg);
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
@@ -29,7 +28,6 @@
 		transition:
 			transform 0.3s,
 			border-color 0.3s;
-		border: 1px solid var(--color-primary-a08);
 	}
 
 	.stack-card:hover {

@@ -3,7 +3,7 @@
 		<div class="differential__header-line"></div>
 		<span class="differential__header-label">Diferencial</span>
 	</div>
-	<div class="differential__card glass-panel">
+	<div class="differential__card glass-panel glass-panel--elevated">
 		<div class="differential__icon-wrapper">
 			<span class="material-symbols-outlined differential__icon">verified_user</span>
 		</div>
@@ -32,7 +32,7 @@
 <style>
 	.differential {
 		position: relative;
-		padding: 96px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
 		overflow: hidden;
 		background: linear-gradient(
 			135deg,
@@ -42,12 +42,24 @@
 		);
 	}
 
+	@media (min-width: 768px) {
+		.differential {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
+	}
+
 	.differential__header {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 12px;
-		margin-bottom: 48px;
+		margin-bottom: var(--section-header-gap);
+	}
+
+	@media (min-width: 768px) {
+		.differential__header {
+			margin-bottom: var(--section-header-gap-desktop);
+		}
 	}
 
 	.differential__header-line {
@@ -72,8 +84,6 @@
 		margin: 0 auto;
 		text-align: center;
 		padding: 48px;
-		border-radius: var(--radius-xl);
-		border: 1px solid var(--color-primary-a20);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
