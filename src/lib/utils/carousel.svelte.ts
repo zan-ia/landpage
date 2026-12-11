@@ -16,9 +16,11 @@
  *   devolve o próprio cleanup (timers, listeners, observers, rAF).
  * - não é um componente: a regra de < 300 linhas do AGENTS vale para
  *   componentes Svelte, não para este módulo.
- * - no resize, o índice restaurado vem do destino pendente (`#targetRealIndex`,
- *   saltos programáticos) ou da geometria viva dos cards (`#indexAtLeftEdge`) —
- *   nunca de `scrollLeft ÷ step`, que fica inconsistente com o scroll anchoring.
+ * - no resize, o índice restaurado vem do destino pendente (`#targetRealIndex`)
+ *   em saltos de navegação/snap (dot/teclado/autoplay/snap pós-drag) ou da
+ *   geometria viva dos cards (`#indexAtLeftEdge`) em saltos de boundary do loop
+ *   e durante um drag — nunca de `scrollLeft ÷ step`, que fica inconsistente
+ *   com o scroll anchoring.
  */
 import { tick } from 'svelte';
 import { createIntersectionObserver } from '$lib/utils/intersection-observer';
@@ -105,13 +107,18 @@ export class CarouselController {
 	#lastMoveX = 0;
 	#lastMoveTime = 0;
 	#isJumping = false;
+	// Salto de boundary do loop infinito: reposicionamento instantâneo, sem
+	// destino próprio. No resize, o índice vem da geometria viva, não do alvo.
+	#isBoundaryJump = false;
 	#autoPlayTimer: ReturnType<typeof setTimeout> | undefined;
 	#scrollFrameId: number | undefined;
 	#scrollLeftMax = 0;
 	#jumpFallbackTimer: ReturnType<typeof setTimeout> | undefined;
 	#initDone = false;
-	// Destino do último salto programático (dot/teclado/autoplay/drag). Fonte da
-	// verdade do índice quando um resize chega no meio do scroll.
+	// Destino do último salto de navegação/snap (dot/teclado/autoplay/drag).
+	// É o destino do movimento animado — nunca o alvo de um salto de boundary
+	// do loop, que não tem destino próprio. Fonte da verdade do índice quando um
+	// resize chega no meio de um scroll animado.
 	#targetRealIndex = 0;
 
 	constructor(options: CarouselOptions) {
@@ -248,14 +255,14 @@ export class CarouselController {
 		const newCardsPerView = Math.max(1, Math.floor(availableWidth / newStep));
 
 		if (newStep !== this.step || newCardsPerView !== this.cardsPerView) {
-			// O índice é capturado antes de `step` mudar: durante um salto
-			// programático o destino manda; fora dele vale o card ancorado à
-			// esquerda na geometria atual. `realIndex` (scrollLeft ÷ step antigo)
-			// fica inválido no resize — o scroll anchoring reescreve o scrollLeft
-			// no espaço de coordenadas do step novo.
-			const savedIndex = this.#isJumping
-				? this.#targetRealIndex
-				: this.#indexAtLeftEdge(carouselEl);
+			// O índice é capturado antes de `step` mudar. Saltos de navegação/snap
+			// têm destino conhecido e usam `#targetRealIndex`; saltos de boundary
+			// do loop e um drag ativo não têm destino próprio — nesses casos a
+			// geometria viva (pós-layout e pós-anchoring) é o card visível.
+			const savedIndex =
+				this.#isJumping && !this.#isBoundaryJump && !this.isDragging
+					? this.#targetRealIndex
+					: this.#indexAtLeftEdge(carouselEl);
 			this.step = newStep;
 			this.cardsPerView = newCardsPerView;
 
@@ -313,6 +320,7 @@ export class CarouselController {
 
 		this.#targetRealIndex = index;
 		const target = (this.blockLen + index) * this.step;
+		this.#isBoundaryJump = false;
 		this.#isJumping = true;
 		carouselEl.scrollTo({
 			left: target,
@@ -358,6 +366,7 @@ export class CarouselController {
 		// Block 1 → jump to block 2
 		if (currentScroll < blockWidth) {
 			this.#isJumping = true;
+			this.#isBoundaryJump = true;
 			this.noSnap = true;
 			const newScroll = currentScroll + blockWidth;
 			carouselEl.scrollLeft = newScroll;
@@ -365,6 +374,7 @@ export class CarouselController {
 
 			const releaseJump = () => {
 				this.#isJumping = false;
+				this.#isBoundaryJump = false;
 				this.noSnap = false;
 			};
 			requestAnimationFrame(releaseJump);
@@ -374,6 +384,7 @@ export class CarouselController {
 		// Block 3 → jump to block 2
 		else if (currentScroll >= 2 * blockWidth) {
 			this.#isJumping = true;
+			this.#isBoundaryJump = true;
 			this.noSnap = true;
 			const newScroll = currentScroll - blockWidth;
 			carouselEl.scrollLeft = newScroll;
@@ -381,6 +392,7 @@ export class CarouselController {
 
 			const releaseJump = () => {
 				this.#isJumping = false;
+				this.#isBoundaryJump = false;
 				this.noSnap = false;
 			};
 			requestAnimationFrame(releaseJump);
@@ -452,6 +464,7 @@ export class CarouselController {
 		this.#announceSlide(targetReal);
 
 		// Smooth scroll to target
+		this.#isBoundaryJump = false;
 		this.#isJumping = true;
 		this.noSnap = true;
 		carouselEl.scrollTo({ left: targetIdx * this.step, behavior: 'smooth' });
