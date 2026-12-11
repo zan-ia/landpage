@@ -16,6 +16,9 @@
  *   devolve o próprio cleanup (timers, listeners, observers, rAF).
  * - não é um componente: a regra de < 300 linhas do AGENTS vale para
  *   componentes Svelte, não para este módulo.
+ * - no resize, o índice restaurado vem do destino pendente (`#targetRealIndex`,
+ *   saltos programáticos) ou da geometria viva dos cards (`#indexAtLeftEdge`) —
+ *   nunca de `scrollLeft ÷ step`, que fica inconsistente com o scroll anchoring.
  */
 import { tick } from 'svelte';
 import { createIntersectionObserver } from '$lib/utils/intersection-observer';
@@ -107,6 +110,9 @@ export class CarouselController {
 	#scrollLeftMax = 0;
 	#jumpFallbackTimer: ReturnType<typeof setTimeout> | undefined;
 	#initDone = false;
+	// Destino do último salto programático (dot/teclado/autoplay/drag). Fonte da
+	// verdade do índice quando um resize chega no meio do scroll.
+	#targetRealIndex = 0;
 
 	constructor(options: CarouselOptions) {
 		this.#items = options.items;
@@ -242,7 +248,14 @@ export class CarouselController {
 		const newCardsPerView = Math.max(1, Math.floor(availableWidth / newStep));
 
 		if (newStep !== this.step || newCardsPerView !== this.cardsPerView) {
-			const savedIndex = this.realIndex;
+			// O índice é capturado antes de `step` mudar: durante um salto
+			// programático o destino manda; fora dele vale o card ancorado à
+			// esquerda na geometria atual. `realIndex` (scrollLeft ÷ step antigo)
+			// fica inválido no resize — o scroll anchoring reescreve o scrollLeft
+			// no espaço de coordenadas do step novo.
+			const savedIndex = this.#isJumping
+				? this.#targetRealIndex
+				: this.#indexAtLeftEdge(carouselEl);
 			this.step = newStep;
 			this.cardsPerView = newCardsPerView;
 
@@ -254,6 +267,31 @@ export class CarouselController {
 				this.scrollLeft = this.el.scrollLeft;
 			});
 		}
+	}
+
+	/**
+	 * Índice real do card cuja borda esquerda está mais próxima da borda esquerda
+	 * visível do carrossel. Lê a geometria viva do DOM (mesmo snapshot de layout
+	 * do ResizeObserver), sem depender de `scrollLeft`/`step` — imune ao scroll
+	 * anchoring que acompanha o resize.
+	 */
+	#indexAtLeftEdge(carouselEl: HTMLElement): number {
+		const cards = carouselEl.querySelectorAll<HTMLElement>(this.#cardSelector);
+		if (!cards.length) return 0;
+
+		const containerLeft = carouselEl.getBoundingClientRect().left;
+		let nearest = 0;
+		let nearestDistance = Number.POSITIVE_INFINITY;
+
+		for (let i = 0; i < cards.length; i += 1) {
+			const distance = Math.abs(cards[i].getBoundingClientRect().left - containerLeft);
+			if (distance < nearestDistance) {
+				nearestDistance = distance;
+				nearest = i;
+			}
+		}
+
+		return nearest % this.total;
 	}
 
 	// ── Anúncio apenas manual (aria-live) ──
@@ -273,6 +311,7 @@ export class CarouselController {
 
 		if (manual) this.#announceSlide(index);
 
+		this.#targetRealIndex = index;
 		const target = (this.blockLen + index) * this.step;
 		this.#isJumping = true;
 		carouselEl.scrollTo({
@@ -409,6 +448,7 @@ export class CarouselController {
 
 		// Anuncia o slide de destino (o texto é o destino, não o frame intermediário)
 		const targetReal = (((targetIdx % this.blockLen) + this.blockLen) % this.blockLen) % this.total;
+		this.#targetRealIndex = targetReal;
 		this.#announceSlide(targetReal);
 
 		// Smooth scroll to target

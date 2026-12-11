@@ -13,6 +13,37 @@ const activeDot = (page: Page): Promise<number> =>
 const scrollLeft = (page: Page): Promise<number> =>
 	page.locator('#testimonials-carousel').evaluate((el) => el.scrollLeft);
 
+/** Aguarda o carrossel parar (4 frames com scrollLeft estável) — garante scrollend e rAFs drenados. */
+const waitForScrollSettle = (page: Page): Promise<void> =>
+	page.locator('#testimonials-carousel').evaluate(
+		(el) =>
+			new Promise<void>((resolve) => {
+				let last = el.scrollLeft;
+				let stable = 0;
+				const tick = (): void => {
+					if (el.scrollLeft === last) stable += 1;
+					else {
+						stable = 0;
+						last = el.scrollLeft;
+					}
+					if (stable >= 4) {
+						resolve();
+						return;
+					}
+					requestAnimationFrame(tick);
+				};
+				requestAnimationFrame(tick);
+			}),
+	);
+
+/** Step medido na geometria atual (card + gap), sem hardcode. */
+const measureStep = (page: Page): Promise<number> =>
+	page.locator('#testimonials-carousel').evaluate((el) => {
+		const card = el.querySelector('.testimonial__card') as HTMLElement;
+		const gap = parseFloat(getComputedStyle(el).columnGap) || 24;
+		return card.offsetWidth + gap;
+	});
+
 test.describe('carrossel de depoimentos', () => {
 	// Anti-flake: mouse fora da seção (o pointer over a seção pausa o autoplay).
 	test.beforeEach(async ({ page }) => {
@@ -93,11 +124,7 @@ test.describe('carrossel de depoimentos', () => {
 		expect(box).not.toBeNull();
 		if (!box) return;
 
-		const step = await carousel.evaluate((el) => {
-			const card = el.querySelector('.testimonial__card') as HTMLElement;
-			const gap = parseFloat(getComputedStyle(el).columnGap) || 24;
-			return card.offsetWidth + gap;
-		});
+		const step = await measureStep(page);
 
 		const before = await scrollLeft(page);
 		const centerY = box.y + box.height / 2;
@@ -135,6 +162,33 @@ test.describe('carrossel de depoimentos', () => {
 		await expect(page.locator('.testimonials__dot').nth(3)).toHaveClass(
 			/testimonials__dot--active/,
 		);
+	});
+
+	test('resize deferido após o smooth scroll preserva o índice', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		const stepBefore = await measureStep(page);
+
+		await page.getByRole('button', { name: 'Depoimento 4', exact: true }).click();
+		await expect(page.locator('.testimonials__dot').nth(3)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+
+		// Timing do bug: o resize chega DEPOIS que o smooth scroll assentou
+		// (`#isJumping` já liberado), na janela em que o scroll anchoring move o
+		// scrollLeft antes do callback do ResizeObserver.
+		await waitForScrollSettle(page);
+
+		await page.setViewportSize({ width: 480, height: 800 });
+		const stepAfter = await measureStep(page);
+		expect(stepAfter).not.toBe(stepBefore); // garante que o restore realmente rodou
+
+		await expect(page.locator('.testimonials__dot').nth(3)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+
+		// O card 4 fica alinhado à esquerda: scrollLeft ≈ 9 × step novo.
+		const indexAtLeftEdge = Math.round((await scrollLeft(page)) / stepAfter) % TOTAL;
+		expect(indexAtLeftEdge).toBe(3);
 	});
 });
 
