@@ -64,6 +64,19 @@ npm run test:e2e
 O merge em `main` exige os checks `check` e `smoke` verdes — a regra de branch
 protection (ruleset) é aplicada pelo owner do repositório após o primeiro run verde.
 
+## Suporte de navegadores e limitações conhecidas
+
+O site funciona em navegadores modernos (evergreen), com `IntersectionObserver`
+nativo. Em ambientes que removem essa API (WebViews embarcadas, navegadores
+antigos ou um contexto que apague `window.IntersectionObserver` antes do boot),
+o app hidrata e os fallbacks dos componentes funcionam, mas o prefetch do
+SvelteKit emite **1 erro de página por carregamento** e a navegação SPA degrada
+para full reload. É uma limitação upstream, sem workaround local por decisão —
+um stub mascararia os fallbacks dos componentes.
+
+Detalhes, reprodução e monitoramento:
+[`docs/UPSTREAM-LIMITATIONS.md`](docs/UPSTREAM-LIMITATIONS.md).
+
 ## Estrutura
 
 - `src/lib/components/` — componentes Svelte com `<style>` escopado
