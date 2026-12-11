@@ -110,8 +110,8 @@
 			gap: 4px;
 			padding: 96px 24px 32px;
 			background: rgba(12, 19, 36, 0.98);
-			backdrop-filter: blur(24px);
 			-webkit-backdrop-filter: blur(24px);
+			backdrop-filter: blur(24px);
 			border-left: 1px solid var(--color-outline-variant-a15);
 			transform: translateX(100%);
 			visibility: hidden;

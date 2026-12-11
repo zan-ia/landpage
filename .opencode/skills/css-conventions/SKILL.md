@@ -119,8 +119,8 @@ Defined in `src/lib/app.css` — base + elevated modifier:
 ```css
 .glass-panel {
   background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--color-primary-a10);
   border-radius: var(--radius-lg);
 }
@@ -130,6 +130,10 @@ Defined in `src/lib/app.css` — base + elevated modifier:
   border-radius: var(--radius-xl);
 }
 ```
+
+> **Ordem importa (#88):** declare `-webkit-backdrop-filter` **antes** de `backdrop-filter`. O
+> minificador do Vite 8 (Lightning CSS) colapsa o par mantendo a última declaração; com a padrão
+> por último, o build emite as duas. `npm run check:css` valida o build.
 
 Use the `.glass-panel` class in Svelte components; add `glass-panel--elevated` for highlight cards (CTA, PageCTA, error, Differential, fusion):
 

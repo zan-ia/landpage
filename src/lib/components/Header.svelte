@@ -180,8 +180,8 @@
 		justify-content: space-between;
 		align-items: center;
 		background: rgba(12, 19, 36, 0.8);
-		backdrop-filter: blur(24px);
 		-webkit-backdrop-filter: blur(24px);
+		backdrop-filter: blur(24px);
 		border-bottom: 1px solid var(--color-outline-variant-a15);
 		transition:
 			background 0.3s,
