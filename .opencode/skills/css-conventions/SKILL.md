@@ -54,7 +54,13 @@ Each Svelte component has its own `<style>` with automatic scoping. **Do not** p
 
 <style>
   .hero {
-    padding: 96px var(--spacing-margin-mobile);
+    padding: var(--section-padding) var(--content-gutter);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+    }
   }
   .hero__title {
     font-family: var(--font-display);
@@ -65,9 +71,9 @@ Each Svelte component has its own `<style>` with automatic scoping. **Do not** p
 ```
 
 ### What goes in `src/lib/app.css` (global)
-- Design tokens (`:root { ... }`)
+- Design tokens (`:root { ... }`), including layout rhythm (`--section-padding*`, `--section-header-gap*`, `--content-gutter*`)
 - Basic reset (`*`, `html`, `body`)
-- Reusable utility classes (`.glass-panel`, `@keyframes` animations)
+- Reusable utility classes (`.glass-panel`, `.glass-panel--elevated`, `.btn` + `.btn--*`, `@keyframes` animations)
 
 ### What goes in the component `<style>`
 - Component-specific styles
@@ -98,34 +104,63 @@ Use the **component__element--modifier** pattern with kebab-case.
 | Component | Prefix | Example |
 |-----------|---------|---------|
 | **Header** | `.header__*` | `.header__nav`, `.header__logo` |
-| **Hero** | `.hero__*` | `.hero__title`, `.hero__cta` |
+| **Hero** | `.hero__*` | `.hero__title`, `.hero__cta-wrapper` |
 | **Solutions** | `.solutions__*` | `.solutions__grid`, `.solutions__card` |
 | **Authority** | `.authority__*` | `.authority__counter` |
 | **Differential** | `.differential__*` | `.differential__item` |
 | **Testimonials** | `.testimonials__*` / `.testimonial__*` | `.testimonial__card` |
-| **CTA** | `.cta__*` | `.cta__button` |
+| **CTA** | `.cta__*` | `.cta__card` |
 | **Footer** | `.footer__*` | `.footer__link` |
 
 ## 4. Glass Panel (Global Component)
 
-Defined in `src/lib/app.css`:
+Defined in `src/lib/app.css` — base + elevated modifier:
 
 ```css
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(186, 242, 255, 0.1);
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-primary-a10);
   border-radius: var(--radius-lg);
+}
+
+.glass-panel--elevated {
+  border-color: var(--color-primary-a20);
+  border-radius: var(--radius-xl);
 }
 ```
 
-Use the `.glass-panel` class in Svelte components:
+Use the `.glass-panel` class in Svelte components; add `glass-panel--elevated` for highlight cards (CTA, PageCTA, error, Differential, fusion):
 
 ```svelte
 <div class="testimonial__card glass-panel">
   <!-- content -->
 </div>
+
+<div class="cta__card glass-panel glass-panel--elevated">
+  <!-- highlight card -->
+</div>
+```
+
+Never duplicate the glass `background`/`backdrop-filter` recipe locally. Component-specific radius or accent overrides are allowed when the plan requires them (e.g. `.authority__stat` keeps `--radius-md` + `border-left`; `.metric-card`/`.conn-item` keep `--radius-md`) — do not re-declare background/blur. The only allowed local backdrop override is `backdrop-filter: none` for performance (e.g. `TestimonialCard` in the carousel) — keep its comment. There is no second light-glass variant: use `.glass-panel` with or without `--elevated`.
+
+## 4.1 Botões globais (`.btn*`)
+
+All content CTAs use `.btn` + exactly one fill variant, plus `.btn--lg` when large. Never write local padding/radius/color/font rules for a CTA.
+
+| Class | Use |
+|-------|-----|
+| `.btn` | Base: 14×28, 16px, weight 600, radius `--radius-sm`, transparent border, reduced-motion handling |
+| `.btn--lg` | Large: 18×32, 24px, gap 12 |
+| `.btn--primary` | Brand cyan solid + glow + hover lift |
+| `.btn--ghost` | Transparent + `--color-primary` text, `a20` border, `a08` hover fill |
+| `.btn--whatsapp` | Green solid — **only** for WhatsApp links (`wa.me`) |
+
+```svelte
+<a class="btn btn--primary btn--lg" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+  Falar com Especialista
+</a>
 ```
 
 ## 5. Media Queries and Responsiveness
@@ -196,10 +231,10 @@ Keep specificity low. Svelte's scoped CSS already adds a unique hash, preventing
 
 ```css
 /* ✅ Correct — direct class */
-.hero__cta { }
+.hero__title { }
 
 /* ❌ Avoid — unnecessary nesting */
-section .hero .hero__container .hero__cta { }
+section .hero .hero__container .hero__title { }
 ```
 
 ### Prohibitions

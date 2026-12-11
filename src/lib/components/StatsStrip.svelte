@@ -27,7 +27,7 @@
 		background: var(--color-surface-container);
 		border-top: 1px solid var(--color-primary-a10);
 		border-bottom: 1px solid var(--color-primary-a10);
-		padding: 32px var(--spacing-margin-mobile);
+		padding: 32px var(--content-gutter);
 	}
 
 	.stats-strip__inner {
@@ -85,7 +85,7 @@
 
 	@media (min-width: 768px) {
 		.stats-strip {
-			padding: 48px var(--spacing-margin-desktop);
+			padding: 48px var(--content-gutter-desktop);
 		}
 
 		.stats-strip__inner {

@@ -55,7 +55,7 @@ const props = ['boxShadow', 'backdropFilter', 'backgroundColor', 'border',
 ### 3. Properties most sensitive to divergence
 | Property | Where to check |
 |-------------|---------------|
-| `backdropFilter` | All `.glass-panel` — should be `blur(24px)` |
+| `backdropFilter` | All `.glass-panel` — should be `blur(12px)` (cards like `TestimonialCard` intentionally use `none`) |
 | `boxShadow` | Cards, WhatsApp CTA (`--shadow-whatsapp`) |
 | `fontFamily` | `.hero__title` → `Space Grotesk`, body → `Geist` |
 | `color` | Text → `rgb(220, 225, 251)` (`--color-on-surface`) |

@@ -6,12 +6,17 @@
 </script>
 
 <section class="cta" id="contato">
-	<div class="cta__card glass-panel">
+	<div class="cta__card glass-panel glass-panel--elevated">
 		<h2 class="cta__title">Pronto para liderar a revolução no seu setor?</h2>
 		<p class="cta__text">
 			Nossa equipe de especialistas está pronta para diagnosticar sua infraestrutura atual.
 		</p>
-		<a class="cta__button" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+		<a
+			class="btn btn--whatsapp btn--lg"
+			href={whatsappUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			<span class="material-symbols-outlined">chat</span>
 			{site.whatsapp.label}
 		</a>
@@ -20,15 +25,20 @@
 
 <style>
 	.cta {
-		padding: 96px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
 		text-align: center;
+	}
+
+	@media (min-width: 768px) {
+		.cta {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.cta__card {
 		max-width: 42rem;
 		margin: 0 auto;
 		padding: 40px;
-		border-radius: var(--radius-lg);
 		border-top: 4px solid var(--color-primary);
 		box-shadow: var(--shadow-glow-primary);
 		display: flex;
@@ -49,28 +59,5 @@
 		font-size: var(--font-size-body-md);
 		color: var(--color-on-surface-variant);
 		margin-bottom: 16px;
-	}
-
-	.cta__button {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		background: var(--color-whatsapp);
-		color: var(--color-on-whatsapp);
-		font-family: var(--font-display);
-		font-size: var(--font-size-headline-md);
-		padding: 20px 32px;
-		border-radius: var(--radius-sm);
-		box-shadow: var(--shadow-whatsapp);
-		transition: transform 0.3s;
-		text-decoration: none;
-	}
-
-	.cta__button:hover {
-		transform: scale(1.05);
-	}
-
-	.cta__button:active {
-		transform: scale(0.95);
 	}
 </style>

@@ -63,7 +63,7 @@
 <!-- ═══════════════════════════════════════════ -->
 <section class="page-section">
 	<div class="page-section__inner">
-		<div class="fusion-card glass-panel">
+		<div class="fusion-card glass-panel glass-panel--elevated">
 			<h2 class="fusion-card__title">{fabrica.fusion.title}</h2>
 			<p class="fusion-card__text">{fabrica.fusion.text}</p>
 			<ul class="fusion-card__list">
@@ -111,7 +111,13 @@
 <style>
 	/* ── Shared Section Layout ── */
 	.page-section {
-		padding: 80px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
+	}
+
+	@media (min-width: 768px) {
+		.page-section {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.page-section__inner {
@@ -121,7 +127,7 @@
 
 	.page-section__header {
 		text-align: center;
-		margin-bottom: 48px;
+		margin-bottom: var(--section-header-gap);
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -147,6 +153,10 @@
 	}
 
 	@media (min-width: 768px) {
+		.page-section__header {
+			margin-bottom: var(--section-header-gap-desktop);
+		}
+
 		.page-section__title {
 			font-size: var(--font-size-headline-lg);
 		}
@@ -163,8 +173,6 @@
 	/* ── Fusion Card ── */
 	.fusion-card {
 		padding: 40px 32px;
-		border-radius: var(--radius-xl);
-		border: 1px solid rgba(0, 224, 255, 0.15);
 		display: flex;
 		flex-direction: column;
 		gap: 24px;

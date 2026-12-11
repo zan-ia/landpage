@@ -156,7 +156,7 @@
 <style>
 	/* ── Shared Section Layout ── */
 	.page-section {
-		padding: 64px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
 	}
 
 	.page-section--alt {
@@ -175,7 +175,7 @@
 
 	.page-section__header {
 		text-align: center;
-		margin-bottom: 56px;
+		margin-bottom: var(--section-header-gap);
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
@@ -221,7 +221,11 @@
 	/* ── Responsive: tablet breakpoint (768px) ── */
 	@media (min-width: 768px) {
 		.page-section {
-			padding: 96px var(--spacing-margin-desktop);
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
+
+		.page-section__header {
+			margin-bottom: var(--section-header-gap-desktop);
 		}
 
 		.page-section__title {

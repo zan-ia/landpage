@@ -59,11 +59,16 @@ Globally defined in `src/lib/app.css`:
 
 ```css
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(186, 242, 255, 0.1);
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-primary-a10);
   border-radius: var(--radius-lg);
+}
+
+.glass-panel--elevated {
+  border-color: var(--color-primary-a20);
+  border-radius: var(--radius-xl);
 }
 ```
 
@@ -77,12 +82,29 @@ Globally defined in `src/lib/app.css`:
   <p class="solutions__card-desc">Description</p>
 </div>
 
-<!-- Testimonial card -->
+<!-- Highlight card -->
+<div class="cta__card glass-panel glass-panel--elevated">
+  <!-- content -->
+</div>
+
+<!-- Testimonial card (backdrop-filter: none locally for carousel performance) -->
 <div class="testimonial__card glass-panel">
   <div class="testimonial__stars">...</div>
   <p class="testimonial__text">...</p>
 </div>
 ```
+
+### Button pattern
+
+All content CTAs use `.btn` + one fill + optional `.btn--lg` — no local padding/radius/color/font rules:
+
+```svelte
+<a class="btn btn--primary" href={href}>Primary</a>
+<a class="btn btn--ghost" href={href}>Ghost</a>
+<a class="btn btn--whatsapp btn--lg" href={waUrl}>WhatsApp only</a>
+```
+
+Green (`.btn--whatsapp`) is exclusive to WhatsApp links.
 
 ## 3. Gradient Pattern
 
@@ -172,15 +194,25 @@ background: radial-gradient(
 <style>
   .testimonials__header {
     text-align: center;
-    margin-bottom: 64px;
+    margin-bottom: var(--section-header-gap);
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
+  @media (min-width: 768px) {
+    .testimonials__header {
+      margin-bottom: var(--section-header-gap-desktop);
+    }
+  }
   .testimonials__title {
     font-family: var(--font-display);
-    font-size: var(--font-size-headline-lg);
+    font-size: var(--font-size-headline-lg-mobile);
     color: var(--color-on-surface);
+  }
+  @media (min-width: 768px) {
+    .testimonials__title {
+      font-size: var(--font-size-headline-lg);
+    }
   }
   .testimonials__subtitle {
     font-family: var(--font-body);
@@ -196,7 +228,7 @@ background: radial-gradient(
 | Element | Font Token | Size Token | Weight |
 |----------|-------------|---------------|------|
 | Hero title (h1) | `--font-display` | `--font-size-display-lg` | 700 |
-| Section title (h2) | `--font-display` | `--font-size-headline-lg` | 600 |
+| Section title (h2) | `--font-display` | `--font-size-headline-lg-mobile` (mobile) / `--font-size-headline-lg` (≥768px) | 600 |
 | Subtitle | `--font-body` | `--font-size-body-md` | 400 |
 | Card title (h3) | `--font-display` | `--font-size-headline-md` | 500 |
 | Body | `--font-body` | `--font-size-body-md` | 400 |
@@ -270,6 +302,6 @@ background: radial-gradient(
 - [ ] Responsive grids: `grid-cols-1 md:grid-cols-N`
 - [ ] Section header with badge + h2 + p, centered, `max-w-3xl`
 - [ ] Hover animations: `scale-[1.02]` + `shadow` on cards
-- [ ] Vertical padding: `py-24` on sections
+- [ ] Vertical padding: `var(--section-padding)` mobile / `var(--section-padding-desktop)` ≥768px
 - [ ] Centered content with `max-w-6xl mx-auto`
 

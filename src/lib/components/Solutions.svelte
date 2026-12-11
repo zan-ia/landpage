@@ -64,7 +64,7 @@
 		</div>
 
 		<div class="solutions__cta-wrapper">
-			<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="solutions__cta">
+			<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
 				<span class="material-symbols-outlined">chat</span>
 				Falar com Especialista
 			</a>
@@ -74,7 +74,13 @@
 
 <style>
 	.solutions {
-		padding: 96px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
+	}
+
+	@media (min-width: 768px) {
+		.solutions {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.solutions__inner {
@@ -84,17 +90,29 @@
 
 	.solutions__header {
 		text-align: center;
-		margin-bottom: 64px;
+		margin-bottom: var(--section-header-gap);
 		display: flex;
 		flex-direction: column;
 		gap: 16px;
 	}
 
+	@media (min-width: 768px) {
+		.solutions__header {
+			margin-bottom: var(--section-header-gap-desktop);
+		}
+	}
+
 	.solutions__title {
 		font-family: var(--font-display);
-		font-size: var(--font-size-headline-lg);
+		font-size: var(--font-size-headline-lg-mobile);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-headline-lg);
+	}
+
+	@media (min-width: 768px) {
+		.solutions__title {
+			font-size: var(--font-size-headline-lg);
+		}
 	}
 
 	.solutions__subtitle {
@@ -126,15 +144,13 @@
 		flex-direction: column;
 		gap: 24px;
 		padding: 32px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-primary-a10);
 		position: relative;
 		overflow: hidden;
 		transition: border-color 0.5s;
 	}
 
 	.solutions__card:hover {
-		border-color: rgba(186, 242, 255, 0.5);
+		border-color: var(--color-primary-a40);
 	}
 
 	.solutions__card-glow {
@@ -207,27 +223,5 @@
 	.solutions__cta-wrapper {
 		text-align: center;
 		margin-top: var(--spacing-2xl);
-	}
-
-	.solutions__cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		background: transparent;
-		color: var(--color-primary);
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-md);
-		padding: 16px 32px;
-		border-radius: var(--radius-full);
-		border: 1px solid var(--color-primary-a20);
-		text-decoration: none;
-		transition:
-			background 0.3s,
-			border-color 0.3s;
-	}
-
-	.solutions__cta:hover {
-		background: var(--color-primary-a08);
-		border-color: var(--color-primary-a40);
 	}
 </style>

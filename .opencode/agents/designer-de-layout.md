@@ -266,12 +266,12 @@ Use the exact output format below.
 <!-- Headline is largest, CTA is contrasting color, supporting text is muted -->
 <h1 class="hero__title">Transforme sua empresa com IA</h1>
 <p class="hero__subtitle">Soluções inteligentes que geram resultados reais</p>
-<a class="hero__cta" href="...">Fale Conosco</a>
+<a class="btn btn--primary btn--lg" href="...">Fale Conosco</a>
 
 <style>
   .hero__title { font-size: 3.5rem; font-weight: 700; }
   .hero__subtitle { font-size: 1.25rem; opacity: 0.7; }
-  .hero__cta { background: var(--color-primary); color: var(--color-on-primary); }
+  /* CTA usa os utilitários globais .btn/.btn--primary de app.css */
 </style>
 ```
 
@@ -304,7 +304,7 @@ Use the exact output format below.
 ✅ **CORRECT — Fitts's Law + Von Restorff:**
 ```css
 /* Large target, visually distinct from surroundings */
-.cta__button {
+.btn--primary {
   padding: 16px 32px;
   min-height: 56px;           /* Exceeds 44px minimum */
   background: var(--color-primary);
@@ -318,7 +318,7 @@ Use the exact output format below.
 ❌ **WRONG — Hard to Find/Tap:**
 ```css
 /* Small, blends with background, ambiguous */
-.cta__button {
+.btn--primary {
   padding: 8px 16px;
   min-height: 32px;           /* Below 44px minimum */
   background: transparent;

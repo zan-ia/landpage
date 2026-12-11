@@ -30,11 +30,11 @@
 				a agilidade da nova era tecnológica para entregar resultados reais.
 			</p>
 			<div class="authority__stats">
-				<div class="authority__stat">
+				<div class="authority__stat glass-panel">
 					<div class="authority__stat-value">20+</div>
 					<div class="authority__stat-label">Anos de Experiência</div>
 				</div>
-				<div class="authority__stat">
+				<div class="authority__stat glass-panel">
 					<div class="authority__stat-value">100%</div>
 					<div class="authority__stat-label">IA Nativa</div>
 				</div>
@@ -45,10 +45,16 @@
 
 <style>
 	.authority {
-		padding: 96px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
 		max-width: var(--spacing-container-max);
 		margin: 0 auto;
 		border-top: 1px solid var(--color-outline-variant-a10);
+	}
+
+	@media (min-width: 768px) {
+		.authority {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.authority__grid {
@@ -83,9 +89,7 @@
 
 	.authority__card {
 		position: relative;
-		border-radius: var(--radius-lg);
 		padding: 16px;
-		border: 1px solid var(--color-primary-a10);
 		overflow: hidden;
 	}
 
@@ -131,9 +135,15 @@
 
 	.authority__title {
 		font-family: var(--font-display);
-		font-size: var(--font-size-headline-lg);
+		font-size: var(--font-size-headline-lg-mobile);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-headline-lg);
+	}
+
+	@media (min-width: 768px) {
+		.authority__title {
+			font-size: var(--font-size-headline-lg);
+		}
 	}
 
 	.authority__text {
@@ -152,12 +162,8 @@
 	}
 
 	.authority__stat {
-		background: rgba(15, 23, 42, 0.7);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		padding: 20px 24px;
 		border-radius: var(--radius-md);
-		border: 1px solid var(--color-primary-a10);
 		border-left: 3px solid var(--color-primary);
 	}
 

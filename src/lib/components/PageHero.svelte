@@ -57,18 +57,13 @@
 		{/if}
 		<div class="page-hero__actions">
 			{#if primaryCtaLabel && primaryCtaHref}
-				<a
-					class="page-hero__cta page-hero__cta--primary"
-					href={primaryCtaHref}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
+				<a class="btn btn--primary" href={primaryCtaHref} target="_blank" rel="noopener noreferrer">
 					<span class="material-symbols-outlined">{primaryCtaIcon}</span>
 					{primaryCtaLabel}
 				</a>
 			{/if}
 			{#if secondaryCtaLabel && secondaryCtaHref}
-				<a class="page-hero__cta page-hero__cta--secondary" href={resolveHref(secondaryCtaHref)}>
+				<a class="btn btn--ghost" href={resolveHref(secondaryCtaHref)}>
 					<span class="material-symbols-outlined">{secondaryCtaIcon}</span>
 					{secondaryCtaLabel}
 				</a>
@@ -91,8 +86,14 @@
 		align-items: center;
 		justify-content: center;
 		text-align: center;
-		padding: 120px var(--spacing-margin-mobile) 80px;
+		padding: 120px var(--content-gutter) 80px;
 		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.page-hero {
+			padding-inline: var(--content-gutter-desktop);
+		}
 	}
 
 	.page-hero__bg {
@@ -150,7 +151,7 @@
 
 	.page-hero__title {
 		font-family: var(--font-display);
-		font-size: var(--font-size-headline-lg);
+		font-size: var(--font-size-headline-lg-mobile);
 		font-weight: var(--font-weight-display-lg);
 		color: var(--color-on-surface);
 		line-height: var(--line-height-headline-lg);
@@ -182,45 +183,6 @@
 		gap: 16px;
 		justify-content: center;
 		margin-top: 8px;
-	}
-
-	.page-hero__cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 14px 28px;
-		border-radius: var(--radius-sm);
-		font-family: var(--font-display);
-		font-size: var(--font-size-body-md);
-		font-weight: var(--font-weight-semibold);
-		text-decoration: none;
-		transition:
-			transform 0.2s,
-			box-shadow 0.3s;
-	}
-
-	.page-hero__cta:hover {
-		transform: translateY(-2px);
-	}
-
-	.page-hero__cta--primary {
-		background: var(--color-primary-container);
-		color: var(--color-on-primary-container);
-		box-shadow: var(--shadow-glow-primary);
-	}
-
-	.page-hero__cta--primary:hover {
-		box-shadow: var(--shadow-glow-primary-hover);
-	}
-
-	.page-hero__cta--secondary {
-		background: transparent;
-		color: var(--color-on-surface);
-		border: 1px solid var(--color-outline-variant);
-	}
-
-	.page-hero__cta--secondary:hover {
-		border-color: var(--color-primary-container);
 	}
 
 	.page-hero__scroll-indicator {

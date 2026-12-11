@@ -65,7 +65,7 @@
 		</div>
 		<div class="page-section__grid page-section__grid--2col page-section__grid--4col-desktop">
 			{#each agentes.performance.metrics as metric}
-				<div class="metric-card glass-panel-light">
+				<div class="metric-card glass-panel">
 					<span class="metric-card__value">
 						{metric.value}
 						{#if metric.unit}
@@ -92,7 +92,7 @@
 		</div>
 		<div class="page-section__grid page-section__grid--2col page-section__grid--4col-desktop">
 			{#each agentes.connectivity.items as item}
-				<div class="conn-item glass-panel-light">
+				<div class="conn-item glass-panel">
 					<span class="material-symbols-outlined conn-item__icon">{item.icon}</span>
 					<span class="conn-item__label">{item.label}</span>
 				</div>
@@ -116,7 +116,13 @@
 <style>
 	/* ── Shared Section Layout ── */
 	.page-section {
-		padding: 80px var(--spacing-margin-mobile);
+		padding: var(--section-padding) var(--content-gutter);
+	}
+
+	@media (min-width: 768px) {
+		.page-section {
+			padding: var(--section-padding-desktop) var(--content-gutter-desktop);
+		}
 	}
 
 	.page-section__inner {
@@ -126,7 +132,7 @@
 
 	.page-section__header {
 		text-align: center;
-		margin-bottom: 48px;
+		margin-bottom: var(--section-header-gap);
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -156,6 +162,10 @@
 	}
 
 	@media (min-width: 768px) {
+		.page-section__header {
+			margin-bottom: var(--section-header-gap-desktop);
+		}
+
 		.page-section__title {
 			font-size: var(--font-size-headline-lg);
 		}
