@@ -190,6 +190,111 @@ test.describe('carrossel de depoimentos', () => {
 		const indexAtLeftEdge = Math.round((await scrollLeft(page)) / stepAfter) % TOTAL;
 		expect(indexAtLeftEdge).toBe(3);
 	});
+
+	test('resize durante salto de boundary preserva o card visível', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.getByRole('button', { name: 'Depoimento 4', exact: true }).click();
+		await expect(page.locator('.testimonials__dot').nth(3)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+		await waitForScrollSettle(page);
+
+		const stepBefore = await measureStep(page);
+		expect(stepBefore).toBe(474); // geometria base do cenário (1280 px)
+
+		await page.locator('#testimonials-carousel').evaluate((el) => {
+			// O resize entra no frame do salto: o style é aplicado no próprio
+			// evento de scroll, antes do rAF de #processScroll montar o salto de
+			// boundary. O layout e o ResizeObserver dessa mesma transição
+			// entregam com o salto ainda vivo (#isJumping/#isBoundaryJump).
+			el.addEventListener(
+				'scroll',
+				() => {
+					const style = document.createElement('style');
+					style.textContent = `
+				#testimonials-carousel { width: 1000px !important; }
+				#testimonials-carousel .testimonial__card { width: 400px !important; }
+			`;
+					document.head.appendChild(style);
+				},
+				{ once: true },
+			);
+			el.scrollLeft = 100; // < blockWidth → branch 1 do boundary
+		});
+
+		// Três desfechos distinguíveis pelo dot:
+		// sem RO → dot 0; RO com alvo antigo (3) → dot 3; RO com geometria → dot 1.
+		await expect.poll(() => measureStep(page)).toBe(424);
+		// O restore roda num rAF deferido: aguarda o scrollLeft assentar no
+		// card 1 antes de checar o dot (evita passar no frame pré-restore).
+		await expect
+			.poll(async () => Math.round((await scrollLeft(page)) / (await measureStep(page))))
+			.toBe(TOTAL + 1);
+		await expect(page.locator('.testimonials__dot').nth(1)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+
+		const stepAfter = await measureStep(page);
+		const scrollIndex = Math.round((await scrollLeft(page)) / stepAfter);
+		expect(scrollIndex).toBe(TOTAL + 1); // bloco do meio, card 1
+	});
+
+	test('resize durante drag com smooth scroll em voo preserva o card visível', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		const carousel = page.locator('#testimonials-carousel');
+		const stepBefore = await measureStep(page);
+		expect(stepBefore).toBe(474);
+
+		await carousel.focus(); // pausa o autoplay antes de medir
+		expect(await scrollLeft(page)).toBe(TOTAL * stepBefore); // bloco do meio, card 0
+
+		// Mantém #isJumping vivo: o scrollend do smooth scroll não pode liberar o
+		// salto antes do resize. O fallback de 500 ms cobre as ações seguintes.
+		await carousel.evaluate((el) => {
+			el.addEventListener('scrollend', (event) => event.stopImmediatePropagation(), true);
+		});
+
+		const box = await carousel.boundingBox();
+		expect(box).not.toBeNull();
+		if (!box) return;
+		const centerX = box.x + box.width / 2;
+		const centerY = box.y + box.height / 2;
+
+		await page.mouse.move(centerX, centerY);
+		await page.mouse.down(); // isDragging = true; scrollLeftStart = 6 × step
+		await page.keyboard.press('ArrowRight'); // goToReal(1)
+		await page.keyboard.press('ArrowRight'); // goToReal(2): alvo = 2
+		await expect(page.locator('.testimonials__dot').nth(2)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+
+		// Um step para a esquerda: scrollLeft = 2844 − 474 = 2370 (card 5).
+		// Cancela o smooth scroll, mas o drag continua ativo e o alvo (2) fica
+		// diferente do card visível (5).
+		await page.mouse.move(centerX - stepBefore, centerY);
+
+		// Resize só do container: cards/step não mudam; a geometria é o card 5.
+		await carousel.evaluate(() => {
+			const style = document.createElement('style');
+			style.textContent = '#testimonials-carousel { width: 700px !important; }';
+			document.head.appendChild(style);
+		});
+
+		// RO com alvo antigo restauraria 8 × step (dot 2); com geometria,
+		// restaura 11 × step (bloco do meio, card 5). Sem RO, o scroll fica em
+		// 5 × step e o poll abaixo falha (guard explícito).
+		await expect
+			.poll(async () => Math.round((await scrollLeft(page)) / stepBefore))
+			.toBe(TOTAL + 5);
+
+		await expect(page.locator('.testimonials__dot').nth(5)).toHaveClass(
+			/testimonials__dot--active/,
+		);
+		expect(await measureStep(page)).toBe(stepBefore);
+		expect(await carousel.evaluate((el) => el.clientWidth)).toBe(700);
+
+		await page.mouse.up();
+	});
 });
 
 test.describe('carrossel de depoimentos (toque)', () => {
