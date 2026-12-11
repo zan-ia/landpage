@@ -26,6 +26,10 @@ Institutional landing page.
 - **Native scoped CSS:** each Svelte component has its own `<style>`, no class conflicts
 - **Single global CSS:** `src/lib/app.css` with design tokens (CSS variables), reset, and shared utilities (glass-panel, animations)
 - **No Tailwind CSS:** utilities replaced by scoped CSS classes + design token variables
+- **Known upstream limitation:** without `IntersectionObserver`, SvelteKit's preload
+  setup throws one pageerror per load and SPA navigation degrades to full reloads;
+  the app's #62 fallbacks keep the page functional — see
+  [`docs/UPSTREAM-LIMITATIONS.md`](docs/UPSTREAM-LIMITATIONS.md).
 
 ## Build & Deploy
 
